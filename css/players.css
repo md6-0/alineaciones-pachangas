@@ -44,3 +44,23 @@ input.mcard::placeholder{color:var(--faint)}
   .plistwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
   .plistwrap > .hint{grid-column:1 / -1}
 }
+
+/* Asistencia (solo quien organiza) */
+.attend{margin-top:26px}
+.attbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.attbar .hint{margin:0;font-size:.74rem}
+.attrows{display:flex;flex-direction:column}
+.attrow{display:grid;grid-template-columns:minmax(90px,1.2fr) minmax(60px,1.6fr) 84px auto 70px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.85rem}
+.attrow:first-child{border-top:0}
+.attname{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attname small{margin-left:6px;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.attmeter{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
+.attmeter i{display:block;height:100%;background:var(--accent)}
+.attnum{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;white-space:nowrap}
+.attnum b{color:var(--fg)}
+.attdots{display:flex;gap:3px}
+.attdots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--line)}
+.attdots i.y{background:var(--accent);border-color:var(--accent)}
+.attlast{font-size:.72rem;color:var(--faint);text-align:right;white-space:nowrap}
+@media (max-width:520px){.attrow{grid-template-columns:1fr auto;grid-template-areas:"n num" "m m" "d l"}
+  .attname{grid-area:n}.attnum{grid-area:num}.attmeter{grid-area:m}.attdots{grid-area:d}.attlast{grid-area:l}}

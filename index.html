@@ -55,6 +55,7 @@
 <script defer src="js/share.js"></script>
 <script defer src="js/share-signup.js"></script>
 <script defer src="js/tab-players.js"></script>
+<script defer src="js/attendance.js"></script>
 <script defer src="js/tab-history.js"></script>
 <script defer src="js/tab-payments.js"></script>
 <script defer src="js/tab-stats.js"></script>
@@ -175,7 +176,7 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.20.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.21.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
 
   <section id="p-stats" class="folder" role="tabpanel" aria-labelledby="t-stats" hidden>
@@ -224,6 +225,7 @@
         <button type="button" data-psort="list" aria-pressed="true">Lista</button><button type="button" data-psort="media" aria-pressed="false">Media</button>
       </div></div>
       <div class="plistwrap" id="plist"></div>
+      <div class="attend" id="attend"></div>
       <p class="hint" id="phint">Los cambios se guardan al salir de cada casilla. Marca varias posiciones si alguien es polivalente. Escribe la media de cada uno (1-99) en su carta: sirve para igualar los equipos y solo la ves tú. Sin media cuenta como 70. Fijos son los de siempre; wildcards, quienes se apuntan alguna vez y aún no se sabe si serán fijos (pásalos de una lista a otra con el botón de cada fila). En cada equipo va a la portería quien tenga la posición POR.</p>
     </div>
   </section>
