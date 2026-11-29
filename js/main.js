@@ -34,7 +34,7 @@ function onNext(snap) {
 function onMatches(snap) {
   histLoaded = true;
   matches = snap.docs.map(d => Object.assign({ id: d.id }, d.data())).sort((a, b) => String(b.date || b.id).localeCompare(String(a.date || a.id)));
-  renderHistory(); renderStats(); renderPayments();
+  renderHistory(); renderStats(); renderPayments(); renderAttendance();
 }
 
 function onSettings(snap) {

@@ -35,6 +35,7 @@ function groupHTML(title, list, empty) {
 
 function renderPlayers() {
   const box = $("#plist");
+  renderAttendance();
   if (!canEdit()) { box.innerHTML = ""; return; }   // solo para quien organiza
   if (!loaded) { box.innerHTML = `<p class="hint">${failed ? LOAD_ERROR : "Cargando jugadores…"}</p>`; return; }
   const wilds = P.filter(p => p.wild).length;
