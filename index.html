@@ -176,15 +176,18 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.22.1</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.23.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
 
   <section id="p-stats" class="folder" role="tabpanel" aria-labelledby="t-stats" hidden>
     <div id="rwbox"></div>
     <div class="sbar"><div class="share">
-      <button class="btn" id="scbtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir goleadores ▾</button>
+      <button class="btn" id="scbtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
       <div class="smenu" id="scmenu" hidden>
-        <a class="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small>Goleadores en texto</small></a>
+        <div class="swhat"><span>Qué compartes</span><div class="seg" id="swhatseg" role="group" aria-label="Qué compartes">
+          <button type="button" data-swhat="scorers" aria-pressed="true">Goleadores</button><button type="button" data-swhat="all" aria-pressed="false">Las 3 tablas</button>
+        </div></div>
+        <a class="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small class="swtxt">Goleadores en texto</small></a>
         <button type="button" class="s-share">Compartir imagen<small>WhatsApp, Telegram…</small></button>
       </div>
     </div></div>
