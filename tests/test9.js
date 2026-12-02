@@ -7,13 +7,13 @@ const { ok, done } = checker();
 const players = {};
 ['Ana', 'Bea', 'Carla', 'Dani', 'Edu', 'Fran'].forEach((n, i) => { players['p' + i] = { name: n, pos: i === 0 ? ['POR'] : ['MED'], order: i }; });
 const pl = (ids, y) => ids.map(i => ({ id: 'p' + i, name: players['p' + i].name, role: 'MED', x: 50, y }));
-const match = (date, w, d, sW, sD, goals, mvp) => ({ date, mode: '7', formation: { W: '3-2-1', D: '3-2-1' }, W: pl(w, 70), D: pl(d, 30), score: { W: sW, D: sD }, goals, mvp });
+const match = (date, w, d, sW, sD, goals) => ({ date, mode: '7', formation: { W: '3-2-1', D: '3-2-1' }, W: pl(w, 70), D: pl(d, 30), score: { W: sW, D: sD }, goals });
 const matches = {
-  '2025-01-05': match('2025-01-05', [0, 1, 2], [3, 4], 3, 1, { W: { p1: 3 }, D: { p3: 1 } }, 'p1'),
-  '2025-02-05': match('2025-02-05', [0, 1, 3], [2, 4], 2, 0, { W: { p1: 2 }, D: {} }, 'p1'),
-  '2025-03-05': match('2025-03-05', [0, 1, 4], [2, 3], 1, 1, { W: { p1: 1 }, D: { p2: 1 } }, 'p0'),
-  '2025-04-05': match('2025-04-05', [0, 1, 2], [3, 4], 4, 0, { W: { p0: 1, p2: 3 }, D: {} }, 'p2'),
-  '2025-05-05': match('2025-05-05', [0, 1, 5], [2, 3], 2, 1, { W: { p1: 2 }, D: { p3: 1 } }, 'p1'),
+  '2025-01-05': match('2025-01-05', [0, 1, 2], [3, 4], 3, 1, { W: { p1: 3 }, D: { p3: 1 } }),
+  '2025-02-05': match('2025-02-05', [0, 1, 3], [2, 4], 2, 0, { W: { p1: 2 }, D: {} }),
+  '2025-03-05': match('2025-03-05', [0, 1, 4], [2, 3], 1, 1, { W: { p1: 1 }, D: { p2: 1 } }),
+  '2025-04-05': match('2025-04-05', [0, 1, 2], [3, 4], 4, 0, { W: { p0: 1, p2: 3 }, D: {} }),
+  '2025-05-05': match('2025-05-05', [0, 1, 5], [2, 3], 2, 1, { W: { p1: 2 }, D: { p3: 1 } }),
   '2026-01-05': match('2026-01-05', [0, 1], [2, 3], 1, 0, { W: { p1: 1 }, D: {} })
 };
 
@@ -37,16 +37,15 @@ const matches = {
   ok('el fijo', by('El fijo').title === 'Ana, Bea, Carla y Dani' && by('El fijo').big === '5 de 5 partidos');
   ok('la racha', by('La racha').title === 'Ana y Bea' && by('La racha').big === '2 victorias seguidas', JSON.stringify(by('La racha')));
   ok('noches mágicas (hat-tricks)', by('Noches mágicas').title === '2 hat-tricks');
-  ok('MVP del año', by('MVP del año').title === 'Bea' && by('MVP del año').big === '3 veces MVP', JSON.stringify(by('MVP del año')));
   const fin = cards.find(c => c.kind === 'stats');
   const rowsOf = t => fin.blocks.find(b => b.title === t).rows.map(r => r.name + ' ' + r.v).join(', ');
   ok('historia final de estadísticas, antes del cierre', fin && cards.indexOf(fin) === cards.length - 2 && cards[cards.length - 1].kind === 'outro');
   ok('más partidos: los empatados, juntos en el mismo puesto', fin.blocks[0].title === 'Más partidos' && rowsOf('Más partidos') === 'Ana, Bea, Carla y Dani 5 partidos, Edu 4 partidos, Fran 1 partido' && fin.blocks[0].rows.map(r => r.medal).join('') === '🥇🥈🥉', rowsOf('Más partidos'));
-  ok('más goles, más victorias y más MVP', rowsOf('Más goles') === 'Bea 8 goles, Carla 4 goles, Dani 2 goles' && rowsOf('Más victorias').startsWith('Ana y Bea 4 victorias, Carla 2 victorias') && rowsOf('Más MVP') === 'Bea 3 MVP, Ana y Carla 1 MVP', [rowsOf('Más goles'), rowsOf('Más victorias'), rowsOf('Más MVP')].join(' / '));
+  ok('más goles y más victorias', rowsOf('Más goles') === 'Bea 8 goles, Carla 4 goles, Dani 2 goles' && rowsOf('Más victorias').startsWith('Ana y Bea 4 victorias, Carla 2 victorias'), [rowsOf('Más goles'), rowsOf('Más victorias')].join(' / '));
   const many = await page.evaluate(() => {
     const nm = Array.from({ length: 12 }, (_, i) => 'Jugador ' + (i + 1));
     const sq = nm.map((n, i) => ({ id: 'z' + i, name: n }));
-    const card = { kind: 'stats', emoji: '📈', kicker: 'Las estadísticas del año', title: '', blocks: ['Más partidos', 'Más goles', 'Más victorias', 'Más MVP'].map(t => ({ title: t, rows: [{ medal: '🥇', name: joinNames(nm), v: '9 partidos' }, { medal: '🥈', name: joinNames(nm.slice(0, 5)), v: '8' }, { medal: '🥉', name: 'Ana', v: '7' }] })) };
+    const card = { kind: 'stats', emoji: '📈', kicker: 'Las estadísticas del año', title: '', blocks: ['Más partidos', 'Más goles', 'Más victorias'].map(t => ({ title: t, rows: [{ medal: '🥇', name: joinNames(nm), v: '9 partidos' }, { medal: '🥈', name: joinNames(nm.slice(0, 5)), v: '8' }, { medal: '🥉', name: 'Ana', v: '7' }] })) };
     const c = drawRewindCard(card, 3);
     return { joined: joinNames(nm), size: c.width + 'x' + c.height };
   });
