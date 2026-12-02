@@ -38,7 +38,7 @@ Al pie de la pestaña Jugadores hay un ranking de asistencia: a cuántos partido
 Encima de la lista, un **calendario**: primero el año con sus 12 meses y el número de partidos de cada uno; al tocar un mes se ve ese mes (al pasar el ratón o enfocar un día sale su detalle: resultado y goleadores) marca los días con partido (blanco si gana Blanco, oscuro si gana Oscuro, dorado si empatan, discontinuo si falta el resultado); se cambia de mes con las flechas y al tocar un día se va a su tarjeta.
 
 
-En el historial, quien organiza apunta el resultado y quién marcó cada gol (con **+** y **−** junto a cada goleador para sumarle o quitarle uno). Con **Cargar en la pizarra** recupera la alineación de un partido: sus jugadores pasan a ser los apuntados, con la misma colocación y formato (los que ya no están en la plantilla se quedan fuera). La pestaña de estadísticas muestra goleadores (con sus partidos jugados; a igualdad de goles, va antes quien ha jugado menos partidos), partidos jugados y partidos ganados, empatados y perdidos de cada jugador. Los datos no mienten. Con **Compartir goleadores** mandas la tabla de goleadores en texto por WhatsApp o como imagen.
+En el historial, quien organiza apunta el resultado y quién marcó cada gol (con **+** y **−** junto a cada goleador para sumarle o quitarle uno). Con **Cargar en la pizarra** recupera la alineación de un partido: sus jugadores pasan a ser los apuntados, con la misma colocación y formato (los que ya no están en la plantilla se quedan fuera). La pestaña de estadísticas muestra goleadores (con sus partidos jugados; a igualdad de goles, va antes quien ha jugado menos partidos), partidos jugados y partidos ganados, empatados y perdidos de cada jugador. Los datos no mienten. Con **Compartir** mandas, en texto por WhatsApp o como imagen, solo la tabla de goleadores o **las 3 clasificaciones** (goleadores, partidos jugados y ganados, empatados y perdidos) en una misma imagen; la elección se recuerda.
 
 ### 💶 Pagos
 
@@ -169,7 +169,7 @@ js/tab-players.js      pestaña Jugadores
 js/tab-history.js      pestaña Historial
 js/tab-payments.js     pestaña Pagos: quién ha pagado la pista y la lista de quién falta (solo quien organiza)
 js/tab-stats.js        pestaña Estadísticas
-js/share-scorers.js    goleadores para compartir: texto, imagen y su menú
+js/share-scorers.js    clasificaciones para compartir (goleadores o las 3): texto, imagen y su menú
 js/rewind-ui.js        Rewind en pantalla: recuadro de Estadísticas, historias e imagen de cada una
 js/tab-options.js      pestaña Opciones (también entrar y salir, y subir los datos del dispositivo)
 js/updates.js          aviso de versión nueva
