@@ -25,3 +25,22 @@ table.st{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
   .scard{padding:18px 16px}
   .st th,.st td{padding-left:8px;padding-right:8px}
 }
+
+/* Fichas de jugador: botón y ventana para elegir */
+.sbar{gap:8px;align-items:center}
+#fichadlg{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:20px;width:min(92vw,420px);max-height:86vh}
+#fichadlg::backdrop{background:rgba(10,18,14,.65)}
+#fichadlg[open]{display:flex;flex-direction:column}
+#fichadlg form{display:flex;flex-direction:column;gap:12px;min-height:0}
+#fichadlg h2{margin:0;font-size:1.25rem;font-weight:800;font-stretch:78%;text-transform:uppercase;letter-spacing:.02em}
+#fichadlg .hint{margin:0}
+.fichatools{display:flex;gap:8px}
+.fichalist{overflow:auto;max-height:46vh;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.fichaopt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line);cursor:pointer}
+.fichaopt:first-child{border-top:0}
+.fichaopt:hover{background:var(--line)}
+.fichaopt input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.fichaopt span{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fichaopt small{color:var(--faint);font-size:.74rem;white-space:nowrap}
+.fichaact{display:flex;justify-content:flex-end;gap:8px}
+.fichaact .btn:disabled{opacity:.45;cursor:default}

@@ -27,6 +27,7 @@ function computeStats(list) {
   const byName = (a, b) => a.name.localeCompare(b.name);
   return {
     withResult,
+    all: rows,
     // Goleadores: por goles; a igualdad de goles, gana quien ha jugado menos partidos; luego el nombre
     scorers: rows.filter(r => r.g > 0).sort((a, b) => b.g - a.g || a.pj - b.pj || byName(a, b)),
     played: rows.filter(r => r.pj > 0).sort((a, b) => b.pj - a.pj || byName(a, b)),

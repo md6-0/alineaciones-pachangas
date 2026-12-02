@@ -1,7 +1,7 @@
 /* Service worker: la app funciona sin conexión.
    Al publicar una versión nueva hay que cambiar VERSION (y la de Opciones, en index.html): así el navegador detecta el cambio y la app avisa.
    Cada archivo nuevo de css/ o js/ tiene que estar también en SHELL. */
-const VERSION = "2.23.0";
+const VERSION = "2.24.0";
 const CACHE = "mipachanga-" + VERSION;
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png",
@@ -11,7 +11,7 @@ const SHELL = [
   "./js/settings.js", "./js/dates.js", "./js/players.js", "./js/ratings.js", "./js/teams.js", "./js/formation.js",
   "./js/matches.js", "./js/next-match.js", "./js/stats.js", "./js/rewind.js", "./js/backup.js", "./js/ui.js", "./js/views.js",
   "./js/pitch.js", "./js/tab-lineup.js", "./js/drag.js", "./js/share-image.js", "./js/share-teams-image.js", "./js/share-menu.js", "./js/share.js", "./js/share-signup.js",
-  "./js/tab-players.js", "./js/attendance.js", "./js/tab-history.js", "./js/tab-payments.js", "./js/tab-stats.js", "./js/share-scorers.js", "./js/rewind-ui.js", "./js/tab-options.js", "./js/updates.js",
+  "./js/tab-players.js", "./js/attendance.js", "./js/tab-history.js", "./js/tab-payments.js", "./js/tab-stats.js", "./js/share-scorers.js", "./js/ficha.js", "./js/rewind-ui.js", "./js/tab-options.js", "./js/updates.js",
   "./js/main.js",
   "./js/vendor/firebase-app-compat.js", "./js/vendor/firebase-auth-compat.js", "./js/vendor/firebase-firestore-compat.js"
 ];

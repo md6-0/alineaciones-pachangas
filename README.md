@@ -38,7 +38,7 @@ Al pie de la pestaña Jugadores hay un ranking de asistencia: a cuántos partido
 Encima de la lista, un **calendario**: primero el año con sus 12 meses y el número de partidos de cada uno; al tocar un mes se ve ese mes (al pasar el ratón o enfocar un día sale su detalle: resultado y goleadores) marca los días con partido (blanco si gana Blanco, oscuro si gana Oscuro, dorado si empatan, discontinuo si falta el resultado); se cambia de mes con las flechas y al tocar un día se va a su tarjeta.
 
 
-En el historial, quien organiza apunta el resultado y quién marcó cada gol (con **+** y **−** junto a cada goleador para sumarle o quitarle uno). Con **Cargar en la pizarra** recupera la alineación de un partido: sus jugadores pasan a ser los apuntados, con la misma colocación y formato (los que ya no están en la plantilla se quedan fuera). La pestaña de estadísticas muestra goleadores (con sus partidos jugados; a igualdad de goles, va antes quien ha jugado menos partidos), partidos jugados y partidos ganados, empatados y perdidos de cada jugador. Los datos no mienten. Con **Compartir** mandas, en texto por WhatsApp o como imagen, solo la tabla de goleadores o **las 3 clasificaciones** (goleadores, partidos jugados y ganados, empatados y perdidos) en una misma imagen; la elección se recuerda.
+En el historial, quien organiza apunta el resultado y quién marcó cada gol (con **+** y **−** junto a cada goleador para sumarle o quitarle uno). Con **Cargar en la pizarra** recupera la alineación de un partido: sus jugadores pasan a ser los apuntados, con la misma colocación y formato (los que ya no están en la plantilla se quedan fuera). La pestaña de estadísticas muestra goleadores (con sus partidos jugados; a igualdad de goles, va antes quien ha jugado menos partidos), partidos jugados y partidos ganados, empatados y perdidos de cada jugador. Los datos no mienten. Con **Compartir** mandas, en texto por WhatsApp o como imagen, solo la tabla de goleadores o **las 3 clasificaciones** (goleadores, partidos jugados y ganados, empatados y perdidos) en una misma imagen; la elección se recuerda. Con **Fichas** eliges (con un check) a los jugadores que quieras y se crea una imagen con las estadísticas de cada uno: partidos, goles y media por partido, victorias, puesto de goleador, hat-tricks y ganados, empatados y perdidos. Solo lleva datos públicos (nunca la media ni la asistencia); si hay varios jugadores se mandan todas juntas desde el menú de compartir del móvil o se descargan una a una.
 
 ### 💶 Pagos
 
@@ -170,6 +170,7 @@ js/tab-history.js      pestaña Historial
 js/tab-payments.js     pestaña Pagos: quién ha pagado la pista y la lista de quién falta (solo quien organiza)
 js/tab-stats.js        pestaña Estadísticas
 js/share-scorers.js    clasificaciones para compartir (goleadores o las 3): texto, imagen y su menú
+js/ficha.js            ficha individual de cada jugador (ventana para elegir e imagen)
 js/rewind-ui.js        Rewind en pantalla: recuadro de Estadísticas, historias e imagen de cada una
 js/tab-options.js      pestaña Opciones (también entrar y salir, y subir los datos del dispositivo)
 js/updates.js          aviso de versión nueva

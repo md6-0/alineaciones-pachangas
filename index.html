@@ -60,6 +60,7 @@
 <script defer src="js/tab-payments.js"></script>
 <script defer src="js/tab-stats.js"></script>
 <script defer src="js/share-scorers.js"></script>
+<script defer src="js/ficha.js"></script>
 <script defer src="js/rewind-ui.js"></script>
 <script defer src="js/tab-options.js"></script>
 <script defer src="js/updates.js"></script>
@@ -176,12 +177,22 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.23.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.24.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
+
+  <dialog id="fichadlg" aria-labelledby="fichatitle">
+    <form method="dialog" id="fichaform">
+      <h2 id="fichatitle">Fichas de jugador</h2>
+      <p class="hint">Marca a quien quieras y se crea una imagen con sus estadísticas para cada uno.</p>
+      <div class="fichatools"><button type="button" class="btn ghost" id="fichaall">Marcar todos</button><button type="button" class="btn ghost" id="fichanone">Ninguno</button></div>
+      <div class="fichalist" id="fichalist"></div>
+      <div class="fichaact"><button type="button" class="btn ghost" id="fichacancel">Cancelar</button><button type="button" class="btn" id="fichago" disabled>Crear fichas</button></div>
+    </form>
+  </dialog>
 
   <section id="p-stats" class="folder" role="tabpanel" aria-labelledby="t-stats" hidden>
     <div id="rwbox"></div>
-    <div class="sbar"><div class="share">
+    <div class="sbar"><button class="btn ghost" id="fichabtn" type="button">Fichas ▾</button><div class="share">
       <button class="btn" id="scbtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
       <div class="smenu" id="scmenu" hidden>
         <div class="swhat"><span>Qué compartes</span><div class="seg" id="swhatseg" role="group" aria-label="Qué compartes">
