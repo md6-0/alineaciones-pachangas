@@ -1,6 +1,6 @@
 /* Pestaña Estadísticas: tarjetas con una tabla cada una. */
 
-.sbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.sbar{display:flex;justify-content:flex-end}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 14px;align-items:start}
 .scard{background:var(--surface);border:0;border-radius:0 8px 8px 8px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 table.st{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -16,3 +16,12 @@ table.st{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .st td.win{color:var(--accent);font-weight:700}
 .st td.none{font-weight:400;color:var(--muted)}
 .stats-note{margin-top:12px}
+
+/* Más aire en el móvil: la carpeta deja solo 12 px a los lados; aquí se le suman 6 para que las tarjetas no queden pegadas al borde */
+.sbar{margin-bottom:34px}
+.stats-note{padding:0 4px 4px;margin-top:16px}
+@media (max-width:520px){
+  #p-stats{padding:18px 18px 18px}
+  .scard{padding:18px 16px}
+  .st th,.st td{padding-left:8px;padding-right:8px}
+}
