@@ -93,7 +93,7 @@ const { ok, done } = checker();
   ok('abre el menú de goleadores', await page.isVisible('#scmenu'));
   const sw = decodeURIComponent((await page.getAttribute('#scmenu .s-wa', 'href')).replace('https://wa.me/?text=', '')).split('\n');
   ok('texto de goleadores', /^⚽ Goleadores · .+ · 1 partido$/.test(sw[0]) && sw[2] === `🥇 ${scorerName}: 1 gol (1 PJ)`, sw.join(' / '));
-  ok('solo WhatsApp y Compartir imagen', (await page.locator('#scmenu a, #scmenu button').count()) === 2);
+  ok('WhatsApp, Compartir imagen y el selector de qué compartir', (await page.locator('#scmenu .s-wa, #scmenu .s-share').count()) === 2 && (await page.locator('#swhatseg button').count()) === 2);
   const [sdl] = await Promise.all([page.waitForEvent('download'), page.click('#scmenu .s-share')]);
   ok('imagen de goleadores (descargada en el ordenador)', sdl.suggestedFilename() === 'pachanga-goleadores.png' && await page.isHidden('#scmenu'));
   ok('imagen de goleadores de 1080 de ancho', (await page.evaluate(async () => (await drawScorersImage()).width)) === 1080);
