@@ -52,3 +52,12 @@
 .attlast{font-size:.72rem;color:var(--faint);text-align:right;white-space:nowrap}
 @media (max-width:520px){.attrow{grid-template-columns:1fr auto;grid-template-areas:"n num" "m m" "d l"}
   .attname{grid-area:n}.attnum{grid-area:num}.attmeter{grid-area:m}.attdots{grid-area:d}.attlast{grid-area:l}}
+
+/* Asistencia: margen interior en la carpeta (antes las filas llegaban al borde) y algo más de aire en el móvil */
+.attend .plgroup{padding:20px 16px 8px}
+.attend .attbar .hint{padding:0}
+.attrow{padding:10px 0}
+@media (max-width:520px){
+  #p-jug{padding:18px}
+  .attrow{row-gap:6px}
+}
