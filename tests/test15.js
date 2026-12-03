@@ -12,9 +12,9 @@ const { ok, done } = checker();
   ok('aviso de equipos mezclados', /mezclados/.test(await toastText(page)), await toastText(page));
   const r = await page.evaluate(() => ({ seed: shuffleSeed, w: idsOf('W').length, d: idsOf('D').length, n: signupIds().length }));
   ok('semilla guardada y equipos completos', r.seed > 0 && r.w + r.d === r.n && Math.abs(r.w - r.d) <= 1, JSON.stringify(r));
-  ok('aparece "Rehacer por medias"', await page.isVisible('#autoteams'));
+  ok('aparece "Rehacer equipos"', await page.isVisible('#autoteams'));
   await page.click('#autoteams'); await page.waitForTimeout(250);
-  ok('rehacer vuelve al mejor reparto', await page.evaluate(() => shuffleSeed === 0));
+  ok('rehacer equipos vuelve al mejor reparto', await page.evaluate(() => shuffleSeed === 0));
   // Con retoques pide confirmación
   await page.evaluate(() => { const id = idsOf('W')[0]; dropOnBench(id, 'W'); savedLayout = clone(layout); render(); });
   await page.click('#shuffleteams'); ok('pide confirmación con retoques', await page.evaluate(() => !!savedLayout));

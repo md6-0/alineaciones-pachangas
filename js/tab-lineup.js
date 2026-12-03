@@ -48,20 +48,12 @@ function magHTML(id) {
 
 const slotsHTML = team => freeSlots(team).map(s => `<div class="slot" style="left:${s.x}%;top:${s.y}%">${s.role === "GK" ? "POR" : s.role}</div>`).join("");
 
-/** Media del equipo (solo quien organiza, con las medias cargadas). */
-function teamAvgHTML(team) {
-  const ids = idsOf(team);
-  if (!canEdit() || !ratingsLoaded || !ids.length) return "";
-  const avg = ids.reduce((s, id) => s + ratingOf(id), 0) / ids.length;
-  return `<span class="tavg edit-only">Media <b>${avg.toFixed(1).replace(".", ",")}</b></span>`;
-}
-
-/** Arriba de los equipos (solo quien organiza): cómo se han hecho y, si están retocados a mano, rehacerlos por medias. */
+/** Arriba de los equipos (solo quien organiza): cómo se han hecho y, si están retocados a mano o mezclados, rehacerlos. */
 function teamToolsHTML() {
   if (!canEdit()) return "";
-  const note = savedLayout ? "Alineación retocada a mano" : shuffleSeed ? "Equipos mezclados, equilibrados por posiciones y medias" : "Equipos por posiciones y medias";
+  const note = savedLayout ? "Alineación retocada a mano" : shuffleSeed ? "Equipos mezclados, equilibrados por posiciones" : "Equipos equilibrados por posiciones";
   return `<div class="ttools edit-only"><span>${note}</span><span class="tbtns"><button type="button" class="btn ghost" id="shuffleteams">🔀 Mezclar equipos</button>`
-    + `${savedLayout || shuffleSeed ? '<button type="button" class="btn ghost" id="autoteams">Rehacer por medias</button>' : ""}</span></div>`;
+    + `${savedLayout || shuffleSeed ? '<button type="button" class="btn ghost" id="autoteams">Rehacer equipos</button>' : ""}</span></div>`;
 }
 
 function teamHTML(team) {
@@ -69,7 +61,6 @@ function teamHTML(team) {
   return `<section class="sec team ${team}">
     <div class="thead">
       <div class="tname"><span class="sw ${team}"></span>${TEAMS[team]}</div>
-      ${teamAvgHTML(team)}
     </div>
     <p class="tsub">${pitchIds(team).length} en el campo</p>
     <div class="bench" data-team="${team}">${bench.length ? bench.map(magHTML).join("") : `<span class="empty">Banquillo vacío${canEdit() ? " · suelta aquí un imán" : ""}</span>`}</div>
@@ -114,7 +105,7 @@ $("#clearlist").addEventListener("click", e => {
   clearSignups().then(() => toast("Lista vacía: lista para el próximo partido.")).catch(listFail);
 });
 
-// Rehacer los equipos por posiciones y medias, o mezclarlos (los dos deshacen los retoques a mano, y piden confirmación si los hay)
+// Rehacer los equipos (el mejor reparto por posiciones), o mezclarlos (los dos deshacen los retoques a mano, y piden confirmación si los hay)
 $("#teams").addEventListener("click", e => {
   const sh = e.target.closest("#shuffleteams");
   if (sh) {
@@ -124,7 +115,7 @@ $("#teams").addEventListener("click", e => {
   }
   const b = e.target.closest("#autoteams"); if (!b) return;
   if (savedLayout && !confirmFirst(b, "¿Perder los retoques?", 3000)) return;
-  autoTeams().then(() => toast("Equipos rehechos por posiciones y medias."), () => toast("No se pudieron guardar los equipos."));
+  autoTeams().then(() => toast("Equipos rehechos por posiciones."), () => toast("No se pudieron guardar los equipos."));
   render();
 });
 

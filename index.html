@@ -35,7 +35,6 @@
 <script defer src="js/settings.js"></script>
 <script defer src="js/dates.js"></script>
 <script defer src="js/players.js"></script>
-<script defer src="js/ratings.js"></script>
 <script defer src="js/teams.js"></script>
 <script defer src="js/formation.js"></script>
 <script defer src="js/matches.js"></script>
@@ -145,7 +144,7 @@
         <div class="btns" id="logged" hidden><button class="btn ghost" id="logout" type="button">Salir</button></div>
       </div>
       <div class="optrow edit-only" id="migrate" hidden>
-        <div><h3>Datos de este dispositivo</h3><p class="hint">Este móvil tiene jugadores e historial guardados de antes de usar el servidor. Súbelos para que los vea todo el mundo: sustituyen a los del servidor (sin las medias, que ya no se usan).</p></div>
+        <div><h3>Datos de este dispositivo</h3><p class="hint">Este móvil tiene jugadores e historial guardados de antes de usar el servidor. Súbelos para que los vea todo el mundo: sustituyen a los del servidor.</p></div>
         <button class="btn" id="migbtn" type="button">Subir los datos de este dispositivo</button>
       </div>
       <div class="optrow edit-only">
@@ -177,7 +176,7 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.24.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.25.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
 
   <dialog id="fichadlg" aria-labelledby="fichatitle">
@@ -235,12 +234,9 @@
           <button class="btn" type="submit">Añadir jugador</button>
         </form>
       </div>
-      <div class="psort">Ordenar <div class="seg" id="psortseg" role="group" aria-label="Ordenar jugadores">
-        <button type="button" data-psort="list" aria-pressed="true">Lista</button><button type="button" data-psort="media" aria-pressed="false">Media</button>
-      </div></div>
       <div class="plistwrap" id="plist"></div>
       <div class="attend" id="attend"></div>
-      <p class="hint" id="phint">Los cambios se guardan al salir de cada casilla. Marca varias posiciones si alguien es polivalente. Escribe la media de cada uno (1-99) en su carta: sirve para igualar los equipos y solo la ves tú. Sin media cuenta como 70. Fijos son los de siempre; wildcards, quienes se apuntan alguna vez y aún no se sabe si serán fijos (pásalos de una lista a otra con el botón de cada fila). En cada equipo va a la portería quien tenga la posición POR.</p>
+      <p class="hint" id="phint">Los cambios se guardan al salir de cada casilla. Marca varias posiciones si alguien es polivalente. Fijos son los de siempre; wildcards, quienes se apuntan alguna vez y aún no se sabe si serán fijos (pásalos de una lista a otra con el botón de cada fila). En cada equipo va a la portería quien tenga la posición POR.</p>
     </div>
   </section>
 </div>

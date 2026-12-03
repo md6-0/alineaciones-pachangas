@@ -1,4 +1,4 @@
-/* Cargar un partido del historial en la pizarra (lista, colocación y formato) y rehacer los equipos por medias. */
+/* Cargar un partido del historial en la pizarra (lista, colocación y formato) y rehacer los equipos. */
 const { open, checker, tab, toastText } = require('./helpers');
 const { ok, done } = checker();
 
@@ -29,10 +29,10 @@ const { ok, done } = checker();
   ok('misma colocación', r.a.team === 'W' && r.a.zone === 'pitch' && r.a.x === 50 && r.a.y === 94 && r.c.team === 'D' && r.c.x === 27 && r.b.zone === 'bench', JSON.stringify(r));
   ok('queda como alineación retocada', r.saved && await page.isVisible('#autoteams'));
 
-  // Rehacer por medias
+  // Rehacer los equipos
   await page.click('#autoteams'); await page.click('#autoteams'); await page.waitForTimeout(200);
   ok('rehecha: sin retoques', await page.evaluate(() => !savedLayout) && !(await page.isVisible('#autoteams')));
-  ok('media de cada equipo para quien organiza', (await page.locator('#teams .tavg').count()) === 2);
+  ok('sin media por equipo', (await page.locator('#teams .tavg').count()) === 0);
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close();
   done();

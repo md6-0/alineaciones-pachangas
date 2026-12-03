@@ -46,7 +46,7 @@ function place(team, players) {
 function rebuild() {
   layout = {};
   const list = P.filter(p => isSignedUp(p.id));
-  const res = sharedTeams(list) || solve(list);   // quien no ve las medias usa el reparto que guardó quien organiza
+  const res = solve(list);   // el mismo reparto en todos los móviles: solo depende de los apuntados y de la mezcla (ver teams.js)
   if (!res) return;
   place("W", res.A);
   place("D", res.B);

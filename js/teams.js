@@ -1,11 +1,11 @@
 "use strict";
-/* Reparto de los apuntados en dos equipos equilibrados por posiciones y, si se pueden leer, por medias. No toca la pantalla.
+/* Reparto de los apuntados en dos equipos equilibrados por posiciones. No toca la pantalla.
    Entre los repartos igual de equilibrados se elige uno al azar, con una semilla sacada de los ids:
    los mismos apuntados dan siempre el mismo reparto, en todos los móviles.
    Al «mezclar» (shuffleSeed > 0, ver next-match.js) se elige al azar entre los repartos casi tan equilibrados como el mejor
    y se cambian los lados al azar; cada número de mezcla da su reparto, el mismo en todos los móviles. */
 
-/** Cuánto peor que el mejor puede ser un reparto al mezclar (en coste: unos 2,7 puntos de media entre los equipos con las mismas posiciones). */
+/** Cuánto peor que el mejor puede ser un reparto al mezclar (en coste: admite repartos con algún jugador de más o de menos en una posición, pero no con dos de diferencia). */
 const SHUFFLE_TOL = 1;
 
 /** Portero que tendría un equipo: el primero que tenga la posición POR (si no hay, el primero). */
@@ -21,12 +21,6 @@ function splitCost(A, B) {
   for (const r of ["POR", "DEF", "MED", "ATQ"]) {
     const d = Math.abs(A.filter(p => can(p, r)).length - B.filter(p => can(p, r)).length);
     cost += Math.max(0, d - 1) * (r === "POR" ? 6 : 1.5) + d * (r === "POR" ? .5 : .1);
-  }
-  // Con medias (solo quien organiza): que la media de los dos equipos se parezca. 4 puntos de diferencia pesan
-  // como una posición descompensada, así que las posiciones siguen mandando.
-  if (ratingsLoaded && A.length && B.length) {
-    const avg = T => T.reduce((s, p) => s + ratingOf(p.id), 0) / T.length;
-    cost += Math.abs(avg(A) - avg(B)) * .375;
   }
   return cost;
 }
