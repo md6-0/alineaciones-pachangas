@@ -7,7 +7,7 @@ const RW_COLORS = [["#06251a", "#1f8f5a", "#9bf0bf"], ["#2a0f46", "#9b3fd1", "#e
   ["#3a2a04", "#c4901a", "#ffe27a"], ["#3d0b16", "#d83a58", "#ffa9b8"], ["#06312f", "#1fb5a4", "#8ff0e0"]];
 const RW_GOLD = "#ffd76a";
 /** Las historias con fiesta: intro, pichichi y cierre llevan confeti. */
-const rwFiesta = c => c.kind === "intro" || c.kind === "outro" || c.emoji === "🥇";
+const rwFiesta = c => c.kind === "intro" || c.kind === "outro" || c.kind === "summary" || c.emoji === "🥇";
 let rw = null;   // { year, cards, i }
 
 /* ---------- Recuadro en Estadísticas ---------- */
@@ -40,14 +40,19 @@ $("#rwbox").addEventListener("click", e => {
 
 /* ---------- Historias ---------- */
 
+const rwReduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Lo que dura cada historia en pantalla (las de mucho contenido, más). */
+const rwMs = c => c.kind === "race" ? c.frames.length * 1100 + 3500 : ["squad", "stats", "clubs", "summary"].includes(c.kind) ? 9000 : 6000;
+let rwTimer = 0, rwStart = 0, rwLeft = 0, rwHeld = false, rwRaceT = 0, rwNoClick = 0;
+
 function openRewind(year) {
   const cards = rewindCards(year);
   if (!cards) { toast("Ese año no hay partidos."); return; }
-  rw = { year, cards, i: 0 };
+  rw = { year, cards, i: 0, k: 0 };
   $("#rw").hidden = false; document.body.classList.add("rw-on");
   paintRewind();
 }
-function closeRewind() { rw = null; $("#rw").hidden = true; document.body.classList.remove("rw-on"); }
+function closeRewind() { clearTimeout(rwTimer); clearInterval(rwRaceT); rwHeld = false; rw = null; $("#rw").hidden = true; $("#rw").classList.remove("paused"); document.body.classList.remove("rw-on"); }
 function stepRewind(d) {
   if (!rw) return;
   const i = rw.i + d;
@@ -55,14 +60,80 @@ function stepRewind(d) {
   rw.i = Math.max(0, i); paintRewind();
 }
 
+/** Pasa sola a la siguiente historia (la última se queda); no lo hace con «reducir movimiento». */
+function rwPlay() {
+  clearTimeout(rwTimer);
+  if (!rw || rwHeld || rwReduced() || rw.i >= rw.cards.length - 1) return;
+  rwStart = Date.now(); rwTimer = setTimeout(() => stepRewind(1), rwLeft);
+}
+/** Mantener pulsado (o salir de la pestaña) congela la historia: el tiempo, la barra y la carrera. */
+function rwHold() {
+  if (!rw || rwHeld) return;
+  rwHeld = true; clearInterval(rwRaceT);
+  if (rwTimer) { clearTimeout(rwTimer); rwTimer = 0; rwLeft = Math.max(0, rwLeft - (Date.now() - rwStart)); }
+  $("#rw").classList.add("paused");
+}
+function rwRelease() {
+  if (!rw || !rwHeld) return;
+  rwHeld = false; $("#rw").classList.remove("paused");
+  rwPlay(); raceRun();
+}
+
+/* La carrera del pichichi: las barras suben y se ordenan cuadro a cuadro */
+function raceRender(k, instant) {
+  const c = rw.cards[rw.i], f = c.frames[k], max = Math.max(1, ...c.frames.map(x => x.rows[0] ? x.rows[0].g : 0));
+  $$("#rwcard .rrow").forEach(el => {
+    const rank = f.rows.findIndex(r => r.id === el.dataset.id), row = f.rows[rank];
+    el.style.transition = instant ? "none" : "";
+    el.style.setProperty("--rank", rank < 0 ? 5 : rank); el.style.setProperty("--w", row ? Math.round(row.g / max * 100) + "%" : "0%");
+    el.classList.toggle("out", rank < 0); el.classList.toggle("lead", rank === 0);
+    el.querySelector("em").textContent = row ? row.g : 0;
+  });
+  const m = $("#rwcard .racemonth"); if (m) m.textContent = f.month;
+}
+function raceRun() {
+  clearInterval(rwRaceT);
+  if (!rw || rw.cards[rw.i].kind !== "race") return;
+  const last = rw.cards[rw.i].frames.length - 1;
+  if (rw.k >= last) return;
+  rwRaceT = setInterval(() => { rw.k++; raceRender(rw.k); if (rw.k >= last) clearInterval(rwRaceT); }, 1100);
+}
+
+/* Las cifras suben desde 0 hasta su valor */
+function rwCount() {
+  if (rwReduced()) return;
+  $$("#rwcard [data-n]").forEach(el => {
+    const n = +el.dataset.n, t0 = performance.now() + 350;
+    el.textContent = "0";
+    const tick = now => {
+      if (!el.isConnected) return;
+      const p = Math.max(0, Math.min(1, (now - t0) / 900));
+      el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+/** «8 goles» → el 8 es una cifra que sube. */
+const countHTML = text => { const m = /^(\D*)(\d+)([\s\S]*)$/.exec(String(text)); return m ? `${esc(m[1])}<span data-n="${m[2]}">${m[2]}</span>${esc(m[3])}` : esc(text); };
+
 function cardHTML(c) {
   if (c.kind === "stats") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwstats">${c.blocks.map(b =>
     `<section class="rwblock"><h3>${esc(b.title)}</h3><ol>${b.rows.map(r => `<li><span>${r.medal}</span><b>${esc(r.name)}</b><em>${esc(r.v)}</em></li>`).join("")}</ol></section>`).join("")}</div>`;
   if (c.kind === "squad") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwsquad">${c.cromos.map(k =>
     `<div class="cromo"><i aria-hidden="true">${esc([...k.name][0] || "?").toUpperCase()}</i><div><b>${esc(k.name)}</b><span class="nick">${esc(k.nick)}</span><small>${esc(k.stats)}</small></div></div>`).join("")}</div>`;
-  return `<div class="rwe"><span>${c.emoji}</span></div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}">${esc(c.title)}</h2>`
-    + (c.big ? `<p class="rwb">${esc(c.big)}</p>` : "") + (c.sub ? `<p class="rws">${esc(c.sub)}</p>` : "")
-    + (c.lines.length ? `<ul class="rwl">${c.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "");
+  if (c.kind === "race") {
+    const ids = [...new Set(c.frames.flatMap(f => f.rows.map(r => r.id)))], name = {};
+    c.frames.forEach(f => f.rows.forEach(r => { name[r.id] = r.name; }));
+    return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${Math.max(...c.frames.map(f => f.rows.length))}">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
+  }
+  if (c.kind === "clubs") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwclubs">${c.clubs.map(cl =>
+    `<section class="club"><h3><span>${cl.emoji}</span>${esc(cl.name)}</h3><p>${esc(cl.sub)}</p><b>${esc(joinNames(cl.members))}</b></section>`).join("")}</div>`;
+  if (c.kind === "summary") return `<p class="rwk">${esc(c.kicker)}</p><h2 class="rwt sum">${esc(c.title)}</h2><div class="rwtiles">${c.tiles.map(t =>
+    `<div class="tile"><span class="te">${t.emoji}</span><small>${esc(t.label)}</small><b>${esc(t.value)}</b>${t.sub ? `<em>${esc(t.sub)}</em>` : ""}</div>`).join("")}</div>`;
+  return `<div class="rwe"><span>${c.emoji}</span></div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}">${c.kind === "numbers" ? countHTML(c.title) : esc(c.title)}</h2>`
+    + (c.big ? `<p class="rwb">${/^\d/.test(c.big) ? countHTML(c.big) : esc(c.big)}</p>` : "") + (c.sub ? `<p class="rws">${esc(c.sub)}</p>` : "")
+    + (c.lines.length ? `<ul class="rwl">${c.lines.map(l => `<li>${c.kind === "numbers" ? countHTML(l) : esc(l)}</li>`).join("")}</ul>` : "");
 }
 
 function paintRewind() {
@@ -72,10 +143,24 @@ function paintRewind() {
   $("#rwfx").innerHTML = rwFiesta(c) ? Array.from({ length: 28 }, (_, k) => `<span style="left:${Math.round(Math.random() * 100)}%;background:${colors[k % 4]};width:${6 + k % 5 * 2}px;height:${10 + k % 4 * 3}px;animation-duration:${(3.2 + Math.random() * 3).toFixed(1)}s;animation-delay:${(-Math.random() * 5).toFixed(1)}s"></span>`).join("") : "";
   $("#rwbars").innerHTML = rw.cards.map((_, i) => `<i class="${i < rw.i ? "done" : i === rw.i ? "now" : ""}"></i>`).join("");
   $("#rwcard").innerHTML = cardHTML(c);
+  clearInterval(rwRaceT); clearTimeout(rwTimer); rwTimer = 0; rwHeld = false; $("#rw").classList.remove("paused");
+  rwLeft = rwMs(c); rw.k = 0; $("#rwbars").style.setProperty("--rwdur", rwLeft + "ms");
+  if (c.kind === "race") { if (rwReduced()) { rw.k = c.frames.length - 1; raceRender(rw.k, true); } else { raceRender(0, true); void $("#rwcard").offsetWidth; raceRun(); } }
+  rwCount(); rwPlay();
 }
 
-$("#rwprev").addEventListener("click", () => stepRewind(-1));
-$("#rwnext").addEventListener("click", () => stepRewind(1));
+$("#rwprev").addEventListener("click", () => { if (Date.now() > rwNoClick) stepRewind(-1); });
+$("#rwnext").addEventListener("click", () => { if (Date.now() > rwNoClick) stepRewind(1); });
+let rwHoldT = 0;
+$("#rw").addEventListener("pointerdown", e => {
+  if (e.target.closest("#rwshare, #rwclose")) return;
+  clearTimeout(rwHoldT); rwHoldT = setTimeout(rwHold, 220);
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#rw").addEventListener(ev, () => {
+  clearTimeout(rwHoldT);
+  if (rwHeld) { rwNoClick = Date.now() + 350; rwRelease(); }
+}));
+document.addEventListener("visibilitychange", () => { if (rw) { if (document.hidden) rwHold(); else rwRelease(); } });
 $("#rwclose").addEventListener("click", closeRewind);
 document.addEventListener("keydown", e => {
   if (!rw) return;
@@ -140,7 +225,7 @@ function rwBackdrop(c, W, H, i, fiesta) {
 
 function drawRewindCard(card, i) {
   const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const c = cv.getContext("2d"), F = "Archivo, system-ui, sans-serif", acc = rwBackdrop(c, W, H, i, rwFiesta(card));
+  const c = cv.getContext("2d"), F = "Archivo, system-ui, sans-serif", acc = rwBackdrop(c, W, H, i, rwFiesta(card) && card.kind !== "summary");
   c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = "#fff";
   let y;
   if (card.kind === "squad") {
@@ -181,6 +266,61 @@ function drawRewindCard(card, i) {
         c.textBaseline = "alphabetic"; y += h + 12;
       });
       y += 44;
+    });
+    c.textAlign = "center";
+  } else if (card.kind === "race") {
+    c.globalAlpha = .75; c.font = `700 40px ${F}`; c.fillText(card.kicker.toUpperCase(), W / 2, 230); c.globalAlpha = 1;
+    const last = card.frames[card.frames.length - 1], max = Math.max(1, last.rows[0].g), bx = 400, bwMax = W - 100 - bx - 130;
+    y = 330;
+    last.rows.forEach((r, k) => {
+      c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `700 44px ${F}`; c.fillText(fitText(c, r.name, 270), 100, y + 72);
+      c.fillStyle = k === 0 ? RW_GOLD : "rgba(255,255,255,.8)"; roundRect(c, bx, y + 20, Math.max(40, bwMax * r.g / max), 66, 22); c.fill();
+      c.fillStyle = "#fff"; c.textAlign = "right"; c.font = `800 52px ${F}`; c.fillText(String(r.g), W - 100, y + 74);
+      y += 120;
+    });
+    c.textAlign = "center"; c.globalAlpha = .75; c.font = `700 36px ${F}`; c.fillText("QUIÉN LIDERÓ CADA MES", W / 2, y + 90); c.globalAlpha = 1;
+    y += 150; const colW = (W - 200) / 2, rows = Math.ceil(card.frames.length / 2);
+    card.frames.forEach((f, k) => {
+      const lead = f.rows.filter(r => r.g === f.rows[0].g).map(r => r.name).join(" y "), x = 100 + (k < rows ? 0 : colW), yy = y + (k % rows) * 64;
+      c.textAlign = "left"; c.fillStyle = RW_GOLD; c.font = `700 34px ${F}`; c.fillText(f.month.slice(0, 3).toUpperCase(), x, yy);
+      c.fillStyle = "#fff"; c.font = `600 36px ${F}`; c.fillText(fitText(c, lead, colW - 130), x + 100, yy);
+    });
+    c.textAlign = "center";
+  } else if (card.kind === "clubs") {
+    c.globalAlpha = .75; c.font = `700 40px ${F}`; c.fillText(card.kicker.toUpperCase(), W / 2, 230); c.globalAlpha = 1;
+    const mw = W - 260, plan = f => {
+      c.font = `600 ${f}px ${F}`; const lh = Math.round(f * 1.25);
+      const rows = card.clubs.map(cl => { const lines = wrapLines(c, joinNames(cl.members), mw); return { cl, lines, h: 150 + lines.length * lh }; });
+      return { rows, lh, h: rows.reduce((t, x) => t + x.h + 22, 0) };
+    };
+    let fs = 40, p = plan(fs);
+    for (const f of [40, 34, 30, 27, 24, 21]) { fs = f; p = plan(f); if (p.h <= 1380) break; }
+    y = 310;
+    p.rows.forEach(({ cl, lines, h }) => {
+      const cg = c.createLinearGradient(90, y, W - 90, y + h); cg.addColorStop(0, "rgba(255,255,255,.26)"); cg.addColorStop(1, "rgba(255,255,255,.06)");
+      c.fillStyle = cg; roundRect(c, 90, y, W - 180, h, 28); c.fill(); c.strokeStyle = "rgba(255,255,255,.38)"; c.lineWidth = 3; c.stroke();
+      c.fillStyle = acc; roundRect(c, 90, y + 30, 12, h - 60, 6); c.fill();
+      c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `800 46px ${F}`; c.fillText(fitText(c, `${cl.emoji} ${cl.name}`, W - 260), 130, y + 66);
+      c.fillStyle = RW_GOLD; c.font = `600 32px ${F}`; c.fillText(fitText(c, cl.sub, W - 260), 130, y + 110);
+      c.fillStyle = "#fff"; c.font = `600 ${fs}px ${F}`; lines.forEach((l, k) => c.fillText(l, 130, y + 160 + k * p.lh));
+      y += h + 22;
+    });
+    c.textAlign = "center";
+  } else if (card.kind === "summary") {
+    c.globalAlpha = .75; c.font = `700 40px ${F}`; c.fillText(card.kicker.toUpperCase(), W / 2, 230); c.globalAlpha = 1;
+    c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 30; c.shadowOffsetY = 10;
+    c.font = `800 88px ${F}`; c.fillText(fitText(c, card.title.toUpperCase(), W - 160), W / 2, 340);
+    c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0;
+    const gap = 22, tw = (W - 180 - gap) / 2, th = 230, n = card.tiles.length;
+    card.tiles.forEach((t, k) => {
+      const wide = n % 2 && k === n - 1, w = wide ? W - 180 : tw, x = 90 + (wide ? 0 : (k % 2) * (tw + gap)), ty = 430 + Math.floor(k / 2) * (th + gap);
+      const cg = c.createLinearGradient(x, ty, x + w, ty + th); cg.addColorStop(0, "rgba(255,255,255,.28)"); cg.addColorStop(1, "rgba(255,255,255,.06)");
+      c.fillStyle = cg; roundRect(c, x, ty, w, th, 26); c.fill(); c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 3; c.stroke();
+      c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `50px ${F}`; c.fillText(t.emoji, x + 28, ty + 68); const lx = x + 28 + c.measureText(t.emoji).width + 18;
+      c.globalAlpha = .8; c.font = `700 27px ${F}`; c.fillText(fitText(c, t.label.toUpperCase(), x + w - lx - 20), lx, ty + 62); c.globalAlpha = 1;
+      c.fillStyle = k === 0 || k === 1 || k === 2 ? "#fff" : RW_GOLD; c.font = `800 62px ${F}`;
+      if (c.measureText(t.value).width <= w - 56) { c.fillText(t.value, x + 28, ty + 150); if (t.sub) { c.fillStyle = "#fff"; c.globalAlpha = .8; c.font = `500 30px ${F}`; c.fillText(fitText(c, t.sub, w - 56), x + 28, ty + 200); c.globalAlpha = 1; } }
+      else { c.font = `800 40px ${F}`; wrapLines(c, t.value, w - 56).slice(0, 3).forEach((l, q) => c.fillText(l, x + 28, ty + 128 + q * 44)); }
     });
     c.textAlign = "center";
   } else {

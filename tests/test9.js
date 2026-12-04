@@ -20,6 +20,7 @@ const matches = {
 (async () => {
   // ---------- Quien organiza (sin servidor, edita) ----------
   const app = await open({ mode: null }), { page } = app;
+  await page.emulateMedia({ reducedMotion: 'reduce' });   // sin avance automático ni animaciones: las pruebas van a su ritmo
   await page.evaluate(async d => {
     for (const id of Object.keys(rawPlayers)) await db.doc('players/' + id).delete();
     for (const id of Object.keys(d.players)) await db.doc('players/' + id).set(d.players[id]);
@@ -39,7 +40,7 @@ const matches = {
   ok('noches mágicas (hat-tricks)', by('Noches mágicas').title === '2 hat-tricks');
   const fin = cards.find(c => c.kind === 'stats');
   const rowsOf = t => fin.blocks.find(b => b.title === t).rows.map(r => r.name + ' ' + r.v).join(', ');
-  ok('historia final de estadísticas, antes del cierre', fin && cards.indexOf(fin) === cards.length - 2 && cards[cards.length - 1].kind === 'outro');
+  ok('historia final de estadísticas, antes del cierre', fin && cards.indexOf(fin) === cards.length - 3 && cards[cards.length - 2].kind === 'summary' && cards[cards.length - 1].kind === 'outro');
   ok('más partidos: los empatados, juntos en el mismo puesto', fin.blocks[0].title === 'Más partidos' && rowsOf('Más partidos') === 'Ana, Bea, Carla y Dani 5 partidos, Edu 4 partidos, Fran 1 partido' && fin.blocks[0].rows.map(r => r.medal).join('') === '🥇🥈🥉', rowsOf('Más partidos'));
   ok('más goles y más victorias', rowsOf('Más goles') === 'Bea 8 goles, Carla 4 goles, Dani 2 goles' && rowsOf('Más victorias').startsWith('Ana y Bea 4 victorias, Carla 2 victorias'), [rowsOf('Más goles'), rowsOf('Más victorias')].join(' / '));
   const many = await page.evaluate(() => {

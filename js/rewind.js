@@ -138,6 +138,8 @@ function rewindCards(year) {
 
   const pich = best(P, r => r.g);
   if (pich.length) add({ emoji: "🥇", kicker: "Pichichi", title: joinNames(names(pich)), big: cnt(pich[0].g, "gol", "goles"), sub: pich.length > 1 ? "Empatados arriba. Que lo decidan a penaltis." : "La red tiembla cuando la ve venir." });
+  const race = rewindRace(d, P);
+  if (race.length >= 3 && race[race.length - 1].rows.length >= 2) add({ kind: "race", emoji: "🏁", kicker: "La carrera del pichichi", title: "", frames: race });
   const fijo = best(P, r => r.apps, 2);
   if (fijo.length) add({ emoji: "📅", kicker: "El fijo", title: joinNames(names(fijo)), big: `${fijo[0].apps} de ${d.ms.length} partidos`, sub: "Llueva, truene o haya boda." });
   const minPj = Math.max(REWIND_MIN, Math.ceil(d.withResult * .3));
@@ -163,6 +165,9 @@ function rewindCards(year) {
         stats: `${cnt(r.apps, "partido", "partidos")} · ${cnt(r.g, "gol", "goles")}${r.pj ? ` · ${r.w}V ${r.d}E ${r.l}D` : ""}` })) });
   }
 
+  const clubs = assignClubs(squad, d);
+  if (clubs.length >= 2) add({ kind: "clubs", emoji: "🏟️", kicker: "Los clubs de la pachanga", title: "", clubs });
+
   // Las estadísticas del año: los tres primeros puestos de cada cuenta; en cada puesto salen todos los empatados
   const top = (title, score, unit) => {
     const vals = [...new Set(P.map(score).filter(v => v > 0))].sort((a, b) => b - a).slice(0, 3);
@@ -173,8 +178,58 @@ function rewindCards(year) {
     top("Más victorias", r => r.w, n => cnt(n, "victoria", "victorias"))].filter(Boolean);
   if (blocks.length) add({ kind: "stats", emoji: "📈", kicker: "Las estadísticas del año", title: "", blocks });
 
+  // El resumen del año: una sola imagen con lo esencial, para compartirla
+  const tiles = [{ emoji: "🏟️", label: "Partidos", value: String(d.ms.length) }, { emoji: "⚽", label: "Goles", value: String(d.goals) },
+    { emoji: "👟", label: "Jugadores", value: String(P.length) }];
+  if (d.withResult) tiles.push({ emoji: "⚪⚫", label: "Blanco – Oscuro", value: `${d.winsW} – ${d.winsD}`, sub: d.draws ? cnt(d.draws, "empate", "empates") : "" });
+  if (pich.length) tiles.push({ emoji: "🥇", label: "Pichichi", value: joinNames(names(pich)), sub: cnt(pich[0].g, "gol", "goles") });
+  if (fijo.length) tiles.push({ emoji: "📅", label: "El fijo", value: joinNames(names(fijo)), sub: `${fijo[0].apps} de ${d.ms.length} partidos` });
+  if (amu.length && amu[0].w) tiles.push({ emoji: "🍀", label: "El amuleto", value: joinNames(names(amu)), sub: `${pct(amu[0].w, amu[0].pj)}% de victorias` });
+  if (racha.length) tiles.push({ emoji: "🔥", label: "La racha", value: joinNames(names(racha)), sub: `${racha[0].best} victorias seguidas` });
+  if (d.biggest && d.biggest.diff >= 3) tiles.push({ emoji: "💥", label: "La mayor goleada", value: `${d.biggest.m.score.W} – ${d.biggest.m.score.D}`, sub: date(d.biggest.m) });
+  add({ kind: "summary", emoji: "🧾", kicker: `Resumen ${year}`, title: groupName(), tiles });
+
   add({ kind: "outro", emoji: "🙌", kicker: groupName(), title: `Gracias por ${year}`, sub: `Nos vemos en el campo en ${+year + 1}.` });
   return cards;
+}
+
+/* ---------- La carrera del pichichi y los clubs ---------- */
+
+const RW_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+/** Goles acumulados mes a mes: un cuadro por cada mes con partidos, con los 5 primeros en ese momento. */
+function rewindRace(d, P) {
+  const nm = {}; P.forEach(r => { nm[r.id] = r.name; });
+  const acc = {}, frames = []; let cur = null;
+  const snap = () => frames.push({ month: RW_MESES[+cur - 1], rows: Object.keys(acc).filter(id => acc[id] > 0)
+    .map(id => ({ id, name: nm[id] || nameOf(id), g: acc[id] })).sort((a, b) => b.g - a.g || a.name.localeCompare(b.name, "es")).slice(0, 5) });
+  d.ms.forEach(m => {
+    const mo = String(m.date || m.id).slice(5, 7);
+    if (cur !== null && mo !== cur) snap();
+    cur = mo;
+    SIDES.forEach(t => { const g = (m.goals && m.goals[t]) || {}; Object.keys(g).forEach(id => { if (g[id] > 0) acc[id] = (acc[id] || 0) + g[id]; }); });
+  });
+  if (cur !== null) snap();
+  return frames;
+}
+
+/** Cada uno, en un solo club: el primero de esta lista al que encaja. */
+const CLUBS = [
+  { emoji: "🎯", name: "Club del Gol", sub: "Donde hay gol, están ellos", has: (r, c) => c.gpm >= .5 },
+  { emoji: "🍀", name: "Club de los Ganadores", sub: "Con ellos en el campo, se gana", has: (r, c) => r.pj >= 3 && c.wr >= .65 },
+  { emoji: "🧱", name: "Club de los Fijos", sub: "Llueva o truene, aquí están", has: (r, c) => c.share >= .8 },
+  { emoji: "🤝", name: "Club del Empate", sub: "Ni para ti ni para mí", has: (r, c) => r.pj >= 3 && c.draw >= .34 },
+  { emoji: "🎈", name: "Club de los Intermitentes", sub: "Van y vienen, pero siempre suman", has: (r, c) => c.share <= .5 },
+  { emoji: "🍻", name: "Club del Buen Rollo", sub: "Lo importante es el tercer tiempo", has: () => true }
+];
+/** Los clubs que tienen socios: [{ emoji, name, sub, members: [nombres por orden alfabético] }]. */
+function assignClubs(squad, d) {
+  const out = CLUBS.map(cl => ({ cl, members: [] }));
+  squad.forEach(r => {
+    const c = { share: r.apps / d.ms.length, wr: r.pj ? r.w / r.pj : 0, draw: r.pj ? r.d / r.pj : 0, gpm: r.g / Math.max(r.apps, 1) };
+    out.find(o => o.cl.has(r, c)).members.push(r.name);
+  });
+  return out.filter(o => o.members.length).map(o => ({ emoji: o.cl.emoji, name: o.cl.name, sub: o.cl.sub, members: o.members.sort((a, b) => a.localeCompare(b, "es")) }));
 }
 
 /* ---------- Publicar (para que lo vean todos) ---------- */
