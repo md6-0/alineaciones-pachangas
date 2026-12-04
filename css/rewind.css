@@ -95,13 +95,6 @@ body.rw-on{overflow:hidden}
 @keyframes rwNum{0%{transform:scale(1.8);color:#ffd76a}100%{transform:none}}
 .racemonth{margin:6px 0 0;font-size:1.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
 
-/* Los clubs */
-.rwclubs{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:4px}
-.club{text-align:left;padding:8px 14px;border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.club h3{margin:0;font-size:.98rem;font-weight:800;display:flex;gap:8px;align-items:center}
-.club p{margin:0;font-size:.78rem;font-weight:600;color:#ffd76a}
-.club b{display:block;margin-top:2px;font-size:.85rem;font-weight:600;line-height:1.25}
-
 /* El resumen */
 .rwtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:6px}
 .tile{position:relative;text-align:left;padding:10px 12px;border-radius:14px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;

@@ -130,29 +130,29 @@ function rewindCards(year) {
   const add = c => cards.push(Object.assign({ kind: "award", lines: [] }, c));
   const date = m => fmtDate(m.date || m.id);
 
-  add({ kind: "intro", emoji: "🎬", kicker: groupName(), title: `Pachanga Rewind ${year}`, sub: "Lo que dio de sí el año, por las risas. Toca para seguir." });
+  add({ kind: "intro", emoji: "🎬", kicker: groupName(), title: `Pachanga Rewind ${year}` });
   add({ kind: "numbers", emoji: "📊", kicker: "El año en números", title: `${cnt(d.ms.length, "partido", "partidos")}`,
     lines: [`⚽ ${cnt(d.goals, "gol", "goles")}${d.withResult ? ` (${(d.goals / d.withResult).toFixed(1).replace(".", ",")} por partido)` : ""}`, `👟 ${cnt(P.length, "jugador distinto", "jugadores distintos")}`] });
   if (d.withResult) add({ kind: "duel", emoji: "⚪⚫", kicker: "Blanco contra Oscuro", title: `${d.winsW} – ${d.winsD}`,
-    sub: d.winsW === d.winsD ? "Empate técnico entre colores. Nadie manda aquí." : `El ${d.winsW > d.winsD ? "Blanco" : "Oscuro"} se lleva el año.`, lines: [`${cnt(d.draws, "empate", "empates")}`] });
+    lines: [`${cnt(d.draws, "empate", "empates")}`] });
 
   const pich = best(P, r => r.g);
-  if (pich.length) add({ emoji: "🥇", kicker: "Pichichi", title: joinNames(names(pich)), big: cnt(pich[0].g, "gol", "goles"), sub: pich.length > 1 ? "Empatados arriba. Que lo decidan a penaltis." : "La red tiembla cuando la ve venir." });
+  if (pich.length) add({ emoji: "🥇", kicker: "Pichichi", title: joinNames(names(pich)), big: cnt(pich[0].g, "gol", "goles") });
   const race = rewindRace(d, P);
   if (race.length >= 3 && race[race.length - 1].rows.length >= 2) add({ kind: "race", emoji: "🏁", kicker: "La carrera del pichichi", title: "", frames: race });
   const fijo = best(P, r => r.apps, 2);
-  if (fijo.length) add({ emoji: "📅", kicker: "El fijo", title: joinNames(names(fijo)), big: `${fijo[0].apps} de ${d.ms.length} partidos`, sub: "Llueva, truene o haya boda." });
+  if (fijo.length) add({ emoji: "📅", kicker: "El fijo", title: joinNames(names(fijo)), big: `${fijo[0].apps} de ${d.ms.length} partidos` });
   const minPj = Math.max(REWIND_MIN, Math.ceil(d.withResult * .3));
   const amu = best(P.filter(r => r.pj >= minPj), r => r.w / r.pj, 1e-9);
-  if (amu.length && amu[0].w) add({ emoji: "🍀", kicker: "El amuleto", title: joinNames(names(amu)), big: `${pct(amu[0].w, amu[0].pj)}% de victorias`, sub: `Con al menos ${minPj} partidos con resultado. Fichaje obligatorio.` });
+  if (amu.length && amu[0].w) add({ emoji: "🍀", kicker: "El amuleto", title: joinNames(names(amu)), big: `${pct(amu[0].w, amu[0].pj)}% de victorias` });
   const racha = best(P, r => r.best, 2);
-  if (racha.length) add({ emoji: "🔥", kicker: "La racha", title: joinNames(names(racha)), big: `${racha[0].best} victorias seguidas`, sub: "Imparable. Hasta que paró." });
+  if (racha.length) add({ emoji: "🔥", kicker: "La racha", title: joinNames(names(racha)), big: `${racha[0].best} victorias seguidas` });
   const pareja = best(d.pairs.filter(p => p.n >= 3), p => p.w * 1000 + pct(p.w, p.n), 1000);
-  if (pareja.length) { const p = pareja[0]; add({ emoji: "🤝", kicker: "La pareja letal", title: `${BY[p.a.id] ? BY[p.a.id].n : p.a.name} y ${BY[p.b.id] ? BY[p.b.id].n : p.b.name}`, big: `${cnt(p.w, "victoria", "victorias")} juntos`, sub: `En ${cnt(p.n, "partido", "partidos")} en el mismo equipo. Separadlos por el bien de la liga.` }); }
+  if (pareja.length) { const p = pareja[0]; add({ emoji: "🤝", kicker: "La pareja letal", title: `${BY[p.a.id] ? BY[p.a.id].n : p.a.name} y ${BY[p.b.id] ? BY[p.b.id].n : p.b.name}`, big: `${cnt(p.w, "victoria", "victorias")} juntos` }); }
   const riv = best(d.rivals, r => r.n, 3);
-  if (riv.length) { const r = riv[0]; add({ emoji: "⚔️", kicker: "Enemigos íntimos", title: `${BY[r.a.id] ? BY[r.a.id].n : r.a.name} contra ${BY[r.b.id] ? BY[r.b.id].n : r.b.name}`, big: `${r.n} veces frente a frente`, sub: "El reparto lo quiso así. Fuera del campo, todo bien." }); }
-  if (d.biggest && d.biggest.diff >= 3) { const m = d.biggest.m; add({ emoji: "💥", kicker: "La mayor goleada", title: `${m.score.W} – ${m.score.D}`, big: date(m), sub: `Ganó el ${m.score.W > m.score.D ? "Blanco" : "Oscuro"}. Mejor no recordárselo al otro.` }); }
-  if (d.crazy && d.crazy.tot >= 8 && d.crazy.m !== (d.biggest && d.biggest.m)) { const m = d.crazy.m; add({ emoji: "🎢", kicker: "El partido más loco", title: `${m.score.W} – ${m.score.D}`, big: date(m), sub: `${cnt(d.crazy.tot, "gol", "goles")} en un solo día. Los porteros aún lo sueñan.` }); }
+  if (riv.length) { const r = riv[0]; add({ emoji: "⚔️", kicker: "Enemigos íntimos", title: `${BY[r.a.id] ? BY[r.a.id].n : r.a.name} contra ${BY[r.b.id] ? BY[r.b.id].n : r.b.name}`, big: `${r.n} veces frente a frente` }); }
+  if (d.biggest && d.biggest.diff >= 3) { const m = d.biggest.m; add({ emoji: "💥", kicker: "La mayor goleada", title: `${m.score.W} – ${m.score.D}`, big: date(m) }); }
+  if (d.crazy && d.crazy.tot >= 8 && d.crazy.m !== (d.biggest && d.biggest.m)) { const m = d.crazy.m; add({ emoji: "🎢", kicker: "El partido más loco", title: `${m.score.W} – ${m.score.D}`, big: date(m) }); }
   if (d.hattricks.length) add({ emoji: "🎩", kicker: "Noches mágicas", title: cnt(d.hattricks.length, "hat-trick", "hat-tricks"), lines: d.hattricks.map(h => `${h.name}: ${h.n} goles · ${fmtDate(h.date)}`) });
 
   // La plantilla: un cromo para cada uno con al menos REWIND_MIN partidos, hasta 4 por historia (repartidos a partes iguales)
@@ -165,8 +165,6 @@ function rewindCards(year) {
         stats: `${cnt(r.apps, "partido", "partidos")} · ${cnt(r.g, "gol", "goles")}${r.pj ? ` · ${r.w}V ${r.d}E ${r.l}D` : ""}` })) });
   }
 
-  const clubs = assignClubs(squad, d);
-  if (clubs.length >= 2) add({ kind: "clubs", emoji: "🏟️", kicker: "Los clubs de la pachanga", title: "", clubs });
 
   // Las estadísticas del año: los tres primeros puestos de cada cuenta; en cada puesto salen todos los empatados
   const top = (title, score, unit) => {
@@ -189,11 +187,11 @@ function rewindCards(year) {
   if (d.biggest && d.biggest.diff >= 3) tiles.push({ emoji: "💥", label: "La mayor goleada", value: `${d.biggest.m.score.W} – ${d.biggest.m.score.D}`, sub: date(d.biggest.m) });
   add({ kind: "summary", emoji: "🧾", kicker: `Resumen ${year}`, title: groupName(), tiles });
 
-  add({ kind: "outro", emoji: "🙌", kicker: groupName(), title: `Gracias por ${year}`, sub: `Nos vemos en el campo en ${+year + 1}.` });
+  add({ kind: "outro", emoji: "🙌", kicker: groupName(), title: `Gracias por ${year}` });
   return cards;
 }
 
-/* ---------- La carrera del pichichi y los clubs ---------- */
+/* ---------- La carrera del pichichi ---------- */
 
 const RW_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
@@ -209,25 +207,6 @@ function rewindRace(d, P) {
         .sort((x, y) => y.g - x.g || x.name.localeCompare(y.name, "es")) });
   });
   return frames;
-}
-
-/** Cada uno, en un solo club: el primero de esta lista al que encaja. */
-const CLUBS = [
-  { emoji: "🎯", name: "Club del Gol", sub: "Donde hay gol, están ellos", has: (r, c) => c.gpm >= .5 },
-  { emoji: "🍀", name: "Club de los Ganadores", sub: "Con ellos en el campo, se gana", has: (r, c) => r.pj >= 3 && c.wr >= .65 },
-  { emoji: "🧱", name: "Club de los Fijos", sub: "Llueva o truene, aquí están", has: (r, c) => c.share >= .8 },
-  { emoji: "🤝", name: "Club del Empate", sub: "Ni para ti ni para mí", has: (r, c) => r.pj >= 3 && c.draw >= .34 },
-  { emoji: "🎈", name: "Club de los Intermitentes", sub: "Van y vienen, pero siempre suman", has: (r, c) => c.share <= .5 },
-  { emoji: "🍻", name: "Club del Buen Rollo", sub: "Lo importante es el tercer tiempo", has: () => true }
-];
-/** Los clubs que tienen socios: [{ emoji, name, sub, members: [nombres por orden alfabético] }]. */
-function assignClubs(squad, d) {
-  const out = CLUBS.map(cl => ({ cl, members: [] }));
-  squad.forEach(r => {
-    const c = { share: r.apps / d.ms.length, wr: r.pj ? r.w / r.pj : 0, draw: r.pj ? r.d / r.pj : 0, gpm: r.g / Math.max(r.apps, 1) };
-    out.find(o => o.cl.has(r, c)).members.push(r.name);
-  });
-  return out.filter(o => o.members.length).map(o => ({ emoji: o.cl.emoji, name: o.cl.name, sub: o.cl.sub, members: o.members.sort((a, b) => a.localeCompare(b, "es")) }));
 }
 
 /* ---------- Publicar (para que lo vean todos) ---------- */

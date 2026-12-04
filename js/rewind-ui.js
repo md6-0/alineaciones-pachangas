@@ -44,7 +44,7 @@ const rwReduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion
 /** Lo que dura cada historia en pantalla (las de mucho contenido, más). */
 /** Cada cuadro de la carrera dura menos cuantos más partidos haya, para que la carrera entera no pase de ~40 s. */
 const raceMs = c => Math.round(Math.max(500, Math.min(2000, 40000 / c.frames.length)));
-const rwMs = c => c.kind === "race" ? c.frames.length * raceMs(c) + 3500 : ["squad", "stats", "clubs", "summary"].includes(c.kind) ? 9000 : 6000;
+const rwMs = c => c.kind === "race" ? c.frames.length * raceMs(c) + 3500 : ["squad", "stats", "summary"].includes(c.kind) ? 9000 : 6000;
 let rwTimer = 0, rwStart = 0, rwLeft = 0, rwHeld = false, rwRaceT = 0, rwNoClick = 0;
 
 function openRewind(year) {
@@ -132,12 +132,10 @@ function cardHTML(c) {
     const rh = Math.max(26, Math.min(44, Math.floor(520 / ids.length)));   // con muchos goleadores, filas más bajas
     return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${ids.length};--rh:${rh}px;--fs:${Math.max(.7, Math.min(1, rh / 44)).toFixed(2)}rem;--rt:${Math.round(raceMs(c) * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
   }
-  if (c.kind === "clubs") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwclubs">${c.clubs.map(cl =>
-    `<section class="club"><h3><span>${cl.emoji}</span>${esc(cl.name)}</h3><p>${esc(cl.sub)}</p><b>${esc(joinNames(cl.members))}</b></section>`).join("")}</div>`;
   if (c.kind === "summary") return `<p class="rwk">${esc(c.kicker)}</p><h2 class="rwt sum">${esc(c.title)}</h2><div class="rwtiles">${c.tiles.map(t =>
     `<div class="tile"><span class="te">${t.emoji}</span><small>${esc(t.label)}</small><b>${esc(t.value)}</b>${t.sub ? `<em>${esc(t.sub)}</em>` : ""}</div>`).join("")}</div>`;
   return `<div class="rwe"><span>${c.emoji}</span></div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}">${c.kind === "numbers" ? countHTML(c.title) : esc(c.title)}</h2>`
-    + (c.big ? `<p class="rwb">${/^\d/.test(c.big) ? countHTML(c.big) : esc(c.big)}</p>` : "") + (c.sub ? `<p class="rws">${esc(c.sub)}</p>` : "")
+    + (c.big ? `<p class="rwb">${/^\d/.test(c.big) ? countHTML(c.big) : esc(c.big)}</p>` : "")
     + (c.lines.length ? `<ul class="rwl">${c.lines.map(l => `<li>${c.kind === "numbers" ? countHTML(l) : esc(l)}</li>`).join("")}</ul>` : "");
 }
 
@@ -300,26 +298,6 @@ function drawRewindCard(card, i) {
       c.fillStyle = "#fff"; c.font = `600 36px ${F}`; c.fillText(fitText(c, st.lead, colW - 190), x + 170, yy);
     });
     c.textAlign = "center";
-  } else if (card.kind === "clubs") {
-    c.globalAlpha = .75; c.font = `700 40px ${F}`; c.fillText(card.kicker.toUpperCase(), W / 2, 230); c.globalAlpha = 1;
-    const mw = W - 260, plan = f => {
-      c.font = `600 ${f}px ${F}`; const lh = Math.round(f * 1.25);
-      const rows = card.clubs.map(cl => { const lines = wrapLines(c, joinNames(cl.members), mw); return { cl, lines, h: 150 + lines.length * lh }; });
-      return { rows, lh, h: rows.reduce((t, x) => t + x.h + 22, 0) };
-    };
-    let fs = 40, p = plan(fs);
-    for (const f of [40, 34, 30, 27, 24, 21]) { fs = f; p = plan(f); if (p.h <= 1380) break; }
-    y = 310;
-    p.rows.forEach(({ cl, lines, h }) => {
-      const cg = c.createLinearGradient(90, y, W - 90, y + h); cg.addColorStop(0, "rgba(255,255,255,.26)"); cg.addColorStop(1, "rgba(255,255,255,.06)");
-      c.fillStyle = cg; roundRect(c, 90, y, W - 180, h, 28); c.fill(); c.strokeStyle = "rgba(255,255,255,.38)"; c.lineWidth = 3; c.stroke();
-      c.fillStyle = acc; roundRect(c, 90, y + 30, 12, h - 60, 6); c.fill();
-      c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `800 46px ${F}`; c.fillText(fitText(c, `${cl.emoji} ${cl.name}`, W - 260), 130, y + 66);
-      c.fillStyle = RW_GOLD; c.font = `600 32px ${F}`; c.fillText(fitText(c, cl.sub, W - 260), 130, y + 110);
-      c.fillStyle = "#fff"; c.font = `600 ${fs}px ${F}`; lines.forEach((l, k) => c.fillText(l, 130, y + 160 + k * p.lh));
-      y += h + 22;
-    });
-    c.textAlign = "center";
   } else if (card.kind === "summary") {
     c.globalAlpha = .75; c.font = `700 40px ${F}`; c.fillText(card.kicker.toUpperCase(), W / 2, 230); c.globalAlpha = 1;
     c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 30; c.shadowOffsetY = 10;
@@ -359,7 +337,6 @@ function drawRewindCard(card, i) {
         c.fillStyle = RW_GOLD; c.fillText(card.big, W / 2, py + 82); c.fillStyle = "#fff"; y = py + 120;
       } else { c.fillStyle = RW_GOLD; c.font = `800 60px ${F}`; y = wrapCenter(c, card.big, W / 2, y + 60, W - 160, 72); c.fillStyle = "#fff"; }
     }
-    if (card.sub) { c.globalAlpha = .9; c.font = `500 46px ${F}`; y = wrapCenter(c, card.sub, W / 2, y + 70, W - 200, 60); c.globalAlpha = 1; }
     if (card.lines.length) { c.font = `600 42px ${F}`; y += 30; card.lines.forEach(l => { y = wrapCenter(c, l, W / 2, y + 20, W - 200, 54); }); }
   }
   c.fillStyle = acc; roundRect(c, W / 2 - 60, H - 190, 120, 8, 4); c.fill(); c.fillStyle = "#fff";

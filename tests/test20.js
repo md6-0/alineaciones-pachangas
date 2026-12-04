@@ -1,4 +1,4 @@
-/* Rewind: carrera del pichichi, clubs, resumen, avance automático con pausa y cifras que suben. */
+/* Rewind: carrera del pichichi, resumen, avance automático con pausa y cifras que suben. */
 const { open, checker, tab, toastText } = require('./helpers');
 const { ok, done } = checker();
 
@@ -30,15 +30,10 @@ const matches = {
   ok('un cuadro por partido', race.frames.length === 5 && race.frames[0].label === 'Partido 1 · 5 ene' && race.frames[4].label === 'Partido 5 · 5 may', race.frames.map(f => f.label).join());
   ok('acumulado: Bea 8 goles al final, primera', race.frames[4].rows[0].name === 'Bea' && race.frames[4].rows[0].g === 8 && race.frames[4].rows.length === 4, JSON.stringify(race.frames[4].rows));
   ok('tras el primer partido: Bea 3 y Dani 1', race.frames[0].rows.map(r => r.name + r.g).join() === 'Bea3,Dani1', JSON.stringify(race.frames[0].rows));
-  const clubs = cards.find(c => c.kind === 'clubs');
-  ok('clubs tras la plantilla y antes de las estadísticas', clubs && cards.indexOf(clubs) === cards.findIndex(c => c.kind === 'stats') - 1);
-  const socios = clubs.clubs.flatMap(c => c.members);
-  ok('cada uno con cromo está en un solo club', socios.slice().sort().join() === 'Ana,Bea,Carla,Dani,Edu', socios.join());
-  ok('Bea, en el club del gol', clubs.clubs.find(c => c.name === 'Club del Gol').members.includes('Bea'));
   const sum = cards.find(c => c.kind === 'summary');
   ok('resumen con partidos, goles y jugadores', sum.tiles.slice(0, 3).map(t => t.value).join() === '5,15,6', JSON.stringify(sum.tiles.slice(0, 3)));
   ok('resumen con pichichi y goleada', sum.tiles.some(t => t.label === 'Pichichi' && t.value === 'Bea') && sum.tiles.some(t => t.label === 'La mayor goleada'));
-  ok('las imágenes de las historias nuevas se dibujan', (await page.evaluate(() => rewindCards('2025').filter(c => ['race', 'clubs', 'summary'].includes(c.kind)).map((c, i) => { const v = drawRewindCard(c, i); return v.width + 'x' + v.height; }).join())) === '1080x1920,1080x1920,1080x1920');
+  ok('las imágenes de las historias nuevas se dibujan', (await page.evaluate(() => rewindCards('2025').filter(c => ['race', 'summary'].includes(c.kind)).map((c, i) => { const v = drawRewindCard(c, i); return v.width + 'x' + v.height; }).join())) === '1080x1920,1080x1920');
 
   // ---------- En pantalla ----------
   await page.emulateMedia({ reducedMotion: 'no-preference' });
