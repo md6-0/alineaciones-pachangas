@@ -129,3 +129,17 @@ wipeBtn.addEventListener("click", async () => {
   catch (e) { toast(e && e.code === "invalid_argument" ? "No tienes permiso para borrar los datos." : "El borrado se cortó a medias. Vuelve a pulsar para terminar."); }
   wipeBtn.disabled = false; disarm(wipeBtn, "Borrar todo");
 });
+
+/* Estilo nuevo (prueba): el del Rewind en toda la app; solo se recuerda en este dispositivo */
+const temaBtn = $("#tema");
+function paintTema() {
+  const on = document.documentElement.classList.contains("nuevo");
+  temaBtn.textContent = on ? "Quitar" : "Probar";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = on ? "#5fae85" : "#1d3327";
+}
+temaBtn.addEventListener("click", () => {
+  const on = document.documentElement.classList.toggle("nuevo");
+  try { if (on) localStorage.setItem("pach-tema", "nuevo"); else localStorage.removeItem("pach-tema"); } catch {}
+  paintTema();
+});
+paintTema();
