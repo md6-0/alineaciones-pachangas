@@ -11,7 +11,7 @@ const { ok, done } = checker();
     await db.doc('matches/2026-10-18').set(mk('2026-10-18', 2, 2));
     await db.doc('matches/2026-09-27').set(mk('2026-09-27', null));
   });
-  await tab(page, 'hist'); await page.waitForTimeout(250);
+  await tab(page, 'hist'); await page.click('#p-hist [data-sub=cal]'); await page.waitForTimeout(250);
   ok('empieza en la vista del año', /2026/.test(await page.locator('.calhead h2').innerText()) && (await page.locator('.cm').count()) === 12);
   ok('octubre 2 partidos y septiembre 1', /2 partidos/.test(await page.locator('[data-cmonth="2026-10"]').getAttribute('aria-label')) && /1 partido/.test(await page.locator('[data-cmonth="2026-09"]').getAttribute('aria-label')));
   await page.click('[data-cmonth="2026-10"]');

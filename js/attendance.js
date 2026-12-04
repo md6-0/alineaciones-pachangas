@@ -23,7 +23,8 @@ function computeAttendance(list, range) {
 function renderAttendance() {
   const box = $("#attend");
   if (!box) return;
-  if (!canEdit() || !loaded || !histLoaded || !matches.length || !P.length) { box.innerHTML = ""; return; }
+  if (!canEdit() || !loaded || !histLoaded || !P.length) { box.innerHTML = ""; return; }
+  if (!matches.length) { box.innerHTML = emptyHTML("La asistencia sale cuando haya partidos en el historial.", "alin", "Ir a Partido"); return; }
   const { total, rows } = computeAttendance(matches, attRange);
   const seg = `<div class="seg" id="attseg" role="group" aria-label="Periodo de la asistencia">
     <button type="button" data-att="all" aria-pressed="${attRange === "all"}">Todo</button><button type="button" data-att="10" aria-pressed="${attRange === "10"}">Últimos 10</button></div>`;

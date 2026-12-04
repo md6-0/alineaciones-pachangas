@@ -27,9 +27,11 @@ const { ok, done } = checker();
   await tab(page, 'jug');
 
   // Pasarlo a fijos y de vuelta
+  await page.click('#p-jug [data-sub=wild]');   // en el móvil, cada lista es una subsección
   await row.first().locator('[data-more]').click(); await row.first().locator('[data-kind]').click(); await page.waitForTimeout(150);
   ok('pasa a fijos', (await titles()).join('|') === 'Fijos · 25|Wildcards · 0' && (await page.innerText('#pcount')) === '25 fijos');
   ok('el botón ahora ofrece pasarlo a wildcards', (await page.locator('#plist .plgroup').first().locator('.plrow').last().locator('[data-kind]').innerText()) === 'A wildcards');
+  await page.click('#p-jug [data-sub=fijos]');
   const inv = page.locator('#plist .plrow', { has: page.locator('input[value="Invitado Uno"]') });
   await inv.locator('[data-more]').click(); await inv.locator('[data-kind]').click(); await page.waitForTimeout(150);
   ok('y vuelve a wildcards', (await titles()).join('|') === 'Fijos · 24|Wildcards · 1');

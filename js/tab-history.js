@@ -159,6 +159,7 @@ $("#cal").addEventListener("click", e => {
   const day = e.target.closest("[data-cday]"); if (!day) return;
   const m = matches.find(x => matchDate(x) === day.dataset.cday); if (!m) return;
   const card = hlist.querySelector(`.match[data-id="${CSS.escape(m.id)}"]`); if (!card) return;
+  setSub("hist", "lista");   // en el móvil, el calendario y la lista son subsecciones distintas
   card.scrollIntoView({ behavior: "smooth", block: "start" });
   card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
 });

@@ -1,0 +1,33 @@
+/* Subsecciones en el móvil: Jugadores, Historial y Estadísticas enseñan una parte cada vez; en pantalla ancha, todo. */
+const { open, checker, tab } = require('./helpers');
+const { ok, done } = checker();
+const vis = (page, q) => page.locator(q).first().isVisible();
+
+(async () => {
+  let app = await open({ mode: null }), { page } = app;
+  await tab(page, 'jug');
+  ok(await vis(page, '#p-jug .subseg'), 'Jugadores tiene selector arriba');
+  ok(await vis(page, '.plgroup[data-subsec=fijos]') && !(await vis(page, '.plgroup[data-subsec=wild]')), 'empieza en Fijos');
+  await page.click('#p-jug [data-sub=wild]');
+  ok(await vis(page, '.plgroup[data-subsec=wild]') && !(await vis(page, '.plgroup[data-subsec=fijos]')), 'Wildcards enseña solo esa lista');
+  ok(await page.inputValue('#newkind') === 'wild', 'y Añadir va a wildcards');
+  await page.click('#p-jug [data-sub=asis]');
+  ok(await vis(page, '#attend') && !(await vis(page, '#p-jug .ptools')), 'Asistencia sin el formulario de añadir');
+  await tab(page, 'stats');
+  ok(await vis(page, '#p-stats .subseg') && await page.getAttribute('#p-stats [data-sub=goles]', 'aria-pressed') === 'true', 'Estadísticas empieza en Goles');
+  await tab(page, 'hist');
+  ok(await vis(page, '#hlist') && !(await vis(page, '#cal')), 'Historial empieza en la lista de partidos');
+  await page.click('#p-hist [data-sub=cal]');
+  ok(await vis(page, '#cal') && !(await vis(page, '#hlist')), 'Calendario enseña solo el calendario');
+  await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(600);
+  await tab(page, 'hist');
+  ok(await vis(page, '#cal'), 'recuerda la subsección elegida');
+  ok(app.errors.length === 0, 'sin errores', app.errors.join('; '));
+  await app.close();
+  // En pantalla ancha no hay selector y se ve todo
+  app = await open({ mode: null, viewport: { width: 1100, height: 900 } }); page = app.page;
+  await tab(page, 'jug');
+  ok(!(await vis(page, '#p-jug .subseg')) && await vis(page, '.plgroup[data-subsec=fijos]') && await vis(page, '.plgroup[data-subsec=wild]'), 'en pantalla ancha, todo a la vez');
+  await app.close();
+  done();
+})();

@@ -179,7 +179,7 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.34.5</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.35.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
 
   <dialog id="fichadlg" aria-labelledby="fichatitle">
@@ -193,6 +193,7 @@
   </dialog>
 
   <section id="p-stats" class="folder" role="tabpanel" aria-labelledby="t-stats" hidden>
+    <div class="seg subseg" role="group" aria-label="Qué tabla"><button type="button" data-sub="goles">Goles</button><button type="button" data-sub="pj">Partidos</button><button type="button" data-sub="gep">G/E/P</button></div>
     <div id="rwbox"></div>
     <div class="sbar"><button class="btn ghost" id="fichabtn" type="button">Fichas ▾</button><div class="share">
       <button class="btn" id="scbtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
@@ -208,8 +209,9 @@
   </section>
 
   <section id="p-hist" class="folder" role="tabpanel" aria-labelledby="t-hist" hidden>
-    <div class="cal" id="cal"></div>
-    <div class="hlist" id="hlist"></div>
+    <div class="seg subseg" role="group" aria-label="Vista del historial"><button type="button" data-sub="lista">Partidos</button><button type="button" data-sub="cal">Calendario</button></div>
+    <div class="cal" id="cal" data-subsec="cal"></div>
+    <div class="hlist" id="hlist" data-subsec="lista"></div>
   </section>
 
   <section id="p-pag" class="folder" role="tabpanel" aria-labelledby="t-pag" hidden>
@@ -229,7 +231,8 @@
 
   <section id="p-jug" class="folder" role="tabpanel" aria-labelledby="t-jug" hidden>
     <div class="pcol">
-      <div class="ptools">
+      <div class="seg subseg" role="group" aria-label="Qué lista"><button type="button" data-sub="fijos">Fijos</button><button type="button" data-sub="wild">Wildcards</button><button type="button" data-sub="asis">Asistencia</button></div>
+      <div class="ptools" data-subsec="fijos wild">
         <span class="pcount" id="pcount"></span>
         <form class="addrow" id="addform">
           <input id="newname" type="text" placeholder="Nombre del jugador" aria-label="Nombre del nuevo jugador" maxlength="25">
@@ -238,8 +241,8 @@
         </form>
       </div>
       <div class="plistwrap" id="plist"></div>
-      <div class="attend" id="attend"></div>
-      <p class="hint" id="phint">Los cambios se guardan al salir de cada casilla. Marca varias posiciones si alguien es polivalente. Fijos son los de siempre; wildcards, quienes se apuntan alguna vez y aún no se sabe si serán fijos (pásalos de una lista a otra con el botón de cada fila). En cada equipo va a la portería quien tenga la posición POR.</p>
+      <div class="attend" id="attend" data-subsec="asis"></div>
+      <p class="hint" id="phint" data-subsec="fijos wild">Los cambios se guardan al salir de cada casilla. Marca varias posiciones si alguien es polivalente. Fijos son los de siempre; wildcards, quienes se apuntan alguna vez y aún no se sabe si serán fijos (pásalos de una lista a otra con el botón de cada fila). En cada equipo va a la portería quien tenga la posición POR.</p>
     </div>
   </section>
 </div>

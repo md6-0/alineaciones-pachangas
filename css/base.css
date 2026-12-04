@@ -121,3 +121,15 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
   #t-stats .tl{display:none}#t-stats .ts{display:inline}
   .folder{border-radius:14px}
 }
+
+/* Subsecciones (Jugadores, Historial, Estadísticas): solo en el móvil; en pantalla ancha se ve todo a la vez */
+.subseg{display:none}
+@media (max-width:760px){
+  .subseg{display:flex;width:100%;box-sizing:border-box;margin-bottom:18px}
+  .subseg button{flex:1 1 0;min-width:0;font-weight:700;font-stretch:85%}
+  [data-sub=fijos] [data-subsec]:not([data-subsec~=fijos]),[data-sub=wild] [data-subsec]:not([data-subsec~=wild]),
+  [data-sub=asis] [data-subsec]:not([data-subsec~=asis]),[data-sub=lista] [data-subsec]:not([data-subsec~=lista]),
+  [data-sub=cal] [data-subsec]:not([data-subsec~=cal]),[data-sub=goles] [data-subsec]:not([data-subsec~=goles]),
+  [data-sub=pj] [data-subsec]:not([data-subsec~=pj]),[data-sub=gep] [data-subsec]:not([data-subsec~=gep]){display:none}
+  .attend{margin-top:0}
+}

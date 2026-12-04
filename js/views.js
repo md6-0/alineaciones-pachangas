@@ -32,3 +32,23 @@ $(".tabs").addEventListener("click", e => {
   if (RENDER_TAB[st.tab]) RENDER_TAB[st.tab]();
 });
 
+/* Subsecciones de Jugadores, Historial y Estadísticas. En el móvil, un selector arriba de la pestaña enseña una
+   parte cada vez (los elementos llevan data-subsec con las subsecciones en las que salen); en pantalla ancha se ve todo. */
+const SUBS = { jug: ["fijos", "wild", "asis"], hist: ["lista", "cal"], stats: ["goles", "pj", "gep"] };
+const subOf = tab => SUBS[tab].includes((st.sub || {})[tab]) ? st.sub[tab] : SUBS[tab][0];
+function paintSubs() {
+  for (const t of Object.keys(SUBS)) {
+    const sub = subOf(t);
+    $("#p-" + t).dataset.sub = sub;
+    document.querySelectorAll(`#p-${t} .subseg [data-sub]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === sub));
+  }
+}
+function setSub(tab, sub) {
+  st.sub = Object.assign({}, st.sub, { [tab]: sub }); save(); paintSubs();
+  if (tab === "jug" && sub !== "asis") $("#newkind").value = sub === "wild" ? "wild" : "fijo";   // Añadir va a la lista que se ve
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".subseg [data-sub]"); if (!b) return;
+  setSub(b.closest("[role=tabpanel]").id.slice(2), b.dataset.sub);
+});
+paintSubs();

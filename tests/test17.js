@@ -12,7 +12,7 @@ const { ok, done } = checker();
     await db.doc('matches/2026-10-18').set(mk('2026-10-18', [a], []));
     return [a.n, b.n, c.n];
   });
-  await tab(page, 'jug'); await page.waitForTimeout(300);
+  await tab(page, 'jug'); await page.click('#p-jug [data-sub=asis]'); await page.waitForTimeout(300);
   ok('hay sección de asistencia', await page.isVisible('#attend .attrow'));
   const first = await page.locator('.attrow').first().innerText();
   ok('el primero es quien más ha ido (3 de 3, 100%)', first.includes(names[0]) && /3\/3/.test(first) && /100%/.test(first), first);
