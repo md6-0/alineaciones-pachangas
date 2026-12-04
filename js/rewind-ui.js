@@ -52,6 +52,7 @@ const rwReduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion
 /** Cada cuadro de la carrera dura menos cuantos más partidos haya, para que la carrera entera no pase de ~40 s. */
 const raceMs = c => Math.round(Math.max(500, Math.min(2000, 40000 / c.frames.length)));
 const rwMs = c => c.kind === "race" ? c.frames.length * raceMs(c) + 3500 : ["squad", "stats", "summary"].includes(c.kind) ? 9000 : 6000;
+let rwWipeT = 0, rwPending = null, rwWheelT = 0;
 let rwTimer = 0, rwStart = 0, rwLeft = 0, rwHeld = false, rwRaceT = 0, rwNoClick = 0;
 
 function openRewind(year) {
@@ -61,12 +62,12 @@ function openRewind(year) {
   $("#rw").hidden = false; document.body.classList.add("rw-on");
   paintRewind();
 }
-function closeRewind() { clearTimeout(rwTimer); clearInterval(rwRaceT); rwHeld = false; rw = null; $("#rw").hidden = true; $("#rw").classList.remove("paused"); document.body.classList.remove("rw-on"); }
+function closeRewind() { clearTimeout(rwWipeT); rwPending = null; $("#rw").classList.remove("painted"); $("#rwwipe").classList.remove("on", "back"); clearTimeout(rwTimer); clearInterval(rwRaceT); rwHeld = false; rw = null; $("#rw").hidden = true; $("#rw").classList.remove("paused"); document.body.classList.remove("rw-on"); }
 function stepRewind(d) {
   if (!rw) return;
   const i = rw.i + d;
   if (i >= rw.cards.length) { closeRewind(); return; }
-  rw.i = Math.max(0, i); paintRewind();
+  rw.dir = d; rw.i = Math.max(0, i); paintRewind();
 }
 
 /** Pasa sola a la siguiente historia (la última se queda); no lo hace con «reducir movimiento». */
@@ -126,6 +127,11 @@ function rwCount() {
   });
 }
 /** «8 goles» → el 8 es una cifra que sube. */
+/** Cada letra sube desde detrás de una máscara, una tras otra. */
+function kin(text) {
+  let n = 0;
+  return String(text).split(" ").map(w => `<span class="w">${[...w].map(ch => `<span class="l" style="--i:${Math.min(n++, 30)}">${esc(ch)}</span>`).join("")}</span>`).join(" ");
+}
 const countHTML = text => { const m = /^(\D*)(\d+)([\s\S]*)$/.exec(String(text)); return m ? `${esc(m[1])}<span data-n="${m[2]}">${m[2]}</span>${esc(m[3])}` : esc(text); };
 
 function cardHTML(c) {
@@ -139,17 +145,33 @@ function cardHTML(c) {
     const rh = Math.max(26, Math.min(44, Math.floor(520 / ids.length)));   // con muchos goleadores, filas más bajas
     return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${ids.length};--rh:${rh}px;--fs:${Math.max(.7, Math.min(1, rh / 44)).toFixed(2)}rem;--rt:${Math.round(raceMs(c) * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
   }
-  if (c.kind === "summary") return `<p class="rwk">${esc(c.kicker)}</p><h2 class="rwt sum">${esc(c.title)}</h2><div class="rwtiles">${c.tiles.map(t =>
+  if (c.kind === "summary") return `<p class="rwk">${esc(c.kicker)}</p><h2 class="rwt sum kin">${kin(c.title)}</h2><div class="rwtiles">${c.tiles.map(t =>
     `<div class="tile"><span class="te">${t.emoji}</span><small>${esc(t.label)}</small><b>${esc(t.value)}</b>${t.sub ? `<em>${esc(t.sub)}</em>` : ""}</div>`).join("")}</div>`;
-  return `<div class="rwe"><span>${c.emoji}</span></div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}">${c.kind === "numbers" ? countHTML(c.title) : esc(c.title)}</h2>`
+  return `<div class="rwe"><span>${c.emoji}</span></div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}${c.kind === "numbers" ? "" : " kin"}">${c.kind === "numbers" ? countHTML(c.title) : kin(c.title)}</h2>`
     + (c.big ? `<p class="rwb">${/^\d/.test(c.big) ? countHTML(c.big) : esc(c.big)}</p>` : "")
     + (c.lines.length ? `<ul class="rwl">${c.lines.map(l => `<li>${c.kind === "numbers" ? countHTML(l) : esc(l)}</li>`).join("")}</ul>` : "");
 }
 
-function paintRewind() {
-  const c = rw.cards[rw.i], st = rwStyle(rw.i), el = $("#rw");
+/** Los colores del texto cambian al momento; los del fondo (la «escena»), cuando termina el relevo, para que no se vean mezclados. */
+function rwApplyContent(el, st) {
   el.style.setProperty("--rbg", st.bg); el.style.setProperty("--rfgc", st.fg.join(" ")); el.style.setProperty("--racc", st.acc); el.style.setProperty("--ron", st.on);
+}
+function rwApplyScene(el, st) { el.style.setProperty("--sbg", st.bg); el.style.setProperty("--sfgc", st.fg.join(" ")); }
+function paintRewind() {
+  const c = rw.cards[rw.i], st = rwStyle(rw.i), el = $("#rw"), wipe = $("#rwwipe"), dir = rw.dir || 0, anim = dir && !rwReduced() && el.classList.contains("painted");
+  if (rwPending) { clearTimeout(rwWipeT); rwApplyScene(el, rwPending); rwPending = null; wipe.classList.remove("on", "back"); }   // acaba el relevo anterior
+  if (anim) {   // el color nuevo sube desde abajo (o baja desde arriba si se vuelve atrás) y tapa al anterior
+    rwApplyScene(wipe, st); wipe.classList.remove("on", "back"); void wipe.offsetWidth; wipe.classList.add("on"); wipe.classList.toggle("back", dir < 0);
+    rwApplyContent(el, st);
+    rwPending = st; rwWipeT = setTimeout(() => { rwApplyScene(el, st); rwPending = null; wipe.classList.remove("on", "back"); }, 600);
+  } else { rwApplyContent(el, st); rwApplyScene(el, st); }
+  el.classList.add("painted"); el.dataset.kind = c.kind;
+  const card = $("#rwcard"); card.style.setProperty("--base", anim ? ".32s" : ".02s"); card.style.setProperty("--from", dir < 0 ? "-70px" : "70px");
   $("#rwnum").textContent = String(rw.i + 1).padStart(2, "0");
+  const tape = `${c.kicker} ★ PACHANGA REWIND ${rw.year} ★ `.toUpperCase(), big = `${c.kicker} `.toUpperCase();
+  $("#rwmarq").innerHTML = `<div class="tape"><div class="tt"><span>${esc(tape.repeat(5))}</span><span>${esc(tape.repeat(5))}</span></div></div><div class="giant"><div class="tt"><span>${esc(big.repeat(4))}</span><span>${esc(big.repeat(4))}</span></div></div>`;
+  $("#rwhint").hidden = rw.i > 1 || rwReduced();
+  ["#rwnum", "#rwmarq"].forEach(q => { const e = $(q); e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });   // vuelven a aparecer con cada historia
   const colors = [st.acc, `rgb(${st.fg.join(",")})`, st.acc, `rgb(${st.fg.join(",")})`];
   $("#rwfx").innerHTML = rwFiesta(c) ? Array.from({ length: 26 }, (_, k) => `<span style="left:${Math.round(Math.random() * 100)}%;background:${colors[k % 4]};width:${7 + k % 4 * 3}px;height:${7 + k % 3 * 3}px;animation-duration:${(3.2 + Math.random() * 3).toFixed(1)}s;animation-delay:${(-Math.random() * 5).toFixed(1)}s"></span>`).join("") : "";
   $("#rwbars").innerHTML = rw.cards.map((_, i) => `<i class="${i < rw.i ? "done" : i === rw.i ? "now" : ""}"></i>`).join("");
@@ -175,8 +197,23 @@ document.addEventListener("visibilitychange", () => { if (rw) { if (document.hid
 $("#rwclose").addEventListener("click", closeRewind);
 document.addEventListener("keydown", e => {
   if (!rw) return;
-  if (e.key === "Escape") closeRewind(); else if (e.key === "ArrowRight") stepRewind(1); else if (e.key === "ArrowLeft") stepRewind(-1);
+  if (e.key === "Escape") closeRewind();
+  else if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key)) stepRewind(1);
+  else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) stepRewind(-1);
 });
+/* Deslizar hacia arriba pasa a la siguiente (como en las stories de móvil); hacia abajo, a la anterior. También la rueda. */
+let rwSwipe = null;
+$("#rw").addEventListener("pointerdown", e => { rwSwipe = e.target.closest("#rwshare, #rwclose") ? null : { x: e.clientX, y: e.clientY }; });
+$("#rw").addEventListener("pointerup", e => {
+  const s0 = rwSwipe; rwSwipe = null;
+  if (!s0 || !rw) return;
+  const dy = e.clientY - s0.y, dx = e.clientX - s0.x;
+  if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.5) { rwNoClick = Date.now() + 350; stepRewind(dy < 0 ? 1 : -1); }
+});
+$("#rw").addEventListener("wheel", e => {
+  if (!rw || Math.abs(e.deltaY) < 20 || Date.now() < rwWheelT) return;
+  rwWheelT = Date.now() + 700; stepRewind(e.deltaY > 0 ? 1 : -1);
+}, { passive: true });
 $("#rwshare").addEventListener("click", async e => {
   e.stopPropagation();
   if (!rw) return;
@@ -336,6 +373,12 @@ function drawRewindCard(card, i) {
     c.strokeStyle = st.bg; c.lineWidth = 8; c.beginPath(); c.arc(0, 0, 136, 0, Math.PI * 2); c.stroke();
     c.strokeStyle = acc; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 144, 0, Math.PI * 2); c.stroke();
     c.textAlign = "center"; c.fillStyle = fg; rwFont(c, "150px", false); c.fillText(card.emoji, 0, 52); c.restore();
+    const tapeT = `${card.kicker} ★ PACHANGA REWIND ${rw ? rw.year : ""} ★ `.toUpperCase();
+    c.save(); c.translate(W / 2, 250); c.rotate(-.07); c.fillStyle = acc; c.fillRect(-W, -36, W * 2, 72);   // cinta
+    c.fillStyle = st.on; c.textAlign = "left"; rwFont(c, "800 30px", true); if ("letterSpacing" in c) c.letterSpacing = "6px"; c.fillText(tapeT.repeat(6), -W / 2 - 40, 11);
+    if ("letterSpacing" in c) c.letterSpacing = "0px"; c.restore();
+    c.save(); c.translate(0, 470); c.rotate(.0); c.strokeStyle = al(.3); c.lineWidth = 3; rwFont(c, "800 190px", true); c.textAlign = "left";
+    c.strokeText(`${card.kicker.toUpperCase()} `.repeat(4), -60, 0); c.restore();   // rótulo gigante hueco
     c.textAlign = "left"; rwTag(c, st, card.kicker, X, 920);
     const len = card.title.length, ts = len <= 10 ? 300 : len <= 18 ? 220 : len <= 28 ? 160 : len <= 56 ? 118 : 90;
     c.fillStyle = fg; rwFont(c, `800 ${ts}px`, true); y = wrapLeft(c, card.title.toUpperCase(), X, 1010 + ts * .8, W - 180, Math.round(ts * .9));
