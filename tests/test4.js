@@ -30,7 +30,8 @@ const { ok, done } = checker();
   await tab(page, 'alin'); await page.waitForTimeout(100);
   await page.click('#fix');
   ok('la segunda vez pide reemplazar', (await page.innerText('#fix')) === 'Reemplazar el ya guardado y vaciar la lista');
-  await page.click('#fix'); await page.waitForTimeout(250);
+  await page.click('#fix');
+  await page.waitForFunction(() => document.getElementById('fix').innerText === 'Partido jugado', null, { timeout: 4000 }).catch(() => {});   // guardar tarda un poco: se espera a verlo, no un tiempo fijo
   ok('reemplazado', (await page.innerText('#fix')) === 'Partido jugado' && (await page.evaluate(() => matches.length)) === 1);
   await page.evaluate(ids => Promise.all(ids.map(id => signUp(id))), apuntados);   // para lo que sigue
 
