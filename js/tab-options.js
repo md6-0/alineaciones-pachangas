@@ -16,6 +16,7 @@ function paintAccount() {
   $("#loginform").hidden = !!u; $("#logged").hidden = !u;
   $("#acchint").textContent = u ? `Has entrado como ${u.email}: puedes cambiar los datos. Los demás solo los ven.`
     : "Solo quien organiza cambia los datos. Los demás ven la app sin poder tocar nada.";
+  $("#accuid").hidden = !u; $("#accuid").textContent = u ? `Tu UID (para añadirlo a las reglas de Firebase): ${u.uid}` : "";
   let uploaded = false; try { uploaded = !!localStorage.getItem(UPLOADED_KEY); } catch {}
   $("#migrate").hidden = !(u && readLocalData() && !uploaded);
 }
@@ -60,7 +61,6 @@ function paintOptions() {
   $$("#modeseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
   const wi = $("#matchwhen");
   if (document.activeElement !== wi) wi.value = customDate() ? `${st.date}T${st.time || "00:00"}` : "";
-  $("#datereset").hidden = !customDate();
 }
 
 /* ---------- Ajustes ---------- */
@@ -72,7 +72,6 @@ $("#groupname").addEventListener("change", async e => {
 
 const saveFail = () => toast("No se pudo guardar el cambio.");
 $("#matchwhen").addEventListener("change", e => { setMatchWhen(e.target.value).catch(saveFail); showTab(); render(); });
-$("#datereset").addEventListener("click", () => { setMatchWhen("").catch(saveFail); showTab(); render(); });
 
 
 $("#modeseg").addEventListener("click", e => {

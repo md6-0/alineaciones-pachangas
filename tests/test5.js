@@ -20,9 +20,9 @@ const { ok, done } = checker();
   ok('día y hora fuera de Opciones', !(await page.locator('#p-opc #matchwhen').count()));
   await tab(page, 'alin');
   await page.fill('#matchwhen', '2099-01-02T10:00'); await page.dispatchEvent('#matchwhen', 'change');
-  ok('fecha elegida', (await page.inputValue('#matchwhen')) === '2099-01-02T10:00' && await page.isVisible('#datereset'));
-  await page.click('#datereset');
-  ok('Hoy: sin día ni hora', await page.isHidden('#datereset') && (await page.evaluate(() => [st.date, st.time].join())) === ',');
+  ok('fecha elegida', (await page.inputValue('#matchwhen')) === '2099-01-02T10:00');
+  await page.fill('#matchwhen', ''); await page.dispatchEvent('#matchwhen', 'change');
+  ok('campo vacío: sin día ni hora', (await page.evaluate(() => [st.date, st.time].join())) === ',');
 
   // Guardar un partido para que la copia tenga historial
   await page.click('#fix'); await page.click('#fix'); await page.waitForTimeout(200); await tab(page, 'opc');

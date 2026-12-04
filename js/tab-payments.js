@@ -51,7 +51,7 @@ function watchPayments() {
     offPayments = db.collection("payments").onSnapshot(s => {
       payments = Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
       paysLoaded = true; paysFailed = false; renderPayments();
-    }, () => { paysFailed = true; renderPayments(); });
+    }, () => { offPayments = null; paysFailed = true; renderPayments(); });   // el aviso ya se ha cortado: se puede volver a pedir
   } else if (!canEdit() && offPayments) {
     offPayments(); offPayments = null;
     payments = {}; paysLoaded = false; paysFailed = false;
@@ -77,7 +77,7 @@ function payHTML(m) {
 function renderPayments() {
   const box = $("#paylist"), sum = $("#paysum");
   if (!canEdit()) { box.innerHTML = ""; sum.innerHTML = ""; return; }
-  if (paysFailed) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">No se pueden leer los pagos. Si acabas de actualizar, añade la regla de <b>payments</b> en Firebase (Firestore Database → Reglas): está en el README.</p>'; return; }
+  if (paysFailed) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">No se pueden leer los pagos. Lo más habitual: las reglas de Firebase todavía no incluyen tu cuenta (tu UID está en Opciones → Administrar) o el bloque de <b>payments</b>. Cuando esté arreglado, pulsa Reintentar.</p><div class="btns"><button class="btn" id="payretry" type="button">Reintentar</button></div>'; return; }
   if (failed) { sum.innerHTML = ""; box.innerHTML = `<p class="hint">${LOAD_ERROR}</p>`; return; }
   if (!histLoaded || !paysLoaded) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">Cargando pagos…</p>'; return; }
   const ae = document.activeElement;
@@ -102,6 +102,7 @@ function setPay(id, { court, paid = {} }) {
 
 const paylist = $("#paylist");
 paylist.addEventListener("click", e => {
+  if (e.target.closest("#payretry")) { paysFailed = false; watchPayments(); renderPayments(); return; }
   const sm = e.target.closest("summary");
   if (sm) { const d = sm.parentElement; payOpen[d.dataset.id] = !d.open; return; }   // recordar lo que se abre o cierra a mano
   const chip = e.target.closest("[data-pid]"), all = e.target.closest("[data-all]");

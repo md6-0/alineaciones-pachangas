@@ -111,7 +111,6 @@
     <section class="signbox" id="signbox" aria-label="Apuntados al próximo partido">
       <div class="datepick when edit-only">
         <label>Día y hora <input type="datetime-local" id="matchwhen" aria-label="Día y hora del partido"></label>
-        <button type="button" class="btn ghost" id="datereset">Hoy</button>
         <a class="btn ghost reserve" id="reserve" href="https://deportesua.deporsite.net/reserva-pistas?IdDeporte=528" target="_blank" rel="noopener">Reservar el campo ↗</a>
       </div>
       <div class="row"><h2>Apuntados</h2><span class="count" id="count"></span></div>
@@ -142,6 +141,7 @@
           <button class="btn" type="submit" id="loginbtn">Entrar</button>
         </form>
         <div class="btns" id="logged" hidden><button class="btn ghost" id="logout" type="button">Salir</button></div>
+        <p class="hint" id="accuid" hidden></p>
       </div>
       <div class="optrow edit-only" id="migrate" hidden>
         <div><h3>Datos de este dispositivo</h3><p class="hint">Este móvil tiene jugadores e historial guardados de antes de usar el servidor. Súbelos para que los vea todo el mundo: sustituyen a los del servidor.</p></div>
@@ -176,7 +176,7 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.25.1</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.26.1</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
 
   <dialog id="fichadlg" aria-labelledby="fichatitle">
