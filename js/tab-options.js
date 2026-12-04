@@ -135,7 +135,7 @@ const temaBtn = $("#tema");
 function paintTema() {
   const on = document.documentElement.classList.contains("nuevo");
   temaBtn.textContent = on ? "Quitar" : "Probar";
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = on ? "#5fae85" : "#1d3327";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = on ? "#0c3a24" : "#1d3327";
 }
 temaBtn.addEventListener("click", () => {
   const on = document.documentElement.classList.toggle("nuevo");
