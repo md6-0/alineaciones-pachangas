@@ -82,11 +82,11 @@ body.rw-on{overflow:hidden}
 /* La carrera del pichichi */
 .race{position:relative;width:100%;height:calc(var(--n,5) * 58px);margin-top:8px}
 .rrow{--rank:5;--w:0%;position:absolute;left:0;right:0;top:0;height:50px;display:grid;grid-template-columns:92px 1fr 34px;gap:10px;align-items:center;text-align:left;
-  transform:translateY(calc(var(--rank) * 58px));transition:transform .8s cubic-bezier(.3,.8,.3,1),opacity .5s}
+  transform:translateY(calc(var(--rank) * 58px));transition:transform var(--rt,.8s) cubic-bezier(.3,.8,.3,1),opacity .5s}
 .rrow.out{opacity:0}
 .rrow b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rbar{display:block;height:34px;border-radius:12px;background:rgba(255,255,255,.1);overflow:hidden}
-.rbar i{display:block;height:100%;width:var(--w);border-radius:12px;background:rgba(255,255,255,.85);transition:width .8s cubic-bezier(.3,.8,.3,1),background .4s}
+.rbar i{display:block;height:100%;width:var(--w);border-radius:12px;background:rgba(255,255,255,.85);transition:width var(--rt,.8s) cubic-bezier(.3,.8,.3,1),background .4s}
 .rrow.lead .rbar i{background:#ffd76a;box-shadow:0 0 16px rgba(255,215,106,.7)}
 .rrow em{font-style:normal;font-weight:800;font-size:1.15rem;text-align:right}
 .racemonth{margin:6px 0 0;font-size:1.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.4)}

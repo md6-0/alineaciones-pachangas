@@ -42,7 +42,9 @@ $("#rwbox").addEventListener("click", e => {
 
 const rwReduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** Lo que dura cada historia en pantalla (las de mucho contenido, más). */
-const rwMs = c => c.kind === "race" ? c.frames.length * 1100 + 3500 : ["squad", "stats", "clubs", "summary"].includes(c.kind) ? 9000 : 6000;
+/** Cada cuadro de la carrera dura menos cuantos más partidos haya, para que la carrera entera no pase de ~12 s. */
+const raceMs = c => Math.round(Math.max(250, Math.min(900, 12000 / c.frames.length)));
+const rwMs = c => c.kind === "race" ? c.frames.length * raceMs(c) + 3500 : ["squad", "stats", "clubs", "summary"].includes(c.kind) ? 9000 : 6000;
 let rwTimer = 0, rwStart = 0, rwLeft = 0, rwHeld = false, rwRaceT = 0, rwNoClick = 0;
 
 function openRewind(year) {
@@ -89,14 +91,14 @@ function raceRender(k, instant) {
     el.classList.toggle("out", rank < 0); el.classList.toggle("lead", rank === 0);
     el.querySelector("em").textContent = row ? row.g : 0;
   });
-  const m = $("#rwcard .racemonth"); if (m) m.textContent = f.month;
+  const m = $("#rwcard .racemonth"); if (m) m.textContent = f.label;
 }
 function raceRun() {
   clearInterval(rwRaceT);
   if (!rw || rw.cards[rw.i].kind !== "race") return;
   const last = rw.cards[rw.i].frames.length - 1;
   if (rw.k >= last) return;
-  rwRaceT = setInterval(() => { rw.k++; raceRender(rw.k); if (rw.k >= last) clearInterval(rwRaceT); }, 1100);
+  rwRaceT = setInterval(() => { rw.k++; raceRender(rw.k); if (rw.k >= last) clearInterval(rwRaceT); }, raceMs(rw.cards[rw.i]));
 }
 
 /* Las cifras suben desde 0 hasta su valor */
@@ -125,7 +127,7 @@ function cardHTML(c) {
   if (c.kind === "race") {
     const ids = [...new Set(c.frames.flatMap(f => f.rows.map(r => r.id)))], name = {};
     c.frames.forEach(f => f.rows.forEach(r => { name[r.id] = r.name; }));
-    return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${Math.max(...c.frames.map(f => f.rows.length))}">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
+    return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${Math.max(...c.frames.map(f => f.rows.length))};--rt:${Math.round(raceMs(c) * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
   }
   if (c.kind === "clubs") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwclubs">${c.clubs.map(cl =>
     `<section class="club"><h3><span>${cl.emoji}</span>${esc(cl.name)}</h3><p>${esc(cl.sub)}</p><b>${esc(joinNames(cl.members))}</b></section>`).join("")}</div>`;
@@ -278,12 +280,19 @@ function drawRewindCard(card, i) {
       c.fillStyle = "#fff"; c.textAlign = "right"; c.font = `800 52px ${F}`; c.fillText(String(r.g), W - 100, y + 74);
       y += 120;
     });
-    c.textAlign = "center"; c.globalAlpha = .75; c.font = `700 36px ${F}`; c.fillText("QUIÉN LIDERÓ CADA MES", W / 2, y + 90); c.globalAlpha = 1;
-    y += 150; const colW = (W - 200) / 2, rows = Math.ceil(card.frames.length / 2);
-    card.frames.forEach((f, k) => {
-      const lead = f.rows.filter(r => r.g === f.rows[0].g).map(r => r.name).join(" y "), x = 100 + (k < rows ? 0 : colW), yy = y + (k % rows) * 64;
-      c.textAlign = "left"; c.fillStyle = RW_GOLD; c.font = `700 34px ${F}`; c.fillText(f.month.slice(0, 3).toUpperCase(), x, yy);
-      c.fillStyle = "#fff"; c.font = `600 36px ${F}`; c.fillText(fitText(c, lead, colW - 130), x + 100, yy);
+    c.textAlign = "center"; c.globalAlpha = .75; c.font = `700 36px ${F}`; c.fillText("CUÁNDO CAMBIÓ EL LÍDER", W / 2, y + 90); c.globalAlpha = 1;
+    y += 150;
+    const stints = [];   // tramos seguidos con el mismo líder (o los mismos empatados)
+    card.frames.forEach(f => {
+      const lead = f.rows.filter(r => r.g === f.rows[0].g).map(r => r.name).join(" y ");
+      if (!stints.length || stints[stints.length - 1].lead !== lead) stints.push({ lead, from: f.label.split(" · ")[1] });
+    });
+    if (stints.length === 1) { c.textAlign = "center"; c.fillStyle = "#fff"; c.font = `600 46px ${F}`; wrapCenter(c, `${stints[0].lead} ${stints[0].lead.includes(" y ") ? "lideraron" : "lideró"} de principio a fin`, W / 2, y + 10, W - 200, 60); stints.length = 0; }
+    const shown = stints.slice(-12), colW = (W - 200) / 2, rows = Math.ceil(shown.length / 2);
+    shown.forEach((st, k) => {
+      const x = 100 + (k < rows ? 0 : colW), yy = y + (k % rows) * 64;
+      c.textAlign = "left"; c.fillStyle = RW_GOLD; c.font = `700 32px ${F}`; c.fillText(st.from.toUpperCase(), x, yy);
+      c.fillStyle = "#fff"; c.font = `600 36px ${F}`; c.fillText(fitText(c, st.lead, colW - 190), x + 170, yy);
     });
     c.textAlign = "center";
   } else if (card.kind === "clubs") {

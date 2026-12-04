@@ -197,19 +197,17 @@ function rewindCards(year) {
 
 const RW_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
-/** Goles acumulados mes a mes: un cuadro por cada mes con partidos, con los 5 primeros en ese momento. */
+/** Goles acumulados partido a partido: un cuadro por cada partido, con los 5 primeros en ese momento. */
 function rewindRace(d, P) {
   const nm = {}; P.forEach(r => { nm[r.id] = r.name; });
-  const acc = {}, frames = []; let cur = null;
-  const snap = () => frames.push({ month: RW_MESES[+cur - 1], rows: Object.keys(acc).filter(id => acc[id] > 0)
-    .map(id => ({ id, name: nm[id] || nameOf(id), g: acc[id] })).sort((a, b) => b.g - a.g || a.name.localeCompare(b.name, "es")).slice(0, 5) });
-  d.ms.forEach(m => {
-    const mo = String(m.date || m.id).slice(5, 7);
-    if (cur !== null && mo !== cur) snap();
-    cur = mo;
+  const acc = {}, frames = [];
+  d.ms.forEach((m, n) => {
     SIDES.forEach(t => { const g = (m.goals && m.goals[t]) || {}; Object.keys(g).forEach(id => { if (g[id] > 0) acc[id] = (acc[id] || 0) + g[id]; }); });
+    const iso = String(m.date || m.id);
+    frames.push({ label: `Partido ${n + 1} · ${+iso.slice(8, 10) || ""} ${RW_MESES[+iso.slice(5, 7) - 1].slice(0, 3).toLowerCase()}`.replace("  ", " "),
+      rows: Object.keys(acc).filter(id => acc[id] > 0).map(id => ({ id, name: nm[id] || nameOf(id), g: acc[id] }))
+        .sort((x, y) => y.g - x.g || x.name.localeCompare(y.name, "es")).slice(0, 5) });
   });
-  if (cur !== null) snap();
   return frames;
 }
 
