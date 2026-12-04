@@ -1,12 +1,13 @@
 rules_version = '2';
 // Reglas de Cloud Firestore para Mi pachanga.
 // - Cualquiera con el enlace puede leerlo todo, salvo los pagos (solo quien organiza).
-// - Solo quien organiza (su UID) puede escribir.
+// - Solo quien organiza (su UID) puede escribir. Puede haber varios: cada UID va en la lista de esQuienOrganiza().
 // Cambia PON_AQUI_TU_UID por tu UID (Authentication → Usuarios) y pégalas en Firestore Database → Reglas → Publicar.
+// Para añadir a otra persona, crea su usuario en Authentication y añade su UID a la lista (separado por coma).
 service cloud.firestore {
   match /databases/{database}/documents {
     function esQuienOrganiza() {
-      return request.auth != null && request.auth.uid == "PON_AQUI_TU_UID";
+      return request.auth != null && request.auth.uid in ["PON_AQUI_TU_UID"];
     }
     match /players/{id} {
       allow read: if true;

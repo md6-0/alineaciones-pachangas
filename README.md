@@ -96,6 +96,8 @@ Para compartir la app con el grupo, los datos van a un proyecto de Firebase en e
 
 Nadie más puede crear cuentas que escriban: aunque alguien se registrara con la clave pública del proyecto, las reglas solo dejan escribir al UID de quien organiza.
 
+**Varias personas pueden organizar.** Para dar acceso a otra (por ejemplo, un amigo que te ayude con las alineaciones): en **Authentication → Usuarios → Agregar usuario** crea su cuenta con su correo y una contraseña que solo él conozca (o que la cambie al entrar), copia su **UID** y añádelo a la lista de `esQuienOrganiza()` en las reglas, por ejemplo `request.auth.uid in ["UID_1", "UID_2"]`, y **Publica**. No hace falta tocar la app: entra en **Opciones → Administrar** con su correo. Tiene los mismos permisos que quien organiza, incluidos los pagos y borrar datos. Si dos personas editan a la vez, gana el último cambio guardado, y los dos ven los cambios del otro al momento. Para quitarle el acceso, borra su UID de la lista y publica.
+
 ### Pruebas
 
 La carpeta `tests/` tiene pruebas que abren la app en un navegador real (con [Playwright](https://playwright.dev)) y hacen lo que haría una persona: repartir equipos, arrastrar imanes, editar jugadores, guardar partidos con resultado y goles, hacer y restaurar copias, compartir, usarla sin conexión, verla sin poder editar con el servidor… No forman parte de la app publicada. Para ejecutarlas:
