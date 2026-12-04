@@ -72,7 +72,7 @@ const matches = {
   await page.waitForTimeout(300);
   ok('salen todos los que han marcado (no solo 5)', await page.evaluate(() => { const c = rewindCards('2025').find(x => x.kind === 'race'); return c.frames[4].rows.length === 4 && document.querySelectorAll('#rwcard .rrow').length === 4; }));
   ok('la carrera arranca en el primer partido', /partido 1/i.test(await page.innerText('#rwcard .racemonth')));
-  await page.waitForTimeout(7800);   // 5 cuadros de 1,5 s
+  await page.waitForTimeout(10300);   // 5 cuadros de 2 s
   ok('y acaba en el último con Bea líder y 8', /partido 5/i.test(await page.innerText('#rwcard .racemonth')) && await page.evaluate(() => { const r = document.querySelector('#rwcard .rrow.lead'); return r && r.dataset.id === 'p1' && r.querySelector('em').textContent === '8'; }));
   ok('los cromos van rectos', !(await page.evaluate(() => { const i = rw.cards.findIndex(c => c.kind === 'squad'); rw.i = i; paintRewind(); return [...document.querySelectorAll('.cromo')].some(e => getComputedStyle(e).transform !== 'none'); })));
   await page.keyboard.press('Escape');
