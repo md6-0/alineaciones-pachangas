@@ -42,8 +42,8 @@ $("#rwbox").addEventListener("click", e => {
 
 const rwReduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** Lo que dura cada historia en pantalla (las de mucho contenido, más). */
-/** Cada cuadro de la carrera dura menos cuantos más partidos haya, para que la carrera entera no pase de ~12 s. */
-const raceMs = c => Math.round(Math.max(250, Math.min(900, 12000 / c.frames.length)));
+/** Cada cuadro de la carrera dura menos cuantos más partidos haya, para que la carrera entera no pase de ~25 s. */
+const raceMs = c => Math.round(Math.max(500, Math.min(1500, 25000 / c.frames.length)));
 const rwMs = c => c.kind === "race" ? c.frames.length * raceMs(c) + 3500 : ["squad", "stats", "clubs", "summary"].includes(c.kind) ? 9000 : 6000;
 let rwTimer = 0, rwStart = 0, rwLeft = 0, rwHeld = false, rwRaceT = 0, rwNoClick = 0;
 
