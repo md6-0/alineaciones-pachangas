@@ -17,7 +17,7 @@
 /* Historias: fondo plano de color, grano, líneas de campo, número de camiseta gigante, rótulos inclinados y letra enorme */
 body.rw-on{overflow:hidden}
 .rw{touch-action:none;--sbg:#0d5c33;--sfgc:244 241 232;--rbg:#0d5c33;--rfgc:244 241 232;--rfg:rgb(var(--rfgc));--racc:#e6ff4d;--ron:#0b0d0c;
-  position:fixed;inset:0;z-index:90;color:var(--rfg);background:var(--sbg);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  position:fixed;inset:0;z-index:90;color:var(--rfg);background:var(--sbg);overflow:hidden;display:flex;flex-direction:column;justify-content:center;
   padding:calc(64px + env(safe-area-inset-top,0px)) 22px calc(96px + env(safe-area-inset-bottom,0px));
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .rw::before,.rwwipe::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
@@ -47,7 +47,6 @@ body.rw-on{overflow:hidden}
   font-weight:800;font-stretch:80%;text-transform:uppercase;letter-spacing:.12em;padding:12px 20px;transform:skewX(-10deg);box-shadow:5px 5px 0 rgb(var(--rfgc) / .3)}
 .rwcard{position:relative;z-index:0;max-width:520px;width:100%;margin:0 auto;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .rwcard>*{animation:rwRise .7s cubic-bezier(.2,.9,.25,1.05) both;animation-delay:calc(var(--base,0s) + var(--o,0s))}
-.rwcard>:nth-child(2){animation-delay:.07s}.rwcard>:nth-child(3){animation-delay:.14s}.rwcard>:nth-child(4){animation-delay:.24s}.rwcard>:nth-child(5){animation-delay:.34s}.rwcard>:nth-child(6){animation-delay:.44s}
 .rwcard>:nth-child(2){--o:.07s}.rwcard>:nth-child(3){--o:.14s}.rwcard>:nth-child(4){--o:.24s}.rwcard>:nth-child(5){--o:.34s}.rwcard>:nth-child(6){--o:.44s}
 @keyframes rwRise{from{opacity:0;transform:translateY(var(--from,70px))}to{opacity:1;transform:none}}
 /* Título: cada letra sube desde una máscara */
@@ -58,7 +57,7 @@ body.rw-on{overflow:hidden}
 .rw[data-kind=stats] .rw[data-kind=squad] .rwhint{position:absolute;right:22px;bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:2;pointer-events:none;font-size:.72rem;font-weight:800;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;opacity:.85;animation:rwHint 1.6s ease-in-out infinite}
 @keyframes rwHint{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes rwBob{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.rwcard>*,.rwopen::after,.rwe span,.kin .l,.kin .l{transform:none}.rwwipe{display:none}.rwfx{display:none}.rwbars i.now::after{animation:none}.rrow,.rbar i{transition:none!important}.rrow.up .rbar i,.rrow.up em{animation:none}}
+@media (prefers-reduced-motion:reduce){.rwcard>*,.rwopen::after,.rwe span,.kin .l,.rwhint{animation:none}.kin .l{transform:none}.rwwipe{display:none}.rwfx{display:none}.rwbars i.now::after{animation:none}.rrow,.rbar i{transition:none!important}.rrow.up .rbar i,.rrow.up em{animation:none}}
 /* La pegatina con el emoji */
 .rwe{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:3.1rem;line-height:1;background:var(--racc);transform:rotate(-8deg);
   box-shadow:0 0 0 4px var(--rbg),0 0 0 7px var(--racc)}
