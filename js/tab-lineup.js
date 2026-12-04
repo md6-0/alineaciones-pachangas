@@ -78,7 +78,7 @@ function renderLineup() {
   }
   board.innerHTML = pitch().svg + `<span class="tag tag-top">Oscuro</span><span class="tag tag-bot">Blanco</span>`
     + slotsHTML("D") + slotsHTML("W") + pitchIds().map(magHTML).join("");
-  const empty = !P.length ? (canEdit() ? "Todavía no hay jugadores. Añádelos en la pestaña Jugadores o restaura una copia en Opciones (⚙)." : "Todavía no hay jugadores.")
+  const empty = !P.length ? (canEdit() ? "Todavía no hay jugadores. Añádelos en la pestaña Jugadores o restaura una copia en Opciones." : "Todavía no hay jugadores.")
     : "La alineación aparecerá cuando se apunten al menos dos jugadores.";
   $("#teams").innerHTML = hasLineup() ? teamToolsHTML() + teamHTML("D") + teamHTML("W") : `<section class="sec"><p class="status">${empty}</p></section>`;
 }

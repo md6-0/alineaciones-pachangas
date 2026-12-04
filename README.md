@@ -10,7 +10,7 @@ Es una aplicación web que se instala en el móvil como cualquier otra app y fun
 
 ### 📋 Partido
 
-La primera pestaña es el **próximo partido**: arriba, quién va; debajo, cómo quedan los equipos.
+La primera pestaña es el **próximo partido**: arriba, quién va; debajo, cómo quedan los equipos. En el móvil, las pestañas van en un menú fijo abajo; **Partido jugado** y **Compartir** están en esta pestaña, debajo del día y la hora.
 
 - **Apuntados**: la lista por orden de llegada, con el día y la hora como título y el número de apuntados bien grande. Los apunta quien organiza. Si hay más de los que pide el formato, entran igual y los últimos van al banquillo.
 - **La alineación sale sola** con los apuntados: Equipo Blanco y Equipo Oscuro equilibrando porteros, defensas, medios y delanteros.

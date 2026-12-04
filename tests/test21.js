@@ -1,18 +1,19 @@
-/* Estilo renovado (prueba): interruptor en Opciones, fila compacta de Jugadores y estados vacíos con salida. */
+/* Acabado: botones de Partido bajo la fecha, menú inferior, fila compacta de Jugadores, estados vacíos con salida y fuente propia. */
 const { open, checker, tab } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
   const app = await open({ mode: null }), { page } = app;
-  const has = () => page.evaluate(() => document.documentElement.classList.contains('chapa'));
-  ok(!(await has()), 'sin activar, la app se ve como siempre');
-  ok(await page.evaluate(() => getComputedStyle(document.querySelector('.pmore') || document.body).display) !== 'inline-flex', 'sin activar, no hay botón ⋯ visible');
-  await tab(page, 'opc');
-  ok((await page.textContent('#estilo')).trim() === 'Probar', 'el botón ofrece probar');
-  await page.click('#estilo');
-  ok(await has(), 'al pulsar, se aplica el estilo renovado');
-  ok((await page.textContent('#estilo')).trim() === 'Quitar', 'el botón pasa a quitar');
-  ok(await page.evaluate(() => localStorage.getItem('pach-estilo')) === 'chapa', 'se guarda en el dispositivo');
+  // Partido jugado y Compartir dentro de Partido, debajo de Reservar
+  ok(await page.evaluate(() => { const h = document.querySelector('#hctl'), r = document.querySelector('#reserve');
+    return !!h.closest('#p-alin') && h.getBoundingClientRect().top > r.getBoundingClientRect().bottom; }), 'Partido jugado y Compartir van debajo de Reservar el campo');
+  const hh = async () => page.evaluate(() => Math.round(document.querySelector('header').getBoundingClientRect().height));
+  const h1 = await hh(); await tab(page, 'hist'); const h2 = await hh();
+  ok(h1 === h2, `la cabecera mide lo mismo en todas las pestañas (${h1} y ${h2})`);
+  // Menú inferior fijo en el móvil
+  ok(await page.evaluate(() => { const n = document.querySelector('.tabs'), r = n.getBoundingClientRect();
+    return getComputedStyle(n).position === 'fixed' && Math.abs(r.bottom - innerHeight) < 2; }), 'el menú va fijo abajo');
+  ok(await page.evaluate(() => [...document.querySelectorAll('.tabs .tab')].every(t => t.querySelector('svg') && t.innerText.trim())), 'cada pestaña con icono y nombre');
   // Jugadores: las acciones secundarias se abren con ⋯
   await tab(page, 'jug');
   const row = page.locator('.plrow').first();
@@ -20,10 +21,9 @@ const { ok, done } = checker();
   await row.locator('[data-more]').click();
   ok(await row.locator('[data-del]').isVisible() && await row.locator('[data-kind]').isVisible(), '⋯ muestra Quitar y Mover');
   ok(await row.locator('[data-more]').getAttribute('aria-expanded') === 'true', '⋯ marca que está abierto');
-  const h = await row.evaluate(r => r.getBoundingClientRect().height);
   await row.locator('[data-more]').click();
-  const h2 = await row.evaluate(r => r.getBoundingClientRect().height);
-  ok(h2 < 70 && h2 < h, 'cerrada, la fila es compacta: ' + Math.round(h2) + ' px');
+  const h = await row.evaluate(r => r.getBoundingClientRect().height);
+  ok(h < 70, 'cerrada, la fila es compacta: ' + Math.round(h) + ' px');
   // Estados vacíos: Estadísticas sin partidos lleva a Historial
   await tab(page, 'stats');
   const cta = page.locator('#stats [data-goto=hist]');
@@ -32,12 +32,6 @@ const { ok, done } = checker();
   ok(await page.evaluate(() => !document.querySelector('#p-hist').hidden), 'y lleva a Historial');
   // Fuente propia
   ok(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('700 16px Archivo'); }), 'la fuente Archivo se carga desde la app');
-  await page.reload({ waitUntil: 'load' });
-  ok(await has(), 'tras recargar sigue activo');
-  await tab(page, 'opc'); await page.click('#estilo');
-  ok(!(await has()) && await page.evaluate(() => localStorage.getItem('pach-estilo')) === null, 'al quitarlo vuelve todo');
-  await tab(page, 'stats');
-  ok(!(await page.locator('#stats [data-goto]').isVisible()), 'sin el estilo, el botón del estado vacío no aparece');
   await app.close();
   done();
 })();

@@ -130,16 +130,3 @@ wipeBtn.addEventListener("click", async () => {
   wipeBtn.disabled = false; disarm(wipeBtn, "Borrar todo");
 });
 
-/* Estilo renovado (prueba): solo se recuerda en este dispositivo */
-const estiloBtn = $("#estilo");
-function paintEstilo() {
-  const on = document.documentElement.classList.contains("chapa");
-  estiloBtn.textContent = on ? "Quitar" : "Probar";
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = on ? "#0f2017" : "#1d3327";
-}
-estiloBtn.addEventListener("click", () => {
-  const on = document.documentElement.classList.toggle("chapa");
-  try { if (on) localStorage.setItem("pach-estilo", "chapa"); else localStorage.removeItem("pach-estilo"); } catch {}
-  paintEstilo();
-});
-paintEstilo();

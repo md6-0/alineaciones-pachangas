@@ -1,0 +1,120 @@
+/* Acabado: capas, botones, rejillas de botones, filas compactas, estados vacíos y menú inferior.
+   Va después del resto de hojas y ajusta sus piezas comunes; el color base sigue en base.css. */
+
+:root{
+  --bg:#0f2017; --folder:#284e39; --tab-off:#1a3627; --folder-line:rgba(238,243,239,.08);
+  --surface:#1b3828; --line:rgba(238,243,239,.13); --muted:#c6d6cb; --faint:#a9c3b3}
+body::before{height:240px}
+
+/* ---------- Capas ---------- */
+.tabs{gap:4px}
+.tab{border:0;border-radius:10px 10px 0 0;box-shadow:none;font-weight:700;font-stretch:85%;letter-spacing:.01em}
+.tab[aria-selected="true"]{background:var(--folder)}
+.folder{border:0;border-radius:0 14px 14px 14px;box-shadow:none}
+/* Cajas dentro de la carpeta: o desaparecen (si solo agrupan) o se hunden (si son una tarjeta de una lista) */
+.signbox{background:transparent;border:0;padding:4px 2px 0;border-radius:0}
+.opts{background:transparent;border:0;border-radius:0}
+.opts .optrow{padding:18px 2px;border-top:0;border-bottom:1px solid var(--line)}
+.optrow > .btn{width:100%}
+.match,.pay,.rwadmin{background:var(--surface);border:0;border-radius:12px}
+.scard,.plgroup{border-radius:0 12px 12px 12px}
+.ftab h2{border-radius:10px 10px 0 0}
+.board{box-shadow:none;border-radius:10px}
+.board.over{box-shadow:0 0 0 2px var(--gk)}
+#teams .sec{background:var(--surface);border:0;border-radius:12px}
+
+/* ---------- Botones y casillas: una sola forma ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;box-sizing:border-box;padding:0 16px;
+  border-radius:10px;border-width:1.5px;font-weight:700;font-stretch:85%;font-size:.92rem;letter-spacing:.01em;text-align:center;line-height:1.15}
+.btn.ghost{border-color:rgba(238,243,239,.3)}
+.btn.ghost:hover{border-color:var(--fg)}
+.del{display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;border-radius:8px;padding:0 12px;font-weight:700;font-stretch:85%}
+.seg{border-radius:10px}
+.seg button{border-radius:8px;min-height:34px}
+select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,
+.rwadmin select,.gadd select{min-height:42px;box-sizing:border-box;border-radius:10px;background:rgba(0,0,0,.24);border:1px solid var(--line);padding:0 12px}
+
+/* ---------- Barras de botones en rejilla ---------- */
+/* Partido jugado y Compartir, debajo de la fecha, a partes iguales (la cabecera mide siempre lo mismo) */
+.hctl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;width:100%}
+.hctl .smenu{left:0;right:auto}
+.hctl .share:last-child .smenu{left:auto;right:0}
+.hctl .share,.hctl .share > .btn,.hctl > .btn{width:100%}
+/* Día y hora: la casilla ocupa la fila; Reservar debajo, a lo ancho */
+.when{display:grid;gap:10px}
+.when label{width:100%}
+.when label input{flex:1}
+.when .reserve{margin:0;width:100%}
+/* Apuntar: desplegable + botón; debajo, WhatsApp y Vaciar a partes iguales */
+.sadmin{display:grid;gap:10px;width:100%}
+.sadmin > *{width:100%;min-width:0}
+.sadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.sadd select{width:100%;max-width:none}
+.sadmin .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sadmin .btns .btn{width:100%}
+/* Estadísticas: Fichas y Compartir; Rewind: año + Ver y, debajo, Publicar */
+.sbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:34px}
+.sbar .share,.sbar .btn{width:100%}
+#rwbox .rwadmin{margin-bottom:16px}
+.rwadmin .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rwadmin .btns select{width:100%}
+.rwadmin #rwpub{grid-column:1 / -1}
+@media (min-width:700px){.sbar{grid-template-columns:repeat(2,minmax(0,200px));justify-content:end}}
+/* Historial: Cargar en la pizarra y Borrar partido, a partes iguales; añadir gol, a la altura de las casillas */
+.mfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mfoot > *{width:100%;min-height:42px}
+.mfoot .del{font-size:.86rem}
+.gadd{gap:8px}
+.gadd button{min-height:42px;border-radius:10px;padding:0 14px;font-weight:700;font-stretch:85%}
+.score input{border-radius:10px;min-height:46px}
+/* Pagos: resumen y Quién falta en la misma fila; Han pagado todos a lo ancho */
+.paybar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.pfoot .btn{width:100%}
+.pchip{min-height:36px}
+/* Jugadores: nombre y tipo en una fila; Añadir a lo ancho */
+.ptools{display:grid;gap:12px}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.addrow input{width:100%}
+.addrow .btn{grid-column:1 / -1}
+/* Opciones: los botones de cada fila, juntos y del mismo ancho */
+.optrow .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.appver{display:grid;justify-items:center;gap:10px}
+
+/* ---------- Jugadores: una fila por jugador ---------- */
+#p-jug{padding:14px}
+.plrow{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n p m" "d k k";gap:8px 6px;padding:8px 8px 8px 6px}
+.plrow input[data-f=name]{grid-area:n;max-width:none;min-height:38px;box-sizing:border-box;background:transparent;border-color:transparent;padding:0 6px;border-radius:8px;text-overflow:ellipsis}
+.plrow input[data-f=name]:focus{background:rgba(0,0,0,.24)}
+.prow2{display:contents}
+.posb{grid-area:p;grid-template-columns:repeat(4,32px);gap:3px;max-width:none}
+.posb button{min-height:32px;padding:0;font-size:.6rem;letter-spacing:.02em;border-radius:6px}
+.pmore{grid-area:m;display:inline-flex;align-items:center;justify-content:center;width:32px;min-height:32px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:1.1rem;line-height:1}
+.plrow.open .pmore{background:rgba(0,0,0,.24);color:var(--fg)}
+.plrow .del{grid-area:d;justify-self:start}
+.pmove{grid-area:k;justify-self:end;min-height:36px;border-radius:8px;min-width:0}
+.plrow:not(.open) .del,.plrow:not(.open) .pmove{display:none}
+
+/* ---------- Estados vacíos: centrados y con un botón que lleva a donde se arregla ---------- */
+.vacio{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:28px 16px;border:1.5px dashed var(--line);border-radius:12px}
+.vacio .hint{margin:0;max-width:34ch;color:var(--muted)}
+.vacio .cta{display:inline-flex}
+.slist .sempty{justify-content:center;padding:18px 0;color:var(--muted)}
+
+
+/* ---------- Menú inferior en el móvil (en pantalla ancha, las pestañas de carpeta de siempre) ---------- */
+.tico{display:none}
+@media (max-width:760px){
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:80;margin:0;display:flex;gap:2px;
+    padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
+    background:rgba(13,28,20,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .tabs .tab,.tabs .tab[aria-selected="true"]{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;padding:4px 0 2px;
+    border:0;border-radius:10px;background:transparent;color:var(--faint);font-size:.68rem;font-weight:700;font-stretch:85%;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs .tab[aria-selected="true"]{color:var(--fg)}
+  .tico{display:block;width:48px;height:30px;box-sizing:border-box;padding:4px 0;border-radius:15px;transition:background .2s}
+  .tab[aria-selected="true"] .tico{background:rgba(154,214,176,.2);color:var(--accent)}
+  .tico svg{display:block;width:22px;height:22px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabs .tab .tl{display:inline}
+  .tabs #t-stats .tl{display:none}.tabs #t-stats .ts{display:inline}
+  .folder,.folder[role=tabpanel]{border-radius:14px}
+}

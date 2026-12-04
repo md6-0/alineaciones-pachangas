@@ -44,6 +44,7 @@ const { ok, done } = checker();
   ok('orden de lista: el nuevo al final', (await page.locator('#plist .plrow').last().getAttribute('data-id')) === id);
 
   // Quitar (pide confirmación)
+  await page.locator(`#plist .plrow[data-id="${id}"] [data-more]`).click();   // Quitar está tras ⋯
   const del = page.locator(`#plist .plrow[data-id="${id}"] [data-del]`);
   await del.click();
   ok('pide confirmación', (await del.innerText()) === '¿Seguro?');

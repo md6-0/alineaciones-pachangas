@@ -14,7 +14,6 @@ function showTab() {
     $("#t-" + t).setAttribute("aria-selected", st.tab === t);
     $("#p-" + t).hidden = st.tab !== t;
   });
-  $("#hctl").hidden = st.tab !== "alin";   // Guardar y Compartir solo en Partido
   paintTitle();
 }
 /** Título de la pestaña (el de Partido es el día y la hora del partido, que puede cambiar al llegar los datos). */

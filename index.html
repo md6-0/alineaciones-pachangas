@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d3327">
-<script>try{if(localStorage.getItem("pach-estilo")==="chapa"){document.documentElement.classList.add("chapa");document.querySelector('meta[name="theme-color"]').content="#0f2017"}}catch{}</script>
+<meta name="theme-color" content="#0f2017">
 <meta name="description" content="La pachanga del grupo: lista para apuntarse, equipos equilibrados, historial y estadísticas.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -21,7 +20,7 @@
 <link rel="stylesheet" href="css/rewind.css">
 <link rel="stylesheet" href="css/payments.css">
 <link rel="stylesheet" href="css/options.css">
-<link rel="stylesheet" href="css/chapa.css">
+<link rel="stylesheet" href="css/acabado.css">
 
 <!-- Scripts clásicos en orden de dependencia (ver README → Cómo está organizado el código). -->
 <!-- La base -->
@@ -74,30 +73,17 @@
       <p class="eyebrow" id="eyebrow">Mi pachanga ⚽</p>
       <h1 id="h1">Alineación</h1>
     </div>
-    <div class="hctl" id="hctl">
-      <button class="btn ghost edit-only" id="fix" type="button">Partido jugado</button>
-      <div class="share">
-        <button class="btn" id="sharebtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
-        <div class="smenu" id="smenu" hidden>
-          <div class="swhat"><span>Qué compartes</span><div class="seg" id="whatseg" role="group" aria-label="Qué compartes">
-            <button type="button" data-what="lineup" aria-pressed="true">Alineación</button><button type="button" data-what="teams" aria-pressed="false">Equipos</button>
-          </div></div>
-          <a class="s-wa" id="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small class="wtxt">Alineación en texto</small></a>
-          <button type="button" class="s-share" id="shareimg">Compartir imagen<small>WhatsApp, Telegram…</small></button>
-        </div>
-      </div>
-    </div>
   </header>
 
   <div class="upd" id="upd" role="status" aria-live="polite" hidden><span>Hay una versión nueva</span><button type="button" class="btn" id="updGo">Actualizar</button><button type="button" class="updx" id="updX" aria-label="Cerrar aviso">✕</button></div>
   <p class="toast" id="toast" role="status" hidden></p>
   <nav class="tabs" role="tablist" aria-label="Secciones">
-    <button class="tab" role="tab" id="t-alin" data-tab="alin" type="button">Partido</button>
-    <button class="tab edit-only" role="tab" id="t-jug" data-tab="jug" type="button">Jugadores</button>
-    <button class="tab" role="tab" id="t-hist" data-tab="hist" type="button">Historial</button>
-    <button class="tab" role="tab" id="t-stats" data-tab="stats" type="button"><span class="tl">Estadísticas</span><span class="ts">Stats</span></button>
-    <button class="tab tab-ico edit-only" role="tab" id="t-pag" data-tab="pag" type="button" aria-label="Pagos"><span class="ti">€</span><span class="tl">Pagos</span></button>
-    <button class="tab tab-ico tab-opc" role="tab" id="t-opc" data-tab="opc" type="button" aria-label="Opciones"><span class="ti">⚙</span><span class="tl">Opciones</span></button>
+    <button class="tab" role="tab" id="t-alin" data-tab="alin" type="button"><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tl">Partido</span></button>
+    <button class="tab edit-only" role="tab" id="t-jug" data-tab="jug" type="button"><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.4 4.5 2.8 4.5 5.8"/></svg></span><span class="tl">Jugadores</span></button>
+    <button class="tab" role="tab" id="t-hist" data-tab="hist" type="button"><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tl">Historial</span></button>
+    <button class="tab" role="tab" id="t-stats" data-tab="stats" type="button"><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20v-8M12 20V5M18 20v-11"/></svg></span><span class="tl">Estadísticas</span><span class="ts">Stats</span></button>
+    <button class="tab edit-only" role="tab" id="t-pag" data-tab="pag" type="button"><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.2 4.2 0 1 0 0 6.8M7.5 10.8h5.5M7.5 13.2h5.5"/></svg></span><span class="tl">Pagos</span></button>
+    <button class="tab" role="tab" id="t-opc" data-tab="opc" type="button"><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="tl">Opciones</span></button>
   </nav>
 
   <div class="rw" id="rw" hidden role="dialog" aria-label="Pachanga Rewind">
@@ -117,6 +103,19 @@
       <div class="datepick when edit-only">
         <label>Día y hora <input type="datetime-local" id="matchwhen" aria-label="Día y hora del partido"></label>
         <a class="btn ghost reserve" id="reserve" href="https://deportesua.deporsite.net/reserva-pistas?IdDeporte=528" target="_blank" rel="noopener">Reservar el campo ↗</a>
+      </div>
+      <div class="hctl" id="hctl">
+        <button class="btn ghost edit-only" id="fix" type="button">Partido jugado</button>
+        <div class="share">
+          <button class="btn" id="sharebtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
+          <div class="smenu" id="smenu" hidden>
+            <div class="swhat"><span>Qué compartes</span><div class="seg" id="whatseg" role="group" aria-label="Qué compartes">
+              <button type="button" data-what="lineup" aria-pressed="true">Alineación</button><button type="button" data-what="teams" aria-pressed="false">Equipos</button>
+            </div></div>
+            <a class="s-wa" id="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small class="wtxt">Alineación en texto</small></a>
+            <button type="button" class="s-share" id="shareimg">Compartir imagen<small>WhatsApp, Telegram…</small></button>
+          </div>
+        </div>
       </div>
       <div class="row"><h2>Apuntados</h2><span class="count" id="count"></span></div>
       <ol class="slist" id="slist"></ol>
@@ -181,13 +180,7 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="opts">
-      <div class="optrow">
-        <div><h3>Estilo renovado (prueba)</h3><p class="hint">Más orden: botones iguales y alineados, capas más claras y Jugadores en filas compactas. Se guarda solo en este dispositivo.</p></div>
-        <button class="btn ghost" id="estilo" type="button">Probar</button>
-      </div>
-    </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.33.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.34.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
 
   <dialog id="fichadlg" aria-labelledby="fichatitle">
