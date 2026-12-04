@@ -83,7 +83,7 @@ function renderPayments() {
   const ae = document.activeElement;
   if (box.contains(ae) && ae.tagName === "INPUT") return;   // no repintar mientras se escribe el precio
   const ms = matches.filter(m => payers(m).length);
-  if (!ms.length) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">Aún no hay partidos. Cuando guardes uno con "Partido jugado", aquí podrás apuntar quién te ha pagado.</p>'; return; }
+  if (!ms.length) { sum.innerHTML = ""; box.innerHTML = emptyHTML('Aún no hay partidos. Cuando guardes uno con "Partido jugado", aquí podrás apuntar quién te ha pagado.', "alin", "Ir a Partido"); return; }
   const pend = pendingList(), n = pend.reduce((s, x) => s + x.who.length, 0), owed = pend.reduce((s, x) => s + x.share * x.who.length, 0);
   sum.innerHTML = n ? `<b>${euros(owed)}</b> por cobrar · ${n} ${n === 1 ? "pago pendiente" : "pagos pendientes"}` : "<b>Todo cobrado</b> ✓";
   box.innerHTML = ms.map(payHTML).join("");

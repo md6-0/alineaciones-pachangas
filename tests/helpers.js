@@ -4,7 +4,7 @@ const { chromium, devices } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 
 const ROOT = path.resolve(process.env.APP_ROOT || path.join(__dirname, '..'));
-const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
+const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 
 /** Sirve la carpeta de la app en un puerto libre. Devuelve { url, close }. */
 function serve(root = ROOT) {

@@ -1,12 +1,12 @@
 /* Service worker: la app funciona sin conexión.
    Al publicar una versión nueva hay que cambiar VERSION (y la de Opciones, en index.html): así el navegador detecta el cambio y la app avisa.
    Cada archivo nuevo de css/ o js/ tiene que estar también en SHELL. */
-const VERSION = "2.32.2";
+const VERSION = "2.33.0";
 const CACHE = "mipachanga-" + VERSION;
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png",
-  "./css/base.css", "./css/board.css", "./css/lineup.css", "./css/players.css",
-  "./css/history.css", "./css/stats.css", "./css/rewind.css", "./css/payments.css", "./css/options.css",
+  "./css/fonts.css", "./fonts/archivo-latin-wdth-normal.woff2", "./fonts/archivo-latin-ext-wdth-normal.woff2", "./css/base.css", "./css/board.css", "./css/lineup.css", "./css/players.css",
+  "./css/history.css", "./css/stats.css", "./css/rewind.css", "./css/payments.css", "./css/options.css", "./css/chapa.css",
   "./js/util.js", "./js/sample-squad.js", "./js/firebase-config.js", "./js/db-local.js", "./js/db-cloud.js", "./js/db.js", "./js/config.js", "./js/state.js",
   "./js/settings.js", "./js/dates.js", "./js/players.js", "./js/teams.js", "./js/formation.js",
   "./js/matches.js", "./js/next-match.js", "./js/stats.js", "./js/rewind.js", "./js/backup.js", "./js/ui.js", "./js/views.js",

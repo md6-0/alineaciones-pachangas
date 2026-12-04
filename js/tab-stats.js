@@ -17,7 +17,7 @@ function renderStats() {
   const box = $("#stats");
   if (failed) { box.innerHTML = `<p class="hint">${LOAD_ERROR}</p>`; return; }
   if (!histLoaded) { box.innerHTML = '<p class="hint">Cargando estadísticas…</p>'; return; }
-  if (!matches.length) { box.innerHTML = '<p class="hint">Aún no hay partidos. Guarda una alineación en el historial y apunta el resultado en Historial para ver las estadísticas.</p>'; return; }
+  if (!matches.length) { box.innerHTML = emptyHTML('Aún no hay partidos. Guarda una alineación en el historial y apunta el resultado en Historial para ver las estadísticas.', "hist", "Ir a Historial"); return; }
   const { scorers, played, record, withResult } = computeStats(matches);
   const noResult = "Todavía no hay partidos con resultado.";
   box.innerHTML = `<div class="sgrid">

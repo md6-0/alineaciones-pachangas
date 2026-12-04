@@ -46,3 +46,7 @@ function saveFile(filename, data) {
   document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
+
+/** Estado vacío: el texto y, con el estilo renovado, un botón que lleva a la pestaña donde se arregla. */
+const emptyHTML = (text, tab, label) => `<div class="empty"><p class="hint">${text}</p>${tab ? `<button type="button" class="btn ghost cta" data-goto="${tab}">${label}</button>` : ""}</div>`;
+document.addEventListener("click", e => { const g = e.target.closest("[data-goto]"); if (g) { const t = $("#t-" + g.dataset.goto); if (t) { t.click(); scrollTo(0, 0); } } });

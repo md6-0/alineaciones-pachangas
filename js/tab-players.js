@@ -7,6 +7,7 @@ function playerRowHTML(p) {
       <input type="text" data-f="name" value="${esc(p.n)}" maxlength="25" aria-label="Nombre">
       <button type="button" class="del" data-del aria-label="Quitar a ${esc(p.n)}">Quitar</button>
       <div class="prow2"><div class="posb">${POSITIONS.map(r => `<button type="button" data-pos="${r}" aria-pressed="${p.pos.includes(r)}">${r}</button>`).join("")}</div>
+        <button type="button" class="pmore" data-more aria-expanded="false" aria-label="Más opciones de ${esc(p.n)}">⋯</button>
         <button type="button" class="pmove" data-kind>${p.wild ? "A fijos" : "A wildcards"}</button></div>
     </div>`;
 }
@@ -26,7 +27,7 @@ function renderPlayers() {
   // Mientras se escribe en una casilla no se repinta la tabla (perdería el foco)
   const ae = document.activeElement;
   if (box.contains(ae) && ae.tagName === "INPUT") return;
-  if (!P.length) { box.innerHTML = '<p class="hint">Todavía no hay jugadores. Añade el primero con el botón de arriba.</p>'; return; }
+  if (!P.length) { box.innerHTML = emptyHTML("Todavía no hay jugadores. Añade el primero con el botón de arriba."); return; }
   const all = P;
   box.innerHTML = groupHTML("Fijos", all.filter(p => !p.wild), "No hay fijos. Pasa a alguien desde Wildcards con «A fijos».")
     + groupHTML("Wildcards", all.filter(p => p.wild), "Sin wildcards. Añade uno arriba (elige «Wildcard») o pasa a un fijo con «A wildcards».");
@@ -56,6 +57,8 @@ plist.addEventListener("focusout", () => {
 plist.addEventListener("click", e => {
   const tr = e.target.closest(".plrow"); if (!tr) return;
   const p = BY[tr.dataset.id]; if (!p) return;
+  const more = e.target.closest("[data-more]");
+  if (more) { more.setAttribute("aria-expanded", tr.classList.toggle("open")); return; }
   const pb = e.target.closest("[data-pos]");
   if (pb) { savePlayer(p.id, { pos: toggledPositions(p, pb.dataset.pos) }); return; }
   const mv = e.target.closest("[data-kind]");

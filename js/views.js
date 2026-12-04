@@ -32,3 +32,4 @@ $(".tabs").addEventListener("click", e => {
   st.tab = b.dataset.tab; save(); showTab();
   if (RENDER_TAB[st.tab]) RENDER_TAB[st.tab]();
 });
+
