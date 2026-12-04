@@ -12,9 +12,9 @@ body::before{height:240px}
 .tab[aria-selected="true"]{background:var(--folder)}
 .folder{border:0;border-radius:0 14px 14px 14px;box-shadow:none}
 /* Cajas dentro de la carpeta: o desaparecen (si solo agrupan) o se hunden (si son una tarjeta de una lista) */
-.signbox{background:transparent;border:0;padding:4px 2px 0;border-radius:0}
+.signbox{background:transparent;border:0;padding:4px 0 0;border-radius:0}
 .opts{background:transparent;border:0;border-radius:0}
-.opts .optrow{padding:18px 2px;border-top:0;border-bottom:1px solid var(--line)}
+.opts .optrow{padding:18px 0;border-top:0;border-bottom:1px solid var(--line)}
 .optrow > .btn{width:100%}
 .match,.pay,.rwadmin{background:var(--surface);border:0;border-radius:12px}
 .scard,.plgroup{border-radius:0 12px 12px 12px}
