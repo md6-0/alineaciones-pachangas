@@ -42,6 +42,7 @@
 
 /* Asistencia (solo quien organiza) */
 .attend{margin-top:26px}
+@media (max-width:760px){.attend{margin-top:-2px}}   /* en el móvil va sola en su subsección */
 .attbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .attbar .hint{margin:0;font-size:.74rem}
 .attrows{display:flex;flex-direction:column}

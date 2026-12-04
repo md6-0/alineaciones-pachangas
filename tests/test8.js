@@ -49,6 +49,7 @@ const positions = page => page.locator('#board .mag').evaluateAll(els => Object.
   ok('marcador como texto', (await page.locator('#hlist .sval').allInnerTexts()).join('-') === '3-2');
   await tab(page, 'stats');
   ok('estadísticas', /Amigo 2/.test(await page.innerText('#stats')));
+  ok('sin Fichas, Compartir ni subsección Rewind', !(await page.isVisible('#fichabtn')) && !(await page.isVisible('#scbtn')) && !(await page.isVisible('#p-stats [data-sub=rw]')));
   await tab(page, 'opc');
   ok('Opciones: solo entrar y versión', await page.isVisible('#loginform') && await page.isHidden('#groupname') && await page.isHidden('#wipe') && await page.isVisible('#chk'));
 

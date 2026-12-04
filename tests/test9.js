@@ -26,7 +26,7 @@ const matches = {
     for (const id of Object.keys(d.players)) await db.doc('players/' + id).set(d.players[id]);
     for (const id of Object.keys(d.matches)) await db.doc('matches/' + id).set(d.matches[id]);
   }, { players, matches });
-  await tab(page, 'stats'); await page.waitForTimeout(150);
+  await tab(page, 'stats'); await page.click('#p-stats [data-sub=rw]'); await page.waitForTimeout(150);
   ok('recuadro del Rewind con los años', (await page.locator('#rwyear option').allInnerTexts()).join() === '2026,2025');
   ok('sin publicar', /Sin publicar/.test(await page.innerText('#rwbox')));
 

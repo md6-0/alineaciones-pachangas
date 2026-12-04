@@ -179,7 +179,7 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.35.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.35.1</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
 
   <dialog id="fichadlg" aria-labelledby="fichatitle">
@@ -193,9 +193,9 @@
   </dialog>
 
   <section id="p-stats" class="folder" role="tabpanel" aria-labelledby="t-stats" hidden>
-    <div class="seg subseg" role="group" aria-label="Qué tabla"><button type="button" data-sub="goles">Goles</button><button type="button" data-sub="pj">Partidos</button><button type="button" data-sub="gep">G/E/P</button></div>
+    <div class="seg subseg" role="group" aria-label="Qué tabla"><button type="button" data-sub="goles">Goles</button><button type="button" data-sub="pj">Partidos</button><button type="button" data-sub="gep">G/E/P</button><button type="button" class="edit-only" data-sub="rw">Rewind</button></div>
     <div id="rwbox"></div>
-    <div class="sbar"><button class="btn ghost" id="fichabtn" type="button">Fichas ▾</button><div class="share">
+    <div class="sbar edit-only" data-subsec="goles pj gep"><button class="btn ghost" id="fichabtn" type="button">Fichas ▾</button><div class="share">
       <button class="btn" id="scbtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
       <div class="smenu" id="scmenu" hidden>
         <div class="swhat"><span>Qué compartes</span><div class="seg" id="swhatseg" role="group" aria-label="Qué compartes">
@@ -205,7 +205,7 @@
         <button type="button" class="s-share">Compartir imagen<small>WhatsApp, Telegram…</small></button>
       </div>
     </div></div>
-    <div id="stats"></div>
+    <div id="stats" data-subsec="goles pj gep"></div>
   </section>
 
   <section id="p-hist" class="folder" role="tabpanel" aria-labelledby="t-hist" hidden>
@@ -240,7 +240,7 @@
           <button class="btn" type="submit">Añadir jugador</button>
         </form>
       </div>
-      <div class="plistwrap" id="plist"></div>
+      <div class="plistwrap" id="plist" data-subsec="fijos wild"></div>
       <div class="attend" id="attend" data-subsec="asis"></div>
       <p class="hint" id="phint" data-subsec="fijos wild">Los cambios se guardan al salir de cada casilla. Marca varias posiciones si alguien es polivalente. Fijos son los de siempre; wildcards, quienes se apuntan alguna vez y aún no se sabe si serán fijos (pásalos de una lista a otra con el botón de cada fila). En cada equipo va a la portería quien tenga la posición POR.</p>
     </div>

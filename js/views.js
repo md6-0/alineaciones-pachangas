@@ -34,8 +34,9 @@ $(".tabs").addEventListener("click", e => {
 
 /* Subsecciones de Jugadores, Historial y Estadísticas. En el móvil, un selector arriba de la pestaña enseña una
    parte cada vez (los elementos llevan data-subsec con las subsecciones en las que salen); en pantalla ancha se ve todo. */
-const SUBS = { jug: ["fijos", "wild", "asis"], hist: ["lista", "cal"], stats: ["goles", "pj", "gep"] };
-const subOf = tab => SUBS[tab].includes((st.sub || {})[tab]) ? st.sub[tab] : SUBS[tab][0];
+const SUBS = { jug: ["fijos", "wild", "asis"], hist: ["lista", "cal"], stats: ["goles", "pj", "gep", "rw"] };
+const ADMIN_SUBS = ["rw"];   // solo para quien organiza
+const subOf = tab => { const s = (st.sub || {})[tab]; return SUBS[tab].includes(s) && (canEdit() || !ADMIN_SUBS.includes(s)) ? s : SUBS[tab][0]; };
 function paintSubs() {
   for (const t of Object.keys(SUBS)) {
     const sub = subOf(t);

@@ -21,11 +21,14 @@ let rw = null;   // { year, cards, i }
 
 function renderRewindBox() {
   const box = $("#rwbox"), years = histLoaded ? rewindYears() : [], pub = publishedRewind();
+  // Quien organiza lo tiene en su propia subsección de Estadísticas; los demás ven el publicado arriba, en todas
+  if (canEdit()) box.dataset.subsec = "rw"; else box.removeAttribute("data-subsec");
+  paintSubs();
   if (!canEdit()) {
     box.innerHTML = pub && years.includes(pub) ? `<button class="rwopen" type="button" data-rw="${pub}"><span>🎬</span><b>Pachanga Rewind ${pub}</b><small>El año de la pachanga, en historias</small></button>` : "";
     return;
   }
-  if (!years.length) { box.innerHTML = ""; return; }
+  if (!years.length) { box.innerHTML = histLoaded ? emptyHTML("El Rewind sale cuando haya partidos en el historial.", "alin", "Ir a Partido") : ""; return; }
   const sel = years.includes(rwBoxYear) ? rwBoxYear : years[0];
   box.innerHTML = `<section class="rwadmin"><h2>🎬 Rewind del año</h2>
     <div class="btns"><select id="rwyear" aria-label="Año">${years.map(y => `<option${y === sel ? " selected" : ""}>${y}</option>`).join("")}</select>

@@ -37,7 +37,7 @@ const matches = {
 
   // ---------- En pantalla ----------
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await tab(page, 'stats'); await page.waitForTimeout(150);
+  await tab(page, 'stats'); await page.click('#p-stats [data-sub=rw]'); await page.waitForTimeout(150);
   await page.selectOption('#rwyear', '2025'); await page.click('#rwbox [data-rw]');
   ok('barra de la historia actual que se llena', await page.isVisible('#rwbars i.now'));
   await page.evaluate(() => { rwLeft = 400; rwPlay(); });
