@@ -197,7 +197,7 @@ function rewindCards(year) {
 
 const RW_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
-/** Goles acumulados partido a partido: un cuadro por cada partido, con los 5 primeros en ese momento. */
+/** Goles acumulados partido a partido: un cuadro por cada partido, con todos los que han marcado hasta ese momento. */
 function rewindRace(d, P) {
   const nm = {}; P.forEach(r => { nm[r.id] = r.name; });
   const acc = {}, frames = [];
@@ -206,7 +206,7 @@ function rewindRace(d, P) {
     const iso = String(m.date || m.id);
     frames.push({ label: `Partido ${n + 1} · ${+iso.slice(8, 10) || ""} ${RW_MESES[+iso.slice(5, 7) - 1].slice(0, 3).toLowerCase()}`.replace("  ", " "),
       rows: Object.keys(acc).filter(id => acc[id] > 0).map(id => ({ id, name: nm[id] || nameOf(id), g: acc[id] }))
-        .sort((x, y) => y.g - x.g || x.name.localeCompare(y.name, "es")).slice(0, 5) });
+        .sort((x, y) => y.g - x.g || x.name.localeCompare(y.name, "es")) });
   });
   return frames;
 }

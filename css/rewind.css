@@ -47,7 +47,7 @@ body.rw-on{overflow:hidden}
 .rwcard>:nth-child(2){animation-delay:.08s}.rwcard>:nth-child(3){animation-delay:.16s}.rwcard>:nth-child(4){animation-delay:.26s}.rwcard>:nth-child(5){animation-delay:.36s}.rwcard>:nth-child(6){animation-delay:.46s}
 @keyframes rwPop{from{opacity:0;transform:translateY(26px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes rwBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-12px) rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.rwcard>*,.rw::before,.rwopen,.rwopen::after,.rwe span,.cromo::after{animation:none}.rwbars i.now::after{animation:none}.rrow,.rbar i{transition:none!important}.rwfx{display:none}}
+@media (prefers-reduced-motion:reduce){.rwcard>*,.rw::before,.rwopen,.rwopen::after,.rwe span,.cromo::after{animation:none}.rwbars i.now::after{animation:none}.rrow,.rbar i{transition:none!important}.rrow.up .rbar i,.rrow.up em{animation:none}.rwfx{display:none}}
 .rwe{position:relative;font-size:5.8rem;line-height:1;margin-bottom:6px}
 .rwe::before{content:"";position:absolute;left:50%;top:50%;width:230%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;
   background:radial-gradient(circle,color-mix(in srgb,var(--rwacc) 65%,transparent) 0,transparent 62%)}
@@ -80,15 +80,19 @@ body.rw-on{overflow:hidden}
 .rwblock li em{font-style:normal;opacity:.88;font-size:.9rem;white-space:nowrap}
 
 /* La carrera del pichichi */
-.race{position:relative;width:100%;height:calc(var(--n,5) * 58px);margin-top:8px}
-.rrow{--rank:5;--w:0%;position:absolute;left:0;right:0;top:0;height:50px;display:grid;grid-template-columns:92px 1fr 34px;gap:10px;align-items:center;text-align:left;
-  transform:translateY(calc(var(--rank) * 58px));transition:transform var(--rt,.8s) cubic-bezier(.3,.8,.3,1),opacity .5s}
+.race{--rh:44px;--fs:1rem;position:relative;width:100%;height:calc(var(--n,5) * var(--rh));margin-top:8px}
+.rrow{--rank:5;--w:0%;position:absolute;left:0;right:0;top:0;height:calc(var(--rh) - 6px);display:grid;grid-template-columns:84px 1fr 30px;gap:8px;align-items:center;text-align:left;font-size:var(--fs);
+  transform:translateY(calc(var(--rank) * var(--rh)));transition:transform var(--rt,.8s) cubic-bezier(.3,.8,.3,1),opacity .5s}
 .rrow.out{opacity:0}
 .rrow b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rbar{display:block;height:34px;border-radius:12px;background:rgba(255,255,255,.1);overflow:hidden}
-.rbar i{display:block;height:100%;width:var(--w);border-radius:12px;background:rgba(255,255,255,.85);transition:width var(--rt,.8s) cubic-bezier(.3,.8,.3,1),background .4s}
+.rbar{display:block;height:calc(var(--rh) * .62);border-radius:10px;background:rgba(255,255,255,.1);overflow:hidden}
+.rbar i{display:block;height:100%;width:var(--w);border-radius:10px;background:rgba(255,255,255,.85);transition:width var(--rt,.8s) cubic-bezier(.3,.8,.3,1),background .4s}
 .rrow.lead .rbar i{background:#ffd76a;box-shadow:0 0 16px rgba(255,215,106,.7)}
-.rrow em{font-style:normal;font-weight:800;font-size:1.15rem;text-align:right}
+.rrow em{font-style:normal;font-weight:800;font-size:1.1em;text-align:right}
+.rrow.up .rbar i{animation:rwUp .7s ease-out}
+.rrow.up em{animation:rwNum .7s ease-out}
+@keyframes rwUp{0%{filter:brightness(2.2);box-shadow:0 0 18px #fff}100%{filter:none}}
+@keyframes rwNum{0%{transform:scale(1.8);color:#ffd76a}100%{transform:none}}
 .racemonth{margin:6px 0 0;font-size:1.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
 
 /* Los clubs */

@@ -85,9 +85,11 @@ function rwRelease() {
 function raceRender(k, instant) {
   const c = rw.cards[rw.i], f = c.frames[k], max = Math.max(1, ...c.frames.map(x => x.rows[0] ? x.rows[0].g : 0));
   $$("#rwcard .rrow").forEach(el => {
-    const rank = f.rows.findIndex(r => r.id === el.dataset.id), row = f.rows[rank];
+    const rank = f.rows.findIndex(r => r.id === el.dataset.id), row = f.rows[rank], was = +el.dataset.g || 0;
     el.style.transition = instant ? "none" : "";
-    el.style.setProperty("--rank", rank < 0 ? 5 : rank); el.style.setProperty("--w", row ? Math.round(row.g / max * 100) + "%" : "0%");
+    el.style.setProperty("--rank", rank < 0 ? $$("#rwcard .rrow").length : rank);
+    el.classList.remove("up"); if (!instant && row && row.g > was) { void el.offsetWidth; el.classList.add("up"); }   // se ilumina el que acaba de marcar
+    el.dataset.g = row ? row.g : 0; el.style.setProperty("--w", row ? Math.round(row.g / max * 100) + "%" : "0%");
     el.classList.toggle("out", rank < 0); el.classList.toggle("lead", rank === 0);
     el.querySelector("em").textContent = row ? row.g : 0;
   });
@@ -127,7 +129,8 @@ function cardHTML(c) {
   if (c.kind === "race") {
     const ids = [...new Set(c.frames.flatMap(f => f.rows.map(r => r.id)))], name = {};
     c.frames.forEach(f => f.rows.forEach(r => { name[r.id] = r.name; }));
-    return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${Math.max(...c.frames.map(f => f.rows.length))};--rt:${Math.round(raceMs(c) * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
+    const rh = Math.max(26, Math.min(44, Math.floor(520 / ids.length)));   // con muchos goleadores, filas más bajas
+    return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${ids.length};--rh:${rh}px;--fs:${Math.max(.7, Math.min(1, rh / 44)).toFixed(2)}rem;--rt:${Math.round(raceMs(c) * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
   }
   if (c.kind === "clubs") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwclubs">${c.clubs.map(cl =>
     `<section class="club"><h3><span>${cl.emoji}</span>${esc(cl.name)}</h3><p>${esc(cl.sub)}</p><b>${esc(joinNames(cl.members))}</b></section>`).join("")}</div>`;
@@ -273,12 +276,13 @@ function drawRewindCard(card, i) {
   } else if (card.kind === "race") {
     c.globalAlpha = .75; c.font = `700 40px ${F}`; c.fillText(card.kicker.toUpperCase(), W / 2, 230); c.globalAlpha = 1;
     const last = card.frames[card.frames.length - 1], max = Math.max(1, last.rows[0].g), bx = 400, bwMax = W - 100 - bx - 130;
+    const rh = Math.max(44, Math.min(120, Math.floor(980 / last.rows.length))), fz = Math.round(Math.min(44, rh * .5)), bh = Math.round(rh * .56);
     y = 330;
     last.rows.forEach((r, k) => {
-      c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `700 44px ${F}`; c.fillText(fitText(c, r.name, 270), 100, y + 72);
-      c.fillStyle = k === 0 ? RW_GOLD : "rgba(255,255,255,.8)"; roundRect(c, bx, y + 20, Math.max(40, bwMax * r.g / max), 66, 22); c.fill();
-      c.fillStyle = "#fff"; c.textAlign = "right"; c.font = `800 52px ${F}`; c.fillText(String(r.g), W - 100, y + 74);
-      y += 120;
+      c.textAlign = "left"; c.fillStyle = "#fff"; c.font = `700 ${fz}px ${F}`; c.fillText(fitText(c, r.name, 270), 100, y + rh / 2 + fz * .35);
+      c.fillStyle = k === 0 ? RW_GOLD : "rgba(255,255,255,.8)"; roundRect(c, bx, y + (rh - bh) / 2, Math.max(40, bwMax * r.g / max), bh, Math.min(22, bh / 3)); c.fill();
+      c.fillStyle = "#fff"; c.textAlign = "right"; c.font = `800 ${Math.round(fz * 1.15)}px ${F}`; c.fillText(String(r.g), W - 100, y + rh / 2 + fz * .4);
+      y += rh;
     });
     c.textAlign = "center"; c.globalAlpha = .75; c.font = `700 36px ${F}`; c.fillText("CUÁNDO CAMBIÓ EL LÍDER", W / 2, y + 90); c.globalAlpha = 1;
     y += 150;
@@ -287,8 +291,9 @@ function drawRewindCard(card, i) {
       const lead = f.rows.filter(r => r.g === f.rows[0].g).map(r => r.name).join(" y ");
       if (!stints.length || stints[stints.length - 1].lead !== lead) stints.push({ lead, from: f.label.split(" · ")[1] });
     });
+    const rowsMax = Math.max(0, Math.floor((1690 - (y + 150)) / 64));
     if (stints.length === 1) { c.textAlign = "center"; c.fillStyle = "#fff"; c.font = `600 46px ${F}`; wrapCenter(c, `${stints[0].lead} ${stints[0].lead.includes(" y ") ? "lideraron" : "lideró"} de principio a fin`, W / 2, y + 10, W - 200, 60); stints.length = 0; }
-    const shown = stints.slice(-12), colW = (W - 200) / 2, rows = Math.ceil(shown.length / 2);
+    const shown = stints.slice(-rowsMax * 2), colW = (W - 200) / 2, rows = Math.ceil(shown.length / 2);
     shown.forEach((st, k) => {
       const x = 100 + (k < rows ? 0 : colW), yy = y + (k % rows) * 64;
       c.textAlign = "left"; c.fillStyle = RW_GOLD; c.font = `700 32px ${F}`; c.fillText(st.from.toUpperCase(), x, yy);

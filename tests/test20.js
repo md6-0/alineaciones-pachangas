@@ -28,7 +28,7 @@ const matches = {
   const race = cards.find(c => c.kind === 'race');
   ok('carrera del pichichi tras el pichichi', race && cards.indexOf(race) === cards.findIndex(c => c.kicker === 'Pichichi') + 1);
   ok('un cuadro por partido', race.frames.length === 5 && race.frames[0].label === 'Partido 1 · 5 ene' && race.frames[4].label === 'Partido 5 · 5 may', race.frames.map(f => f.label).join());
-  ok('acumulado: Bea 8 goles al final, primera', race.frames[4].rows[0].name === 'Bea' && race.frames[4].rows[0].g === 8 && race.frames[4].rows.length <= 5, JSON.stringify(race.frames[4].rows));
+  ok('acumulado: Bea 8 goles al final, primera', race.frames[4].rows[0].name === 'Bea' && race.frames[4].rows[0].g === 8 && race.frames[4].rows.length === 4, JSON.stringify(race.frames[4].rows));
   ok('tras el primer partido: Bea 3 y Dani 1', race.frames[0].rows.map(r => r.name + r.g).join() === 'Bea3,Dani1', JSON.stringify(race.frames[0].rows));
   const clubs = cards.find(c => c.kind === 'clubs');
   ok('clubs tras la plantilla y antes de las estadísticas', clubs && cards.indexOf(clubs) === cards.findIndex(c => c.kind === 'stats') - 1);
@@ -70,6 +70,7 @@ const matches = {
   const ri = await page.evaluate(() => rw.cards.findIndex(c => c.kind === 'race'));
   await page.evaluate(i => { rw.i = i; paintRewind(); }, ri);
   await page.waitForTimeout(300);
+  ok('salen todos los que han marcado (no solo 5)', await page.evaluate(() => { const c = rewindCards('2025').find(x => x.kind === 'race'); return c.frames[4].rows.length === 4 && document.querySelectorAll('#rwcard .rrow').length === 4; }));
   ok('la carrera arranca en el primer partido', /partido 1/i.test(await page.innerText('#rwcard .racemonth')));
   await page.waitForTimeout(5300);   // 5 cuadros de 900 ms
   ok('y acaba en el último con Bea líder y 8', /partido 5/i.test(await page.innerText('#rwcard .racemonth')) && await page.evaluate(() => { const r = document.querySelector('#rwcard .rrow.lead'); return r && r.dataset.id === 'p1' && r.querySelector('em').textContent === '8'; }));
