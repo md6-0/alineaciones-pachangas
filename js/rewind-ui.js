@@ -167,11 +167,7 @@ function paintRewind() {
   } else { rwApplyContent(el, st); rwApplyScene(el, st); }
   el.classList.add("painted"); el.dataset.kind = c.kind;
   const card = $("#rwcard"); card.style.setProperty("--base", anim ? ".32s" : ".02s"); card.style.setProperty("--from", dir < 0 ? "-70px" : "70px");
-  $("#rwnum").textContent = String(rw.i + 1).padStart(2, "0");
-  const tape = `${c.kicker} ★ PACHANGA REWIND ${rw.year} ★ `.toUpperCase(), big = `${c.kicker} `.toUpperCase();
-  $("#rwmarq").innerHTML = `<div class="tape"><div class="tt"><span>${esc(tape.repeat(5))}</span><span>${esc(tape.repeat(5))}</span></div></div><div class="giant"><div class="tt"><span>${esc(big.repeat(4))}</span><span>${esc(big.repeat(4))}</span></div></div>`;
   $("#rwhint").hidden = rw.i > 1 || rwReduced();
-  ["#rwnum", "#rwmarq"].forEach(q => { const e = $(q); e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });   // vuelven a aparecer con cada historia
   const colors = [st.acc, `rgb(${st.fg.join(",")})`, st.acc, `rgb(${st.fg.join(",")})`];
   $("#rwfx").innerHTML = rwFiesta(c) ? Array.from({ length: 26 }, (_, k) => `<span style="left:${Math.round(Math.random() * 100)}%;background:${colors[k % 4]};width:${7 + k % 4 * 3}px;height:${7 + k % 3 * 3}px;animation-duration:${(3.2 + Math.random() * 3).toFixed(1)}s;animation-delay:${(-Math.random() * 5).toFixed(1)}s"></span>`).join("") : "";
   $("#rwbars").innerHTML = rw.cards.map((_, i) => `<i class="${i < rw.i ? "done" : i === rw.i ? "now" : ""}"></i>`).join("");
@@ -373,12 +369,6 @@ function drawRewindCard(card, i) {
     c.strokeStyle = st.bg; c.lineWidth = 8; c.beginPath(); c.arc(0, 0, 136, 0, Math.PI * 2); c.stroke();
     c.strokeStyle = acc; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 144, 0, Math.PI * 2); c.stroke();
     c.textAlign = "center"; c.fillStyle = fg; rwFont(c, "150px", false); c.fillText(card.emoji, 0, 52); c.restore();
-    const tapeT = `${card.kicker} ★ PACHANGA REWIND ${rw ? rw.year : ""} ★ `.toUpperCase();
-    c.save(); c.translate(W / 2, 250); c.rotate(-.07); c.fillStyle = acc; c.fillRect(-W, -36, W * 2, 72);   // cinta
-    c.fillStyle = st.on; c.textAlign = "left"; rwFont(c, "800 30px", true); if ("letterSpacing" in c) c.letterSpacing = "6px"; c.fillText(tapeT.repeat(6), -W / 2 - 40, 11);
-    if ("letterSpacing" in c) c.letterSpacing = "0px"; c.restore();
-    c.save(); c.translate(0, 470); c.rotate(.0); c.strokeStyle = al(.3); c.lineWidth = 3; rwFont(c, "800 190px", true); c.textAlign = "left";
-    c.strokeText(`${card.kicker.toUpperCase()} `.repeat(4), -60, 0); c.restore();   // rótulo gigante hueco
     c.textAlign = "left"; rwTag(c, st, card.kicker, X, 920);
     const len = card.title.length, ts = len <= 10 ? 300 : len <= 18 ? 220 : len <= 28 ? 160 : len <= 56 ? 118 : 90;
     c.fillStyle = fg; rwFont(c, `800 ${ts}px`, true); y = wrapLeft(c, card.title.toUpperCase(), X, 1010 + ts * .8, W - 180, Math.round(ts * .9));

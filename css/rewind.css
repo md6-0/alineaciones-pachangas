@@ -29,9 +29,6 @@ body.rw-on{overflow:hidden}
 .rwwipe.on.back{animation-name:rwWipeDown}
 @keyframes rwWipeUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes rwWipeDown{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-.rwnum{position:absolute;right:-3%;bottom:-4%;z-index:-1;pointer-events:none;font-weight:800;font-stretch:62%;font-size:min(70vh,150vw);line-height:.78;
-  color:transparent;-webkit-text-stroke:2px rgb(var(--rfgc) / .22);letter-spacing:-.02em;animation:rwFadeIn .5s .35s both,rwNumFloat 7s ease-in-out infinite alternate}
-@keyframes rwNumFloat{from{transform:translateY(0) rotate(0)}to{transform:translateY(-4%) rotate(-2deg)}}
 @keyframes rwGrain{0%{background-position:0 0,0 0}25%{background-position:-60px 30px,0 0}50%{background-position:40px -50px,0 0}75%{background-position:-30px -20px,0 0}100%{background-position:20px 60px,0 0}}
 .rwfx{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .rwfx span{position:absolute;top:-6vh;opacity:.95;animation:rwFall linear infinite}
@@ -58,22 +55,10 @@ body.rw-on{overflow:hidden}
 .kin .l{display:inline-block;transform:translateY(120%);animation:rwLetter .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--base,0s) + .1s + var(--i,0) * 30ms)}
 @keyframes rwLetter{from{transform:translateY(120%) rotate(6deg)}to{transform:none}}
 /* Cinta y rótulo gigante que se desplazan */
-.rwmarq{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;animation:rwFadeIn .5s .35s both}
-@keyframes rwFadeIn{from{opacity:0}to{opacity:1}}
-.rwmarq .tt{display:flex;width:max-content;white-space:nowrap;animation:rwScroll 26s linear infinite}
-.rwmarq .tt span{display:block}
-.rwmarq .tape{position:absolute;left:-8%;width:116%;top:calc(96px + env(safe-area-inset-top,0px));transform:rotate(-4deg);background:var(--racc);color:var(--ron);padding:7px 0;
-  font-weight:800;font-stretch:75%;font-size:.85rem;letter-spacing:.22em;box-shadow:0 8px 0 rgb(var(--rfgc) / .12)}
-.rwmarq .giant{position:absolute;left:0;right:0;top:25%;font-weight:800;font-stretch:62%;font-size:min(36vw,10rem);line-height:1;color:transparent;-webkit-text-stroke:2px rgb(var(--rfgc) / .3)}
-.rwmarq .giant .tt{animation-name:rwScrollBack;animation-duration:46s}
-@keyframes rwScroll{to{transform:translateX(-50%)}}
-@keyframes rwScrollBack{from{transform:translateX(-50%)}to{transform:none}}
-.rw[data-kind=stats] .rwmarq,.rw[data-kind=summary] .rwmarq,.rw[data-kind=race] .rwmarq{display:none}
-.rw[data-kind=squad] .rwmarq .giant{display:none}
-.rwhint{position:absolute;right:22px;bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:2;pointer-events:none;font-size:.72rem;font-weight:800;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;opacity:.85;animation:rwHint 1.6s ease-in-out infinite}
+.rw[data-kind=stats] .rw[data-kind=squad] .rwhint{position:absolute;right:22px;bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:2;pointer-events:none;font-size:.72rem;font-weight:800;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;opacity:.85;animation:rwHint 1.6s ease-in-out infinite}
 @keyframes rwHint{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes rwBob{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.rwcard>*,.rwopen::after,.rwe span,.kin .l,.rwmarq .tt,.rwnum,.rwhint{animation:none}.kin .l{transform:none}.rwwipe{display:none}.rwfx{display:none}.rwbars i.now::after{animation:none}.rrow,.rbar i{transition:none!important}.rrow.up .rbar i,.rrow.up em{animation:none}}
+@media (prefers-reduced-motion:reduce){.rwcard>*,.rwopen::after,.rwe span,.kin .l,.kin .l{transform:none}.rwwipe{display:none}.rwfx{display:none}.rwbars i.now::after{animation:none}.rrow,.rbar i{transition:none!important}.rrow.up .rbar i,.rrow.up em{animation:none}}
 /* La pegatina con el emoji */
 .rwe{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:3.1rem;line-height:1;background:var(--racc);transform:rotate(-8deg);
   box-shadow:0 0 0 4px var(--rbg),0 0 0 7px var(--racc)}
