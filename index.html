@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d3327">
-<script>try{if(localStorage.getItem("pach-tema")==="nuevo"){document.documentElement.classList.add("nuevo");document.querySelector('meta[name="theme-color"]').content="#5fae85"}}catch{}</script>
 <meta name="description" content="La pachanga del grupo: lista para apuntarse, equipos equilibrados, historial y estadísticas.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -21,7 +20,6 @@
 <link rel="stylesheet" href="css/rewind.css">
 <link rel="stylesheet" href="css/payments.css">
 <link rel="stylesheet" href="css/options.css">
-<link rel="stylesheet" href="css/tema.css">
 
 <!-- Scripts clásicos en orden de dependencia (ver README → Cómo está organizado el código). -->
 <!-- La base -->
@@ -181,13 +179,7 @@
         <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
       </div>
     </div>
-    <div class="opts tema-opt">
-      <div class="optrow">
-        <div><h3>Estilo nuevo (prueba)</h3><p class="hint">El estilo del Rewind en toda la app: colores planos, bordes y pestañas que suben. Se guarda solo en este dispositivo.</p></div>
-        <button class="btn ghost" id="tema" type="button">Probar</button>
-      </div>
-    </div>
-    <div class="appver" id="appver"><span>Mi pachanga · versión 2.32.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+    <div class="appver" id="appver"><span>Mi pachanga · versión 2.31.5</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
   </section>
 
   <dialog id="fichadlg" aria-labelledby="fichatitle">
