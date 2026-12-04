@@ -19,7 +19,7 @@ const { ok, done } = checker();
   await dragTo(m, bench.x, bench.y);
   ok('al banquillo del Blanco', (await page.locator(`#teams .bench[data-team=W] .mag[data-n="${id}"]`).count()) === 1);
   ok('deja un hueco en el campo', (await page.locator('#board .slot').count()) === 1);
-  ok('6 en el campo del Blanco', /6 en el campo/.test(await page.locator('#teams .sec.team.W .tsub').innerText()));
+  ok('6 en el campo del Blanco', /6 en el campo/i.test(await page.locator('#teams .sec.team.W .tsub').innerText()));
 
   // De vuelta al hueco libre
   const slot = await center(page.locator('#board .slot'));

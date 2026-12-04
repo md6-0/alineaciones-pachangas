@@ -21,7 +21,22 @@ body::before{height:240px}
 .ftab h2{border-radius:10px 10px 0 0}
 .board{box-shadow:none;border-radius:10px}
 .board.over{box-shadow:0 0 0 2px var(--gk)}
+/* Debajo de la pizarra: herramientas y los dos equipos, sin caja alrededor */
+.side{background:transparent;border:0;border-radius:0}
+#teams{padding:6px 0 0;gap:44px}
+.ttools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;margin:0 0 4px;font-size:.8rem;color:var(--muted)}
+.ttools > span:first-child{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.tbtns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.tbtns .btn{width:100%}
 #teams .sec{background:var(--surface);border:0;border-radius:12px}
+#teams .sec.team{border-radius:0 12px 12px 12px;box-shadow:none;padding:16px;gap:10px}
+#teams .sec.team .tname{top:-30px;height:30px;border-radius:10px 10px 0 0;font-size:.85rem;font-weight:800;font-stretch:85%;letter-spacing:.06em;text-transform:uppercase}
+#teams .sec.team .thead{min-height:0;height:0}
+#teams .tsub{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+#teams .bench{min-height:46px;box-sizing:border-box;border-radius:10px;background:rgba(0,0,0,.16);border:1.5px dashed var(--line);padding:6px}
+#teams .bench .empty{flex:1;text-align:center;font-size:.8rem;color:var(--faint)}
+#teams .bench .mag{background:var(--folder)}
+#teams > .sec:not(.team){padding:16px}
 
 /* ---------- Botones y casillas: una sola forma ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;box-sizing:border-box;padding:0 16px;
