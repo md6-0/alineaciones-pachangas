@@ -7,7 +7,7 @@
 .rwadmin h2{margin:0;font-size:.95rem}
 .rwadmin select{font:inherit;font-weight:600;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .rwopen{width:100%;border:0;border-radius:4px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;text-align:left;position:relative;overflow:hidden;
-  color:#f4f1e8;background:#0d5c33;box-shadow:inset 0 0 0 2px #e6ff4d,6px 6px 0 #e6ff4d;cursor:pointer}
+  color:#f4f1e8;background:#0d5c33;box-shadow:inset 0 0 0 2px #e6ff4d;cursor:pointer}
 .rwopen::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(230,255,77,.4) 50%,transparent 60%);transform:translateX(-130%);animation:rwSheen 3.6s ease-in-out infinite}
 .rwopen span{grid-row:span 2;font-size:2.2rem}
 .rwopen b{font-size:1.2rem;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.04em;color:#e6ff4d}
@@ -44,7 +44,7 @@ body.rw-on{overflow:hidden}
 .rwtap{position:absolute;top:0;bottom:0;width:38%;border:0;background:transparent;z-index:1;cursor:pointer}
 .rwtap.prev{left:0}.rwtap.next{right:0;width:62%}
 .rwshare{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:22px;z-index:2;background:var(--racc);color:var(--ron);border:0;border-radius:2px;
-  font-weight:800;font-stretch:80%;text-transform:uppercase;letter-spacing:.12em;padding:12px 20px;transform:skewX(-10deg);box-shadow:5px 5px 0 rgb(var(--rfgc) / .3)}
+  font-weight:800;font-stretch:80%;text-transform:uppercase;letter-spacing:.12em;padding:12px 20px;transform:skewX(-10deg)}
 .rwcard{position:relative;z-index:0;max-width:520px;width:100%;margin:0 auto;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .rwcard>*{animation:rwRise .7s cubic-bezier(.2,.9,.25,1.05) both;animation-delay:calc(var(--base,0s) + var(--o,0s))}
 .rwcard>:nth-child(2){--o:.07s}.rwcard>:nth-child(3){--o:.14s}.rwcard>:nth-child(4){--o:.24s}.rwcard>:nth-child(5){--o:.34s}.rwcard>:nth-child(6){--o:.44s}
@@ -54,7 +54,7 @@ body.rw-on{overflow:hidden}
 .kin .l{display:inline-block;transform:translateY(120%);animation:rwLetter .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--base,0s) + .1s + var(--i,0) * 30ms)}
 @keyframes rwLetter{from{transform:translateY(120%) rotate(6deg)}to{transform:none}}
 /* Cinta y rótulo gigante que se desplazan */
-.rw[data-kind=stats] .rw[data-kind=squad] .rwhint{position:absolute;right:22px;bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:2;pointer-events:none;font-size:.72rem;font-weight:800;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;opacity:.85;animation:rwHint 1.6s ease-in-out infinite}
+.rwhint{position:absolute;left:0;right:0;text-align:center;bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:2;pointer-events:none;font-size:.72rem;font-weight:800;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;opacity:.85;animation:rwHint 1.6s ease-in-out infinite}
 @keyframes rwHint{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes rwBob{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.rwcard>*,.rwopen::after,.rwe span,.kin .l,.rwhint{animation:none}.kin .l{transform:none}.rwwipe{display:none}.rwfx{display:none}.rwbars i.now::after{animation:none}.rrow,.rbar i{transition:none!important}.rrow.up .rbar i,.rrow.up em{animation:none}}
@@ -67,7 +67,7 @@ body.rw-on{overflow:hidden}
 .rwt{margin:0;font-size:clamp(3.2rem,19vw,6.6rem);font-weight:800;font-stretch:62%;line-height:.86;letter-spacing:-.01em;text-transform:uppercase;overflow-wrap:anywhere}
 .rwt.long{font-size:clamp(2.2rem,12vw,4rem)}
 .rwt.sum{font-size:clamp(2.2rem,12vw,3.6rem)}
-.rwb{margin:8px 0 0;padding:6px 20px 6px 16px;background:var(--racc);color:var(--ron);transform:skewX(-10deg);border-radius:2px;box-shadow:6px 6px 0 rgb(var(--rfgc) / .28);
+.rwb{margin:8px 0 0;padding:6px 20px 6px 16px;background:var(--racc);color:var(--ron);transform:skewX(-10deg);border-radius:2px;
   font-size:1.8rem;font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:1.1}
 .rwl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1.05rem}
 .rwl li{border-left:5px solid var(--racc);padding-left:12px}
