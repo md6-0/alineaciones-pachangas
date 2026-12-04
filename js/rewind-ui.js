@@ -6,12 +6,12 @@
 /** Un fondo plano y un color vivo por historia, como las equipaciones: césped, negro estadio, naranja balón, azul noche, papel de programa y rojo derbi.
     fg: texto (RGB); acc: color vivo; on: texto sobre el color vivo. */
 const RW_STYLES = [
-  { bg: "#b9e4c9", fg: [16, 48, 34], acc: "#fff0a0", on: "#10301f" },
-  { bg: "#d2c6f2", fg: [38, 28, 70], acc: "#fff0a0", on: "#261c46" },
-  { bg: "#ffcdb0", fg: [62, 26, 10], acc: "#fff7ea", on: "#3e1a0a" },
-  { bg: "#bfdbf6", fg: [18, 40, 88], acc: "#ffe38c", on: "#122858" },
-  { bg: "#f7f0e0", fg: [30, 42, 36], acc: "#a9dcc0", on: "#1e2a24" },
-  { bg: "#f8bcc7", fg: [86, 18, 34], acc: "#fff0a0", on: "#561222" }];
+  { bg: "#5fae85", fg: [10, 36, 24], acc: "#fff0a0", on: "#0a2418" },
+  { bg: "#8f82d6", fg: [28, 20, 62], acc: "#fff0a0", on: "#1c143e" },
+  { bg: "#ff9a66", fg: [52, 20, 6], acc: "#fff7ea", on: "#341406" },
+  { bg: "#5b8fd9", fg: [10, 28, 70], acc: "#ffe38c", on: "#0a1c46" },
+  { bg: "#ece3cc", fg: [24, 34, 28], acc: "#5fae85", on: "#0a2418" },
+  { bg: "#ee6f84", fg: [70, 12, 28], acc: "#fff0a0", on: "#460c1c" }];
 const rwStyle = i => RW_STYLES[i % RW_STYLES.length];
 const rwAl = (st, a) => `rgba(${st.fg[0]},${st.fg[1]},${st.fg[2]},${a})`;
 const rwFiesta = c => c.kind === "intro" || c.kind === "outro" || c.kind === "summary" || c.emoji === "🥇";
