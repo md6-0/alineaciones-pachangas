@@ -56,12 +56,12 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,
 .hctl .share:last-child .smenu{left:auto;right:0}
 .hctl .share,.hctl .share > .btn,.hctl > .btn{width:100%}
 /* Día y hora: la casilla ocupa la fila; Reservar debajo, a lo ancho */
-.when{display:grid;gap:10px}
+.when{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .when label{width:100%}
 .when label input{flex:1}
 .when .reserve{margin:0;width:100%}
 /* Apuntar: desplegable + botón; debajo, WhatsApp y Vaciar a partes iguales */
-.sadmin{display:grid;gap:10px;width:100%}
+.sadmin{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
 .sadmin > *{width:100%;min-width:0}
 .sadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .sadd select{width:100%;max-width:none}
@@ -87,7 +87,7 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,
 .pfoot .btn{width:100%}
 .pchip{min-height:36px}
 /* Jugadores: nombre y tipo en una fila; Añadir a lo ancho */
-.ptools{display:grid;gap:12px}
+.ptools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .addrow input{width:100%}
 .addrow .btn{grid-column:1 / -1}
