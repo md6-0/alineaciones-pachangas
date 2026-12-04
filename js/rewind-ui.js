@@ -3,8 +3,11 @@
    y las historias a pantalla completa (tocar a la derecha avanza, a la izquierda vuelve). Cada historia se puede
    compartir como imagen vertical (1080 × 1920). Las historias las escribe rewind.js. */
 
-const RW_COLORS = [["#1d3327", "#2f6b4a"], ["#3a1f4d", "#7a3f8f"], ["#4a2412", "#b0582a"], ["#10304a", "#2c7aa8"],
-  ["#4a3a10", "#b08a1e"], ["#4a1520", "#a83246"], ["#183a3a", "#2c8a80"]];
+const RW_COLORS = [["#06251a", "#1f8f5a", "#9bf0bf"], ["#2a0f46", "#9b3fd1", "#e9b6ff"], ["#3d1405", "#d65f1c", "#ffcf8a"], ["#07263f", "#2b8ee0", "#a6dcff"],
+  ["#3a2a04", "#c4901a", "#ffe27a"], ["#3d0b16", "#d83a58", "#ffa9b8"], ["#06312f", "#1fb5a4", "#8ff0e0"]];
+const RW_GOLD = "#ffd76a";
+/** Las historias con fiesta: intro, pichichi y cierre llevan confeti. */
+const rwFiesta = c => c.kind === "intro" || c.kind === "outro" || c.emoji === "🥇";
 let rw = null;   // { year, cards, i }
 
 /* ---------- Recuadro en Estadísticas ---------- */
@@ -56,15 +59,17 @@ function cardHTML(c) {
   if (c.kind === "stats") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwstats">${c.blocks.map(b =>
     `<section class="rwblock"><h3>${esc(b.title)}</h3><ol>${b.rows.map(r => `<li><span>${r.medal}</span><b>${esc(r.name)}</b><em>${esc(r.v)}</em></li>`).join("")}</ol></section>`).join("")}</div>`;
   if (c.kind === "squad") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwsquad">${c.cromos.map(k =>
-    `<div class="cromo"><b>${esc(k.name)}</b><span class="nick">${esc(k.nick)}</span><small>${esc(k.stats)}</small></div>`).join("")}</div>`;
-  return `<div class="rwe">${c.emoji}</div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}">${esc(c.title)}</h2>`
+    `<div class="cromo"><i aria-hidden="true">${esc([...k.name][0] || "?").toUpperCase()}</i><div><b>${esc(k.name)}</b><span class="nick">${esc(k.nick)}</span><small>${esc(k.stats)}</small></div></div>`).join("")}</div>`;
+  return `<div class="rwe"><span>${c.emoji}</span></div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}">${esc(c.title)}</h2>`
     + (c.big ? `<p class="rwb">${esc(c.big)}</p>` : "") + (c.sub ? `<p class="rws">${esc(c.sub)}</p>` : "")
     + (c.lines.length ? `<ul class="rwl">${c.lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "");
 }
 
 function paintRewind() {
-  const c = rw.cards[rw.i], [a, b] = RW_COLORS[rw.i % RW_COLORS.length];
-  $("#rw").style.background = `linear-gradient(160deg,${a},${b})`;
+  const c = rw.cards[rw.i], [a, b, acc] = RW_COLORS[rw.i % RW_COLORS.length];
+  $("#rw").style.background = `linear-gradient(160deg,${a},${b})`; $("#rw").style.setProperty("--rwacc", acc);
+  const colors = [acc, "#fff", RW_GOLD, b];
+  $("#rwfx").innerHTML = rwFiesta(c) ? Array.from({ length: 28 }, (_, k) => `<span style="left:${Math.round(Math.random() * 100)}%;background:${colors[k % 4]};width:${6 + k % 5 * 2}px;height:${10 + k % 4 * 3}px;animation-duration:${(3.2 + Math.random() * 3).toFixed(1)}s;animation-delay:${(-Math.random() * 5).toFixed(1)}s"></span>`).join("") : "";
   $("#rwbars").innerHTML = rw.cards.map((_, i) => `<i class="${i < rw.i ? "done" : i === rw.i ? "now" : ""}"></i>`).join("");
   $("#rwcard").innerHTML = cardHTML(c);
 }
@@ -106,20 +111,48 @@ function wrapLines(c, text, max) {
   return out;
 }
 
+/** Fondo de las imágenes: degradado, luces de color, líneas de campo, franjas de césped y confeti en las historias de fiesta. */
+function rwBackdrop(c, W, H, i, fiesta) {
+  const [a, b, acc] = RW_COLORS[i % RW_COLORS.length];
+  const g = c.createLinearGradient(0, 0, W * .6, H); g.addColorStop(0, a); g.addColorStop(1, b);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = "rgba(255,255,255,.035)"; for (let y = 0; y < H; y += 240) c.fillRect(0, y, W, 120);   // franjas de césped
+  [[W * .15, H * .12, 700, .5], [W * .92, H * .82, 780, .38]].forEach(([x, y, r, al]) => {
+    const rg = c.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, acc); rg.addColorStop(1, "rgba(0,0,0,0)");
+    c.globalAlpha = al; c.fillStyle = rg; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
+  });
+  c.strokeStyle = "rgba(255,255,255,.1)"; c.lineWidth = 6;   // el campo
+  c.strokeRect(50, 50, W - 100, H - 100);
+  c.beginPath(); c.moveTo(50, H / 2); c.lineTo(W - 50, H / 2); c.stroke();
+  c.beginPath(); c.arc(W / 2, H / 2, 260, 0, Math.PI * 2); c.stroke();
+  c.strokeRect(W / 2 - 330, 50, 660, 250); c.strokeRect(W / 2 - 330, H - 300, 660, 250);
+  if (fiesta) {
+    let n = 7 + i * 13; const rnd = () => (n = n * 16807 % 2147483647) / 2147483647, cols = [acc, "#fff", RW_GOLD, b];
+    for (let k = 0; k < 46; k++) {
+      c.save(); c.translate(rnd() * W, rnd() * H * .9); c.rotate(rnd() * 6.28); c.globalAlpha = .55 + rnd() * .4;
+      c.fillStyle = cols[k % 4]; c.fillRect(-8, -14, 16 + rnd() * 8, 28 + rnd() * 14); c.restore();
+    }
+  }
+  const vg = c.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .75); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.4)");
+  c.fillStyle = vg; c.fillRect(0, 0, W, H);   // viñeta
+  return acc;
+}
+
 function drawRewindCard(card, i) {
   const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const c = cv.getContext("2d"), F = "Archivo, system-ui, sans-serif", [a, b] = RW_COLORS[i % RW_COLORS.length];
-  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, a); g.addColorStop(1, b);
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const c = cv.getContext("2d"), F = "Archivo, system-ui, sans-serif", acc = rwBackdrop(c, W, H, i, rwFiesta(card));
   c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = "#fff";
   let y;
   if (card.kind === "squad") {
     c.globalAlpha = .75; c.font = `700 40px ${F}`; c.fillText(card.kicker.toUpperCase(), W / 2, 300); c.globalAlpha = 1;
     y = 400;
     card.cromos.forEach(k => {
-      c.fillStyle = "rgba(255,255,255,.12)"; roundRect(c, 90, y, W - 180, 300, 28); c.fill();
+      const cg = c.createLinearGradient(90, y, W - 90, y + 300); cg.addColorStop(0, "rgba(255,255,255,.28)"); cg.addColorStop(1, "rgba(255,255,255,.06)");
+      c.fillStyle = cg; roundRect(c, 90, y, W - 180, 300, 28); c.fill();
+      c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 3; c.stroke();
+      c.fillStyle = acc; roundRect(c, 90, y + 40, 12, 220, 6); c.fill();
       c.fillStyle = "#fff"; c.font = `800 62px ${F}`; c.fillText(fitText(c, k.name, W - 260), W / 2, y + 100);
-      c.font = `600 38px ${F}`; c.fillText(fitText(c, k.nick, W - 260), W / 2, y + 170);
+      c.fillStyle = RW_GOLD; c.font = `700 38px ${F}`; c.fillText(fitText(c, k.nick, W - 260), W / 2, y + 170); c.fillStyle = "#fff";
       c.globalAlpha = .75; c.font = `500 34px ${F}`; c.fillText(fitText(c, k.stats, W - 260), W / 2, y + 235); c.globalAlpha = 1;
       y += 340;
     });
@@ -138,8 +171,9 @@ function drawRewindCard(card, i) {
     p.blocks.forEach(({ b, rows }) => {
       c.textAlign = "left"; c.globalAlpha = .75; c.font = `700 36px ${F}`; c.fillText(b.title.toUpperCase(), 100, y); c.globalAlpha = 1;
       y += 22;
-      rows.forEach(({ r, lines, h }) => {
-        c.fillStyle = "rgba(255,255,255,.12)"; roundRect(c, 90, y, W - 180, h, 22); c.fill();
+      rows.forEach(({ r, lines, h }, ri) => {
+        c.fillStyle = ri === 0 ? "rgba(255,215,106,.3)" : "rgba(255,255,255,.12)"; roundRect(c, 90, y, W - 180, h, 22); c.fill();
+        if (ri === 0) { c.strokeStyle = "rgba(255,215,106,.7)"; c.lineWidth = 3; c.stroke(); }
         c.fillStyle = "#fff"; c.textBaseline = "middle"; const mid = y + h / 2;
         c.textAlign = "left"; c.font = `400 44px ${F}`; c.fillText(r.medal, 120, mid + 2);
         c.font = `700 ${fs}px ${F}`; lines.forEach((l, k) => c.fillText(l, 200, mid + 2 + (k - (lines.length - 1) / 2) * p.lh));
@@ -150,14 +184,31 @@ function drawRewindCard(card, i) {
     });
     c.textAlign = "center";
   } else {
-    c.font = `200px ${F}`; c.fillText(card.emoji, W / 2, 620);
-    c.globalAlpha = .75; c.font = `700 44px ${F}`; c.fillText(card.kicker.toUpperCase(), W / 2, 780); c.globalAlpha = 1;
-    const ts = card.title.length <= 28 ? 104 : card.title.length <= 56 ? 84 : 66;
-    c.font = `800 ${ts}px ${F}`; y = wrapCenter(c, card.title, W / 2, 920, W - 160, Math.round(ts * 1.08));
-    if (card.big) { c.font = `700 64px ${F}`; y = wrapCenter(c, card.big, W / 2, y + 40, W - 160, 76); }
-    if (card.sub) { c.globalAlpha = .85; c.font = `500 46px ${F}`; y = wrapCenter(c, card.sub, W / 2, y + 50, W - 200, 60); c.globalAlpha = 1; }
+    const hg = c.createRadialGradient(W / 2, 540, 0, W / 2, 540, 360); hg.addColorStop(0, acc); hg.addColorStop(1, "rgba(0,0,0,0)");
+    c.globalAlpha = .55; c.fillStyle = hg; c.fillRect(0, 150, W, 800); c.globalAlpha = 1; c.fillStyle = "#fff";   // halo del emoji
+    c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 40; c.shadowOffsetY = 14;
+    c.font = `220px ${F}`; c.fillText(card.emoji, W / 2, 620);
+    c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0;
+    c.font = `700 40px ${F}`; const kt = card.kicker.toUpperCase(), kw = Math.min(W - 160, c.measureText(kt).width + 90);
+    c.fillStyle = "rgba(255,255,255,.16)"; roundRect(c, (W - kw) / 2, 735, kw, 84, 42); c.fill();
+    c.fillStyle = "#fff"; c.fillText(fitText(c, kt, W - 250), W / 2, 790);
+    const ts = card.title.length <= 28 ? 116 : card.title.length <= 56 ? 90 : 70;
+    c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 30; c.shadowOffsetY = 10;
+    c.font = `800 ${ts}px ${F}`; y = wrapCenter(c, card.title.toUpperCase(), W / 2, 960, W - 160, Math.round(ts * 1.08));
+    c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0;
+    if (card.big) {
+      c.font = `800 70px ${F}`; const bw = c.measureText(card.big).width;
+      if (bw <= W - 260) {
+        const py = y + 10;
+        c.fillStyle = "rgba(0,0,0,.28)"; roundRect(c, (W - bw) / 2 - 50, py, bw + 100, 120, 60); c.fill();
+        c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 3; c.stroke();
+        c.fillStyle = RW_GOLD; c.fillText(card.big, W / 2, py + 82); c.fillStyle = "#fff"; y = py + 120;
+      } else { c.fillStyle = RW_GOLD; c.font = `800 60px ${F}`; y = wrapCenter(c, card.big, W / 2, y + 60, W - 160, 72); c.fillStyle = "#fff"; }
+    }
+    if (card.sub) { c.globalAlpha = .9; c.font = `500 46px ${F}`; y = wrapCenter(c, card.sub, W / 2, y + 70, W - 200, 60); c.globalAlpha = 1; }
     if (card.lines.length) { c.font = `600 42px ${F}`; y += 30; card.lines.forEach(l => { y = wrapCenter(c, l, W / 2, y + 20, W - 200, 54); }); }
   }
-  c.globalAlpha = .7; c.font = `700 34px ${F}`; c.fillText(`PACHANGA REWIND ${rw ? rw.year : ""} · ${groupName().toUpperCase()}`, W / 2, H - 120); c.globalAlpha = 1;
+  c.fillStyle = acc; roundRect(c, W / 2 - 60, H - 190, 120, 8, 4); c.fill(); c.fillStyle = "#fff";
+  c.globalAlpha = .75; c.font = `700 34px ${F}`; c.fillText(`PACHANGA REWIND ${rw ? rw.year : ""} · ${groupName().toUpperCase()}`, W / 2, H - 120); c.globalAlpha = 1;
   return cv;
 }

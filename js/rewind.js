@@ -152,9 +152,6 @@ function rewindCards(year) {
   if (d.biggest && d.biggest.diff >= 3) { const m = d.biggest.m; add({ emoji: "💥", kicker: "La mayor goleada", title: `${m.score.W} – ${m.score.D}`, big: date(m), sub: `Ganó el ${m.score.W > m.score.D ? "Blanco" : "Oscuro"}. Mejor no recordárselo al otro.` }); }
   if (d.crazy && d.crazy.tot >= 8 && d.crazy.m !== (d.biggest && d.biggest.m)) { const m = d.crazy.m; add({ emoji: "🎢", kicker: "El partido más loco", title: `${m.score.W} – ${m.score.D}`, big: date(m), sub: `${cnt(d.crazy.tot, "gol", "goles")} en un solo día. Los porteros aún lo sueñan.` }); }
   if (d.hattricks.length) add({ emoji: "🎩", kicker: "Noches mágicas", title: cnt(d.hattricks.length, "hat-trick", "hat-tricks"), lines: d.hattricks.map(h => `${h.name}: ${h.n} goles · ${fmtDate(h.date)}`) });
-  const max = Math.max(0, ...P.map(r => r.apps));
-  const missed = max >= 4 ? best(P, r => -r.apps, -Infinity).filter(r => r.apps <= max / 4) : [];
-  if (missed.length) add({ emoji: "👻", kicker: "Se le echó de menos", title: joinNames(names(missed)), big: cnt(missed[0].apps, "partido", "partidos"), sub: "El año que viene te guardamos sitio." });
 
   // La plantilla: un cromo para cada uno con al menos REWIND_MIN partidos, hasta 4 por historia (repartidos a partes iguales)
   const squad = regular.sort((a, b) => b.apps - a.apps || b.g - a.g || a.name.localeCompare(b.name, "es"));

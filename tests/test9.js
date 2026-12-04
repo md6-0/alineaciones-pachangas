@@ -61,7 +61,7 @@ const matches = {
     const n = assignNicks(sq, { ms: Array(12) }); return Object.values(n);
   });
   ok('con 40 jugadores, ningún mote se repite', big.length === 40 && new Set(big).size === 40, big.length + ' / ' + new Set(big).size);
-  ok('Fran (1 partido) no tiene cromo pero se le echa de menos', !squad.some(k => k.name === 'Fran') && by('Se le echó de menos').title === 'Fran');
+  ok('Fran (1 partido) no tiene cromo y ya no hay historia de «Se le echó de menos»', !squad.some(k => k.name === 'Fran') && !cards.some(c => c.kicker === 'Se le echó de menos'));
 
   // Historias
   await page.selectOption('#rwyear', '2025'); await page.click('#rwbox [data-rw]');
