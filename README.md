@@ -46,7 +46,7 @@ Solo para quien organiza (ni se ve ni se descarga para los demás). Por cada par
 
 ### 🎬 Rewind del año
 
-En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias a pantalla completa, al estilo de los resúmenes anuales de las apps de música pero con estética de fútbol: fondos planos de color (césped, negro, naranja, azul, papel y rojo) con grano, líneas de campo, el número de camiseta gigante, rótulos inclinados como los de una retransmisión y letra enorme y estrecha. Pasan solas cada pocos segundos (con la barra de arriba llenándose); se pueden pasar tocando a la derecha (y a la izquierda para volver) y se congelan manteniendo el dedo pulsado. Las cifras suben desde cero, y con «reducir movimiento» activado en el móvil no hay avance automático ni animaciones. Lleva los números del año, el duelo Blanco contra Oscuro, premios (pichichi, el fijo, el amuleto, la racha, la pareja letal, enemigos íntimos, la mayor goleada, el partido más loco y los hat-tricks), **la carrera del pichichi** (cómo suben, bajan y aparecen todos los que han marcado, partido a partido), **la plantilla del año** (un cromo con mote, distinto para cada uno, y números para cada uno que haya jugado al menos 4 partidos), **las estadísticas del año** (los tres primeros en partidos, goles y victorias) y un **resumen del año** en una sola imagen. Cada historia se comparte como imagen vertical. Solo lo ve quien organiza hasta que pulsa **Publicar para todos**; entonces aparece en Estadísticas para el grupo, y es el mismo para todos.
+En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias a pantalla completa, al estilo de los resúmenes anuales de las apps de música pero con estética de fútbol: fondos planos de color (verde, violeta, naranja, azul, crema y rosa) con grano, líneas de campo, rótulos inclinados como los de una retransmisión y letra enorme y estrecha. Al pasar de historia, el color nuevo sube desde abajo y las letras del título suben una a una. Pasan solas cada pocos segundos (con la barra de arriba llenándose); se pueden pasar deslizando hacia arriba (y hacia abajo para volver) o tocando a la derecha (y a la izquierda), y se congelan manteniendo el dedo pulsado. Las cifras suben desde cero, y con «reducir movimiento» activado en el móvil no hay avance automático ni animaciones. Lleva los números del año, el duelo Blanco contra Oscuro, premios (pichichi, el fijo, el amuleto, la racha, la pareja letal, enemigos íntimos, la mayor goleada, el partido más loco y los hat-tricks), **la carrera del pichichi** (cómo suben, bajan y aparecen todos los que han marcado, partido a partido), **la plantilla del año** (un cromo con mote, distinto para cada uno, y números para cada uno que haya jugado al menos 4 partidos), **las estadísticas del año** (los tres primeros en partidos, goles y victorias) y un **resumen del año** en una sola imagen. Cada historia se comparte como imagen vertical. Solo lo ve quien organiza hasta que pulsa **Publicar para todos**; entonces aparece en Estadísticas para el grupo, y es el mismo para todos.
 
 ### ⚙️ Opciones
 
@@ -125,9 +125,11 @@ Si has añadido o renombrado algún archivo, inclúyelo también en la lista `SH
 index.html             estructura de la app y de sus pestañas
 sw.js                  funcionamiento sin conexión y versión
 manifest.webmanifest   datos para instalarla (nombre, iconos, colores)
+fonts/                 la tipografía Archivo (woff2) y su licencia (OFL)
 tests/                 pruebas automáticas en un navegador real (no se publican)
 
-css/base.css           colores, botones, pestañas y piezas comunes (avisos, banda de versión nueva)
+css/fonts.css          la tipografía Archivo, servida desde fonts/ (funciona sin conexión)
+css/base.css           colores, botones y casillas, pestañas (menú inferior en el móvil) y piezas comunes
 css/board.css          la pizarra: campo, imanes y huecos
 css/lineup.css         pestaña Partido: lista de apuntados, equipos, banquillos y menú Compartir
 css/players.css        pestaña Jugadores

@@ -1,46 +1,47 @@
-/* Pestaña Partido: la lista de apuntados, los equipos con sus banquillos y el menú Compartir de la cabecera.
+/* Pestaña Partido: la lista de apuntados, Partido jugado y Compartir, y los equipos con sus banquillos.
    La pizarra tiene su propia hoja (board.css), que se carga antes. */
 
 .main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;align-items:start}
 @media (max-width:880px){.main{grid-template-columns:1fr}}
 
-/* Columna de los equipos */
-.side{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
-.sec{padding:18px 20px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
-.sec:first-child{border-top:0}
-.sec h2{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+/* Columna de los equipos: herramientas y los dos equipos, sin caja alrededor */
+.side{display:flex;flex-direction:column;gap:0;min-width:0}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem}
+#teams{display:flex;flex-direction:column;gap:44px;padding:6px 0 0}
+.sec{padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--surface);border-radius:12px}
+.ttools{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;margin:0 0 4px;font-size:.8rem;color:var(--muted)}
+.ttools > span:first-child{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.tbtns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.tbtns .btn{width:100%}
 
-/* Cada equipo: nombre, jugadores en el campo y banquillo */
-#teams{display:flex;flex-direction:column;gap:40px;padding:42px 12px 12px}
 /* Cada equipo es una carpeta: el nombre sale por arriba como pestaña del color de su equipación */
-.sec.team{position:relative;border:0;border-radius:0 8px 8px 8px;background:var(--folder);box-shadow:0 14px 30px -20px rgba(0,0,0,.7);padding:22px 16px 16px}
+.sec.team{position:relative;border-radius:0 12px 12px 12px;gap:10px}
 .sec.team.W{--kb:var(--kit-w-bg);--ki:var(--kit-w-ink)} .sec.team.D{--kb:var(--kit-d-bg);--ki:var(--kit-d-ink)}
-.sec.team .tname{position:absolute;left:0;top:-31px;height:31px;box-sizing:border-box;padding:0 18px;border-radius:8px 8px 0 0;background:var(--kb);color:var(--ki);font-size:1rem;letter-spacing:.04em}
-.sec.team .tname .sw{display:none}
-.sec.team .thead{justify-content:flex-end;min-height:20px}
-.thead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tname{font-weight:700;font-stretch:78%;font-size:1.3rem;text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
-.tsub{font-size:.8rem;color:var(--muted);margin:-6px 0 0}
-.tbtns{display:flex;gap:8px;flex-wrap:wrap}
-.ttools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.thead{min-height:0;height:0}
+.tname{position:absolute;left:0;top:-30px;height:30px;box-sizing:border-box;padding:0 18px;border-radius:10px 10px 0 0;background:var(--kb);color:var(--ki);
+  display:flex;align-items:center;font-size:.85rem;font-weight:800;font-stretch:85%;letter-spacing:.06em;text-transform:uppercase}
+.tname .sw{display:none}
+.tsub{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 
 /* Banquillo: los imanes se vuelven pastillas en fila */
-.bench{min-height:58px;border-radius:4px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px dashed var(--line);background:var(--bg)}
+.bench{min-height:46px;box-sizing:border-box;border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1.5px dashed var(--line);background:rgba(0,0,0,.16)}
 .bench.over{border-color:var(--gk);border-style:solid}
 .bench .ptags{margin-top:0}
-.bench .mag{position:static;transform:none;flex-direction:row;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px}
+.bench .mag{position:static;transform:none;flex-direction:row;gap:6px;background:var(--folder);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px}
 .bench .disc{width:28px;height:28px;font-size:.78rem;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .bench .mag.W .disc{box-shadow:0 0 0 1px #d4d3cb inset}
 .bench .lab{background:none;color:var(--fg);padding:0;font-size:.8rem}
-.bench .empty{font-size:.8rem;color:var(--faint);padding:0 6px}
+.bench .empty{flex:1;text-align:center;font-size:.8rem;color:var(--faint);padding:0 6px}
 
-/* Cabecera: Guardar y el menú Compartir */
-.hctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* Partido jugado y el menú Compartir, debajo de la fecha y a partes iguales (así la cabecera mide siempre lo mismo) */
+.hctl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;width:100%}
+.hctl .share,.hctl .share > .btn,.hctl > .btn{width:100%}
 .share{position:relative}
 .smenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;
   display:flex;flex-direction:column;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.hctl .smenu{left:0;right:auto}
+.hctl .share:last-child .smenu{left:auto;right:0}
 .smenu a,.smenu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:0;background:transparent;color:var(--fg);
   text-decoration:none;font:inherit;font-weight:600;font-size:.92rem;padding:8px 10px;border-radius:5px;cursor:pointer}
 .smenu a:hover,.smenu button:hover,.smenu a:focus-visible,.smenu button:focus-visible{background:var(--line)}
@@ -51,34 +52,32 @@
 .smenu .seg button:hover{background:transparent;color:var(--fg)}
 .smenu small{font-size:.74rem;font-weight:500;color:var(--muted)}
 
-@media (max-width:520px){
-  .tname{font-size:1.05rem}
-  .sec.team .tname{font-size:.9rem;padding:0 14px}
-    .sec.team{padding:12px}
-  #teams{padding:0 8px 8px}
-  .sec{padding:14px}
-  .hctl{width:100%}
-}
+@media (max-width:520px){.tname{padding:0 14px}}
 
-/* Lista de apuntados (arriba de la pestaña Partido) */
-.signbox{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:20px;display:flex;flex-direction:column;gap:12px}
-.when{padding-bottom:12px;border-bottom:1px solid var(--line)}
-.when label{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);white-space:nowrap;min-width:0}
-.when input{min-width:0}
-.when .reserve{margin-left:auto;text-decoration:none}
+/* Lista de apuntados (arriba de la pestaña Partido), sin caja: va directamente sobre la carpeta */
+.signbox{padding:4px 0 0;margin-bottom:20px;display:flex;flex-direction:column;gap:12px}
+/* Día y hora: la casilla ocupa la fila; Reservar debajo, a lo ancho */
+.signbox .when{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.when label{display:flex;align-items:center;gap:8px;width:100%;font-size:.85rem;color:var(--muted);white-space:nowrap;min-width:0}
+.when input{flex:1;min-width:0}
+.when .reserve{width:100%;text-decoration:none}
 .signbox .count{font-size:.95rem;color:var(--muted)}
 .signbox .count b{font-size:1.9rem;font-weight:800;font-stretch:80%;color:var(--fg);line-height:1;margin-right:2px}
 .signbox .count.full b{color:var(--accent)}
 .signbox h2{margin:0;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-.sadd select{font:inherit;font-weight:600;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;max-width:100%}
+.sadd select{font:inherit;font-weight:600;color:var(--fg);width:100%}
 .slist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:2px 14px}
 .slist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);min-width:0}
 .slist .sn{color:var(--faint);font-variant-numeric:tabular-nums;min-width:1.8em;font-size:.85rem}
 .slist .sname{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .slist li.extra .sn::after{content:" B";color:var(--warn);font-size:.7rem}
-.slist .sempty{color:var(--muted);border-bottom:0}
+.slist .sempty{justify-content:center;padding:18px 0;color:var(--muted);border-bottom:0}
 .slist .ptags{position:static;transform:none}
 .sdel{border:0;background:transparent;color:var(--faint);padding:2px 6px;border-radius:4px;font-size:.8rem}
 .sdel:hover{color:var(--fg);background:var(--bg)}
-.sadmin{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
-.sadd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* Apuntar: desplegable + botón; debajo, WhatsApp y Vaciar a partes iguales */
+.sadmin{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;border-top:1px solid var(--line);padding-top:12px}
+.sadmin > *{width:100%;min-width:0}
+.sadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.sadmin .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sadmin .btns .btn{width:100%}

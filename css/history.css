@@ -1,15 +1,18 @@
 /* Pestaña Historial: una tarjeta por partido con el resultado, los dos equipos y los goles. */
 
 .hlist{display:flex;flex-direction:column;gap:14px}
-.match{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.match{background:var(--surface);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
 .mhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .mdate{margin:0;font-weight:800;font-stretch:78%;font-size:1.35rem;text-transform:uppercase;letter-spacing:.01em}
 .msub{margin:2px 0 0;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.mfoot{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+/* Cargar en la pizarra y Borrar partido, a partes iguales */
+.mfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.mfoot > *{width:100%;min-height:42px}
+.mfoot .del{font-size:.86rem}
 
 /* Marcador */
 .score{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600;font-size:.85rem;color:var(--muted)}
-.score input{font:inherit;font-weight:800;font-size:1.3rem;font-stretch:80%;width:54px;text-align:center;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px 0;font-variant-numeric:tabular-nums}
+.score input{font:inherit;font-weight:800;font-size:1.3rem;font-stretch:80%;width:54px;min-height:46px;text-align:center;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 0;font-variant-numeric:tabular-nums}
 .score input:focus{outline:2px solid var(--accent);border-color:transparent}
 .score .dash{color:var(--fg);font-weight:800}
 .res{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
@@ -39,9 +42,9 @@
 .gchip button{border:0;background:transparent;color:var(--muted);width:22px;height:22px;border-radius:999px;font-weight:700;line-height:1}
 .gchip button:hover{color:var(--fg);background:var(--line)}
 .gchip button:last-child{margin-right:-8px}   /* con − y + (quien organiza), los botones se pegan al borde */
-.gadd{display:flex;gap:6px;align-items:center}
-.gadd select{font:inherit;font-size:.84rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px 6px;min-width:0;flex:1}
-.gadd button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.gadd{display:flex;gap:8px;align-items:center}
+.gadd select{font:inherit;font-size:.84rem;color:var(--fg);min-width:0;flex:1}
+.gadd button{min-height:42px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:10px;padding:0 14px;font-size:.82rem;font-weight:700;font-stretch:85%;white-space:nowrap}
 
 @media (max-width:520px){
   .match{padding:14px}

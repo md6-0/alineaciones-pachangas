@@ -31,8 +31,6 @@ const isoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 
 const todayIso = () => isoDate(new Date());
 /** 2026-11-05 → Date a mediodía (así no le afectan los cambios de hora). */
 const fromIso = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d, 12); };
-/** Hoy a las 00:00. */
-const startOfToday = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
 /** «Jueves 5 nov 2026». */
 const fmtDate = iso => { const dt = fromIso(iso); return `${WEEKDAYS[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`; };
 

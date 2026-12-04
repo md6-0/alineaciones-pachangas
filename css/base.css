@@ -1,14 +1,15 @@
-/* Base: colores, tipografía, botones, pestañas tipo carpeta y piezas comunes (avisos, superposición, banda de versión nueva).
+/* Base: colores, tipografía, botones y casillas, pestañas (carpetas en pantalla ancha, menú inferior en el móvil)
+   y piezas comunes (avisos, estados vacíos, banda de versión nueva).
    El resto de hojas, una por pantalla, se apoyan en estas variables. */
 
 :root{
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#1d3327; --surface:#254031; --fg:#eef3ef; --muted:#b4c6ba; --faint:#87a090; --line:#36533f;
+  --bg:#0f2017; --surface:#1b3828; --fg:#eef3ef; --muted:#c6d6cb; --faint:#a9c3b3; --line:rgba(238,243,239,.13);
   --board:#2f5e44; --board2:#346649; --chalk:rgba(255,255,255,.7); --chalk-soft:rgba(255,255,255,.34);
   --w-mag:#f5f4ef; --d-mag:#1b1e21; --gk:#c9a24a; --accent:#9ad6b0;
   --w-border:#f5f4ef; --d-border:#101412;
   --kit-w-bg:#f5f4ef; --kit-w-ink:#16191a; --kit-d-bg:#15181a; --kit-d-ink:#f1f1ee;   /* equipaciones, como en las imágenes para compartir */
-  --folder:#2b4b39; --folder-line:#3e604c; --tab-off:#21392c;
+  --folder:#284e39; --folder-line:rgba(238,243,239,.08); --tab-off:#1a3627;
   --warn:#f0b27a;
   --sans:"Archivo",system-ui,sans-serif; color-scheme:dark;
 }
@@ -18,7 +19,7 @@ body{margin:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;
   background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.45;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px;position:relative}
 /* Franjas diagonales arriba, como en el póster de las imágenes para compartir */
-body::before{content:"";position:absolute;left:0;right:0;top:0;height:190px;pointer-events:none;z-index:-1;
+body::before{content:"";position:absolute;left:0;right:0;top:0;height:240px;pointer-events:none;z-index:-1;
   background:repeating-linear-gradient(135deg,transparent 0 24px,rgba(255,255,255,.035) 24px 50px);
   -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
@@ -38,27 +39,35 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Con servidor, quien no ha entrado solo ve: fuera todo lo que cambia datos */
 .viewer .edit-only{display:none!important}
 .signup{display:block;margin-top:8px;text-align:center;text-decoration:none}
-.btn{font-weight:600;font-size:.86rem;border:1px solid var(--fg);border-radius:999px;padding:7px 15px;background:var(--fg);color:var(--bg)}
-.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+/* Todos los botones con la misma forma y altura */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;box-sizing:border-box;padding:0 16px;
+  border:1.5px solid var(--fg);border-radius:10px;background:var(--fg);color:var(--bg);
+  font-weight:700;font-stretch:85%;font-size:.92rem;letter-spacing:.01em;text-align:center;line-height:1.15}
+.btn.ghost{background:transparent;color:var(--fg);border-color:rgba(238,243,239,.3)}
+.btn.ghost:hover{border-color:var(--fg)}
 .btn.arm{background:var(--warn);border-color:var(--warn);color:#1d1408}
 /* Botón pequeño de quitar o borrar, que pide confirmación (clase arm) */
-.del{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.del{display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;border:1px solid var(--line);background:transparent;color:var(--muted);
+  border-radius:8px;padding:0 12px;font-size:.78rem;font-weight:700;font-stretch:85%;white-space:nowrap}
 .del.arm{border-color:var(--warn);color:var(--warn)}
 
 /* Selector segmentado (formato, qué compartes) */
-.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--line);gap:2px}
-.seg button{border:0;background:transparent;color:var(--muted);padding:5px 14px;border-radius:999px;font-weight:600;font-size:.88rem;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--line);gap:2px}
+.seg button{min-height:34px;border:0;background:transparent;color:var(--muted);padding:5px 14px;border-radius:8px;font-weight:600;font-size:.88rem;font-variant-numeric:tabular-nums}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+/* Casillas y desplegables: la misma altura y forma que los botones */
+select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadmin select,.gadd select{
+  min-height:42px;box-sizing:border-box;border-radius:10px;background:rgba(0,0,0,.24);border:1px solid var(--line);padding:0 12px}
 
 /* Textos */
 .status{font-size:.86rem;color:var(--muted);margin:0}
-.status.warn{color:var(--warn)}
 .hint{font-size:.82rem;color:var(--muted);margin:0;max-width:72ch}
 
 /* Pestaña verde de carpeta para el título de una tarjeta (Apuntados, tarjetas de Stats) */
 .ftab{position:relative;margin-top:30px}
 .ftab h2{position:absolute;left:0;top:-28px;height:28px;margin:0;padding:0 14px;display:flex;align-items:center;box-sizing:border-box;
-  border-radius:8px 8px 0 0;background:var(--accent);color:#16221b;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  border-radius:10px 10px 0 0;background:var(--accent);color:#16221b;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 
 /* Muestra de color de cada equipo */
 .sw{width:14px;height:14px;border-radius:50%;display:inline-block}
@@ -82,21 +91,33 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @keyframes updIn{from{transform:translateY(-100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.upd{animation:none}}
 
-/* Pestañas: carpetas de archivador */
-.tabs{display:flex;align-items:flex-end;gap:6px;padding-left:18px;margin-bottom:-22px;position:relative;z-index:1}
-.tab{border:1px solid var(--folder-line);border-bottom:0;background:var(--tab-off);color:var(--muted);font-weight:600;font-size:.95rem;
-  padding:9px 22px 10px;border-radius:6px 6px 0 0;margin-bottom:1px;box-shadow:inset 0 -6px 8px -6px rgba(0,0,0,.35)}
+/* Estado vacío: centrado y con un botón que lleva a la pestaña donde se arregla (emptyHTML en util.js) */
+.vacio{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:28px 16px;border:1.5px dashed var(--line);border-radius:12px}
+.vacio .hint{margin:0;max-width:34ch;color:var(--muted)}
+
+/* Pestañas: carpetas de archivador en pantalla ancha */
+.tabs{display:flex;align-items:flex-end;gap:4px;padding-left:18px;margin-bottom:-22px;position:relative;z-index:1}
+.tab{border:0;background:var(--tab-off);color:var(--muted);font-weight:700;font-stretch:85%;font-size:.95rem;letter-spacing:.01em;
+  padding:9px 22px 10px;border-radius:10px 10px 0 0;margin-bottom:1px}
 .tab:hover{color:var(--fg)}
-.tab[aria-selected="true"]{background:var(--folder);color:var(--fg);padding:12px 26px 12px;margin-bottom:-1px;box-shadow:none}
-.folder{background:var(--folder);border:1px solid var(--folder-line);border-radius:0 6px 6px 6px;padding:20px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
-@media (max-width:520px){
-  .folder{padding:12px}
-  .tabs{gap:3px;padding:0 7px 0 4px}   /* la última pestaña no llega a la esquina redondeada de la carpeta */
-  .tab{flex:1 1 0;min-width:0;padding:8px 2px 9px;font-size:.74rem;letter-spacing:-.01em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tab[aria-selected="true"]{padding:10px 2px 10px}
-}
-/* En el móvil, «Estadísticas» se acorta a «Stats» (el menú inferior está en acabado.css) */
-.tab .ts{display:none}
-@media (max-width:520px){
+.tab[aria-selected="true"]{background:var(--folder);color:var(--fg);padding:12px 26px 12px;margin-bottom:-1px}
+.tab .ts,.tico{display:none}
+.folder{background:var(--folder);border:0;border-radius:0 14px 14px 14px;padding:20px}
+@media (max-width:520px){.folder{padding:12px}}
+
+/* En el móvil, menú inferior: una píldora flotante con icono y nombre («Estadísticas» se acorta a «Stats») */
+@media (max-width:760px){
+  body{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  .tabs{position:fixed;z-index:80;margin:0;display:flex;gap:0;
+    left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    padding:7px 6px;border-radius:26px;background:rgba(12,26,19,.96);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+    border:1px solid rgba(238,243,239,.14);box-shadow:0 14px 34px -10px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3)}
+  .tabs .tab,.tabs .tab[aria-selected="true"]{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:4px 0 3px;
+    border:0;border-radius:18px;background:transparent;color:var(--muted);font-size:.66rem;font-weight:700;font-stretch:85%;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+  .tabs .tab[aria-selected="true"]{color:var(--accent)}
+  .tico{display:block}
+  .tico svg{display:block;width:22px;height:22px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+  .tab[aria-selected="true"] .tico svg{stroke-width:2.2;transform:translateY(-1px)}
   #t-stats .tl{display:none}#t-stats .ts{display:inline}
+  .folder{border-radius:14px}
 }

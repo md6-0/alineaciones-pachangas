@@ -1,10 +1,10 @@
 /* Pizarra: el campo, los imanes de los jugadores y los huecos libres de cada formación. */
 
-.board{position:relative;aspect-ratio:44/64;max-width:100%;border-radius:6px;
+.board{position:relative;aspect-ratio:44/64;max-width:100%;border-radius:10px;
   overflow:visible;   /* los porteros se apoyan en la línea de gol sin cortarse */
   background:repeating-linear-gradient(180deg,var(--board) 0 10%,var(--board2) 10% 20%);
-  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -18px rgba(0,0,0,.55)}
-.board.over{box-shadow:0 0 0 2px var(--gk),0 18px 40px -18px rgba(0,0,0,.55)}
+}
+.board.over{box-shadow:0 0 0 2px var(--gk)}
 .board svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .board .tag-top{top:4.5%}.board .tag-bot{bottom:4.5%}
 .board .tag{position:absolute;right:6.5%;font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--chalk-soft);pointer-events:none}
