@@ -12,7 +12,7 @@ const { ok, done } = checker();
   ok(h1 === h2, `la cabecera mide lo mismo en todas las pestañas (${h1} y ${h2})`);
   // Menú inferior fijo en el móvil
   ok(await page.evaluate(() => { const n = document.querySelector('.tabs'), r = n.getBoundingClientRect();
-    return getComputedStyle(n).position === 'fixed' && Math.abs(r.bottom - innerHeight) < 2; }), 'el menú va fijo abajo');
+    return getComputedStyle(n).position === 'fixed' && r.bottom < innerHeight - 4 && r.left > 4 && parseFloat(getComputedStyle(n).borderRadius) >= 20; }), 'el menú es una píldora flotante abajo');
   ok(await page.evaluate(() => [...document.querySelectorAll('.tabs .tab')].every(t => t.querySelector('svg') && t.innerText.trim())), 'cada pestaña con icono y nombre');
   // Jugadores: las acciones secundarias se abren con ⋯
   await tab(page, 'jug');
