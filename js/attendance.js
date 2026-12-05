@@ -33,7 +33,7 @@ function renderAttendance() {
   box.innerHTML = `<section class="plgroup ftab"><h2>Asistencia · ${cnt(total, "partido", "partidos")}</h2>
     <div class="attbar">${admin ? seg : ""}<span class="hint">${admin ? "" : "Quién ha venido a más partidos. "}Los puntos son los últimos ${Math.min(ATT_DOTS, total)} partidos (el más reciente, a la derecha).</span></div>
     <div class="attrows">${rows.map(r => `<div class="attrow">
-      <span class="attname">${esc(r.name)}${r.wild ? '<small>wildcard</small>' : ""}</span>
+      <span class="attname">${esc(r.name)}${admin && r.wild ? '<small>wildcard</small>' : ""}</span>
       <span class="attmeter" aria-hidden="true"><i style="width:${Math.round(r.pct * 100)}%"></i></span>
       <span class="attnum"><b>${r.n}</b>/${total} · ${Math.round(r.pct * 100)}%</span>
       <span class="attdots" aria-label="Últimos partidos">${r.dots.map(d => `<i class="${d ? "y" : "n"}"></i>`).join("")}</span>

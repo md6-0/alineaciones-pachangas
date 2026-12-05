@@ -24,7 +24,8 @@ const { ok, done } = checker();
   // Quien solo ve la tiene con todos los partidos, sin elegir periodo
   await page.evaluate(() => { db.cloud = true; db.user = null; renderAttendance(); });
   ok('quien solo ve la ve, de todos los partidos y sin selector', (await page.locator('#attend .attrow').count()) > 0 && !(await page.locator('#attseg').count())
-    && await page.evaluate(() => /Quién ha venido/.test(document.querySelector('#attend .attbar').textContent)));
+    && await page.evaluate(() => /Quién ha venido/.test(document.querySelector('#attend .attbar').textContent))
+    && !(await page.locator('#attend .attname small').count()));
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close();
   done();
