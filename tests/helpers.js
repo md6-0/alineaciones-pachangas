@@ -30,6 +30,13 @@ async function useFakeCloud(ctx, server = {}) {
 /** Abre la app en un móvil (o en el tamaño indicado) y recoge los errores de la página.
     Las pruebas se escribieron con 7 vs 7: mode lo fija la primera vez (null = el formato por defecto de la app).
     cloud: datos del servidor simulado (si se da, la app usa el servidor); waitFor: lo que se espera al abrir. */
+/** En el móvil, Partido se divide en Lista y Alineación. Para las pruebas que no van de eso, se enseñan las dos a la vez
+    (sin guardarlo: tras recargar vuelve a la normal y hay que llamarla otra vez). */
+async function showAllPartido(page) {
+  await page.waitForFunction(() => typeof SUBS !== 'undefined' && document.querySelector('#p-alin'));
+  await page.evaluate(() => { if (!SUBS.alin.includes('todo')) SUBS.alin.push('todo'); st.sub = Object.assign({}, st.sub, { alin: 'todo' }); paintSubs(); });
+}
+
 async function open({ viewport, offline = false, mode = "7", cloud = null, waitFor = '#board .mag' } = {}) {
   const server = await serve();
   const browser = await chromium.launch();
@@ -46,6 +53,7 @@ async function open({ viewport, offline = false, mode = "7", cloud = null, waitF
   page.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|net::/.test(m.text())) errors.push('console: ' + m.text()); });
   page.on('dialog', d => { errors.push('diálogo nativo: ' + d.message()); d.dismiss(); });
   await page.goto(server.url);
+  await showAllPartido(page);
   if (waitFor) await page.waitForSelector(waitFor);
   return { page, ctx, browser, server, errors, url: server.url,
     async close() { await browser.close(); server.close(); } };
@@ -73,4 +81,4 @@ async function tab(page, id) {
 }
 const toastText = async page => (await page.locator('#toast').isVisible()) ? page.innerText('#toast') : '';
 
-module.exports = { ROOT, serve, open, useFakeCloud, checker, tab, toastText };
+module.exports = { showAllPartido, ROOT, serve, open, useFakeCloud, checker, tab, toastText };

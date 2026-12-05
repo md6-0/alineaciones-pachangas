@@ -1,6 +1,6 @@
 /* Sin medias: ni cartas en Jugadores ni orden por media ni media por equipo; los equipos salen por posiciones y quien solo ve
    y quien organiza ven siempre los mismos (el reparto solo depende de los apuntados y de la mezcla). */
-const { open, checker, tab } = require('./helpers');
+const { open, checker, tab, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 
 const names = ['Pepe', 'Paco', 'Ana', 'Bea', 'Carla', 'Dani', 'Edu', 'Fran'];
@@ -22,7 +22,7 @@ const ratings = { p0: { media: 75 }, p2: { media: 92 } };
   const teamsOf = pg => pg.evaluate(() => ({ W: idsOf('W').sort().join(), D: idsOf('D').sort().join() }));
   const viewer = await teamsOf(v.page);
   const adminPage = await v.ctx.newPage();
-  await adminPage.goto(v.url); await adminPage.waitForSelector('#board .mag');
+  await adminPage.goto(v.url); await showAllPartido(adminPage); await adminPage.waitForSelector('#board .mag');
   await tab(adminPage, 'opc');
   await adminPage.fill('#loginmail', 'mario@example.com'); await adminPage.fill('#loginpass', 'secreta'); await adminPage.click('#loginbtn');
   await adminPage.waitForTimeout(600);

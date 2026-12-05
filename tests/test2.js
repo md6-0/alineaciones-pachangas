@@ -1,5 +1,5 @@
 /* Jugadores: añadir, cambiar nombre y posiciones, y quitar. Los cambios llegan a la pizarra. */
-const { open, checker, tab, toastText } = require('./helpers');
+const { open, checker, tab, toastText, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
@@ -54,7 +54,7 @@ const { ok, done } = checker();
   ok('desaparece de la pizarra', (await page.locator(`.mag[data-n="${id}"]`).count()) === 0 && (await page.locator('#board .mag').count()) === 14);
 
   // Persistencia
-  await page.reload(); await page.waitForSelector('#board .mag');
+  await page.reload(); await showAllPartido(page); await page.waitForSelector('#board .mag');
   await tab(page, 'jug');
   ok('persiste tras recargar', (await page.innerText('#pcount')) === '24 fijos');
 

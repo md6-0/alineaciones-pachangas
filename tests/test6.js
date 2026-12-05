@@ -1,5 +1,5 @@
 /* Compartir: texto para WhatsApp e imagen (en el ordenador, sin menú de compartir, se descarga). */
-const { open, checker, toastText } = require('./helpers');
+const { open, checker, toastText, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
@@ -41,7 +41,7 @@ const { ok, done } = checker();
   ok('descarga la imagen de equipos', dl2.suggestedFilename() === 'pachanga-equipos.png');
   const dims2 = await page.evaluate(async () => { const c = await drawTeamsImage(); return [c.width, c.height]; });
   ok('imagen de equipos más corta que la del campo', dims2[0] === 1080 && dims2[1] < dims[1], dims2.join('x'));
-  await page.reload(); await page.click('#sharebtn');
+  await page.reload(); await showAllPartido(page); await page.click('#sharebtn');
   ok('recuerda la imagen elegida', (await page.getAttribute('#whatseg [data-what=teams]', 'aria-pressed')) === 'true');
   await page.click('#whatseg [data-what=lineup]'); await page.keyboard.press('Escape');
 

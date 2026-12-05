@@ -1,5 +1,5 @@
 /* Primera visita y pestaña Partido: plantilla de ejemplo, lista de apuntados, reparto y formación de cada formato. */
-const { open, checker, tab, toastText } = require('./helpers');
+const { open, checker, tab, toastText, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
@@ -29,7 +29,7 @@ const { ok, done } = checker();
   // Sin el bloque Alineación (Otra opción, Invertir equipos)
   ok('sin Otra opción ni Invertir', (await page.locator('#shuffle, #swap').count()) === 0);
   const first = await boardIds();
-  await page.reload(); await page.waitForSelector('#board .mag');
+  await page.reload(); await showAllPartido(page); await page.waitForSelector('#board .mag');
   ok('el reparto es siempre el mismo', (await boardIds()) === first);
 
   // Apuntar (al final de la lista) y quitar
@@ -63,7 +63,7 @@ const { ok, done } = checker();
 
   // Recarga: se conserva
   const sel = await page.locator('#slist li').count();
-  await page.reload(); await page.waitForSelector('#board .mag');
+  await page.reload(); await showAllPartido(page); await page.waitForSelector('#board .mag');
   ok('recargar conserva lista y formato', (await page.locator('#slist li').count()) === sel && (await page.innerText('#count')) === '12 de 16');
 
   // Pestañas por dirección

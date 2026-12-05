@@ -10,7 +10,7 @@ Es una aplicación web que se instala en el móvil como cualquier otra app y fun
 
 ### 📋 Partido
 
-La primera pestaña es el **próximo partido**: arriba, quién va; debajo, cómo quedan los equipos. En el móvil, las pestañas van en un menú fijo abajo, en este orden: Historial, Stats, Partido (en el centro y en grande), Jugadores y Admin; **Partido jugado** y **Compartir** están en esta pestaña, debajo del día y la hora. En el móvil, Jugadores (fijos, wildcards y asistencia), Historial (partidos y calendario) y Estadísticas (goles, partidos y G/E/P) se dividen en subsecciones que se eligen arriba de cada pestaña.
+La primera pestaña es el **próximo partido**: arriba, quién va; debajo, cómo quedan los equipos. En el móvil, las pestañas van en un menú fijo abajo, en este orden: Historial, Stats, Partido (en el centro y en grande), Jugadores y Admin; **Partido jugado** y **Compartir** están en esta pestaña, debajo del día y la hora. En el móvil, Partido (lista y alineación), Jugadores (fijos, wildcards y asistencia), Historial (partidos y calendario) y Estadísticas (goles, partidos y G/E/P) se dividen en subsecciones que se eligen arriba de cada pestaña.
 
 - **Apuntados**: la lista por orden de llegada, con el día y la hora como título y el número de apuntados bien grande. Los apunta quien organiza. Si hay más de los que pide el formato, entran igual y los últimos van al banquillo.
 - **La alineación sale sola** con los apuntados: Equipo Blanco y Equipo Oscuro equilibrando porteros, defensas, medios y delanteros.

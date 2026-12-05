@@ -97,23 +97,11 @@
   </div>
 
   <section id="p-alin" class="folder" role="tabpanel" aria-labelledby="t-alin">
-    <section class="signbox" id="signbox" aria-label="Apuntados al próximo partido">
+    <div class="seg subseg" role="group" aria-label="Qué parte del partido"><button type="button" data-sub="apunt">Lista</button><button type="button" data-sub="ali">Alineación</button></div>
+    <section class="signbox" id="signbox" data-subsec="apunt" aria-label="Apuntados al próximo partido">
       <div class="datepick when edit-only">
         <label>Día y hora <input type="datetime-local" id="matchwhen" aria-label="Día y hora del partido"></label>
         <a class="btn ghost reserve" id="reserve" href="https://deportesua.deporsite.net/reserva-pistas?IdDeporte=528" target="_blank" rel="noopener">Reservar el campo ↗</a>
-      </div>
-      <div class="hctl edit-only" id="hctl">
-        <button class="btn ghost edit-only" id="fix" type="button">Partido jugado</button>
-        <div class="share">
-          <button class="btn" id="sharebtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
-          <div class="smenu" id="smenu" hidden>
-            <div class="swhat"><span>Qué compartes</span><div class="seg" id="whatseg" role="group" aria-label="Qué compartes">
-              <button type="button" data-what="lineup" aria-pressed="true">Alineación</button><button type="button" data-what="teams" aria-pressed="false">Equipos</button>
-            </div></div>
-            <a class="s-wa" id="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small class="wtxt">Alineación en texto</small></a>
-            <button type="button" class="s-share" id="shareimg">Compartir imagen<small>WhatsApp, Telegram…</small></button>
-          </div>
-        </div>
       </div>
       <div class="row"><h2>Apuntados</h2><span class="count" id="count"></span></div>
       <ol class="slist" id="slist"></ol>
@@ -125,7 +113,20 @@
         </div>
       </div>
     </section>
-    <div class="main">
+    <div class="hctl edit-only" id="hctl" data-subsec="ali">
+      <button class="btn ghost edit-only" id="fix" type="button">Partido jugado</button>
+      <div class="share">
+        <button class="btn" id="sharebtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
+        <div class="smenu" id="smenu" hidden>
+          <div class="swhat"><span>Qué compartes</span><div class="seg" id="whatseg" role="group" aria-label="Qué compartes">
+            <button type="button" data-what="lineup" aria-pressed="true">Alineación</button><button type="button" data-what="teams" aria-pressed="false">Equipos</button>
+          </div></div>
+          <a class="s-wa" id="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small class="wtxt">Alineación en texto</small></a>
+          <button type="button" class="s-share" id="shareimg">Compartir imagen<small>WhatsApp, Telegram…</small></button>
+        </div>
+      </div>
+    </div>
+    <div class="main" data-subsec="ali">
       <div class="board" id="board"></div>
       <div class="side">
         <div id="teams"></div>
@@ -194,7 +195,7 @@
           <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
         </div>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.41.3</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga · versión 2.42.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 

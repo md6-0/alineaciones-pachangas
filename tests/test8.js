@@ -1,7 +1,7 @@
 /* Servidor (Firebase simulado): quien abre el enlace ve el próximo partido, el historial y las estadísticas sin poder
    cambiar nada; quien organiza entra y edita todo; los cambios llegan en directo a los demás;
    los datos antiguos del dispositivo se suben sin las medias. */
-const { open, checker, tab, toastText } = require('./helpers');
+const { open, checker, tab, toastText, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 
 // Servidor: 17 jugadores (con notas antiguas, que no deben verse), 14 apuntados, el próximo partido y uno jugado
@@ -58,7 +58,7 @@ const positions = page => page.locator('#board .mag').evaluateAll(els => Object.
 
   // ---------- Quien organiza (en otra pestaña) ----------
   const admin = await ctx.newPage();
-  await admin.goto(app.url); await admin.waitForSelector('#board .mag', { state: 'attached' });
+  await admin.goto(app.url); await showAllPartido(admin); await admin.waitForSelector('#board .mag', { state: 'attached' });
   await tab(admin, 'opc');
   await admin.fill('#loginmail', 'mario@example.com'); await admin.fill('#loginpass', 'mala'); await admin.click('#loginbtn');
   await admin.waitForTimeout(100);
@@ -114,7 +114,7 @@ const positions = page => page.locator('#board .mag').evaluateAll(els => Object.
     settings: { general: { groupName: 'Los de siempre' } } };
   const app2 = await open({ cloud: server, mode: null }), p2 = app2.page;
   await p2.evaluate(o => { localStorage.setItem('pachangas-db-v1', JSON.stringify(o)); sessionStorage.setItem('fake-user', JSON.stringify({ uid: 'admin-uid', email: 'mario@example.com', isAnonymous: false })); }, old);
-  await p2.reload(); await p2.waitForSelector('#board .mag');
+  await p2.reload(); await showAllPartido(p2); await p2.waitForSelector('#board .mag');
   await tab(p2, 'opc');
   ok('ofrece subir los datos del dispositivo', await p2.isVisible('#migrate'));
   await p2.click('#migbtn');

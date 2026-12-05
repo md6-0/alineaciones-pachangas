@@ -5,6 +5,12 @@ const vis = (page, q) => page.locator(q).first().isVisible();
 
 (async () => {
   let app = await open({ mode: null }), { page } = app;
+  await page.evaluate(() => { SUBS.alin = SUBS.alin.filter(x => x !== 'todo'); setSub('alin', 'apunt'); });
+  ok(await vis(page, '#p-alin .subseg') && await vis(page, '#slist') && !(await vis(page, '#board')) && !(await vis(page, '#hctl')), 'Partido: Lista con los apuntados, sin pizarra');
+  await page.click('#p-alin [data-sub=ali]');
+  ok(await vis(page, '#board') && await vis(page, '#hctl') && !(await vis(page, '#slist')), 'Alineación: pizarra, equipos, Partido jugado y Compartir');
+  await page.evaluate(() => toast('Todavía no hay goles apuntados.'));
+  ok(await page.evaluate(() => document.querySelector('.toast').getBoundingClientRect().height < 46), 'los avisos cortos caben en una línea');
   await tab(page, 'jug');
   ok(await vis(page, '#p-jug .subseg'), 'Jugadores tiene selector arriba');
   ok(await vis(page, '.plgroup[data-subsec=fijos]') && !(await vis(page, '.plgroup[data-subsec=wild]')), 'empieza en Fijos');

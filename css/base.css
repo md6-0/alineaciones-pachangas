@@ -74,12 +74,13 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
 .sw.W{background:var(--w-mag);box-shadow:0 0 0 1px #c9c8c0 inset}.sw.D{background:var(--d-mag);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset}
 
 /* Aviso breve arriba */
-.toast{position:fixed;z-index:95;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translate(-50%,0);margin:0;
-  max-width:min(440px,calc(100% - 32px));box-sizing:border-box;padding:10px 16px;border-radius:10px;
+/* Centrado con márgenes automáticos (no con left:50%, que lo dejaba en media pantalla de ancho y en dos líneas) */
+.toast{position:fixed;z-index:95;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);margin:0 auto;
+  width:max-content;max-width:min(440px,calc(100% - 32px));box-sizing:border-box;padding:10px 16px;border-radius:10px;
   background:var(--surface);color:var(--fg);border:1px solid var(--line);
   font-size:.88rem;font-weight:600;line-height:1.35;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);
   animation:toastIn .22s ease-out;pointer-events:auto;cursor:pointer}
-@keyframes toastIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}}
 
 /* Banda de versión nueva */
@@ -142,7 +143,9 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
   [data-sub=asis] [data-subsec]:not([data-subsec~=asis]),[data-sub=lista] [data-subsec]:not([data-subsec~=lista]),
   [data-sub=cal] [data-subsec]:not([data-subsec~=cal]),[data-sub=goles] [data-subsec]:not([data-subsec~=goles]),
   [data-sub=pj] [data-subsec]:not([data-subsec~=pj]),[data-sub=gep] [data-subsec]:not([data-subsec~=gep]),
-  [data-sub=rw] [data-subsec]:not([data-subsec~=rw]){display:none}
+  [data-sub=rw] [data-subsec]:not([data-subsec~=rw]),[data-sub=apunt] [data-subsec]:not([data-subsec~=apunt]),
+  [data-sub=ali] [data-subsec]:not([data-subsec~=ali]){display:none}
+  #p-alin .hctl{margin-bottom:16px}
 }
 
 /* Admin (Pagos y Ajustes): el selector se ve también en pantalla ancha; quien no organiza solo tiene Ajustes, sin selector */
