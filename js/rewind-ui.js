@@ -54,7 +54,7 @@ $("#rwbox").addEventListener("click", e => {
 const rwReduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 /** Lo que dura cada historia en pantalla (las de mucho contenido, más). */
 /** Cada cuadro de la carrera dura menos cuantos más partidos haya, para que la carrera entera no pase de ~40 s. */
-const raceMs = c => Math.round(Math.max(500, Math.min(2000, 40000 / c.frames.length)));
+const raceMs = () => 3000;   // por partido: primero suman los que ya estaban y, a mitad, entran los nuevos
 const rwMs = c => c.kind === "race" ? c.frames.length * raceMs(c) + 3500 : ["squad", "stats", "summary"].includes(c.kind) ? 9000 : 6000;
 let rwWipeT = 0, rwPending = null, rwWheelT = 0;
 let rwTimer = 0, rwStart = 0, rwLeft = 0, rwHeld = false, rwRaceT = 0, rwNoClick = 0;
@@ -94,8 +94,10 @@ function rwRelease() {
 }
 
 /* La carrera del pichichi: las barras suben y se ordenan cuadro a cuadro */
-function raceRender(k, instant) {
-  const c = rw.cards[rw.i], f = c.frames[k], max = Math.max(1, ...c.frames.map(x => x.rows[0] ? x.rows[0].g : 0));
+/** Pinta el partido k. partial: solo los goles de los que ya estaban en la lista (los nuevos entran después). */
+function raceRender(k, instant, partial) {
+  const c = rw.cards[rw.i], prev = k > 0 && partial ? new Set(c.frames[k - 1].rows.map(r => r.id)) : null;
+  const f = prev ? { label: c.frames[k].label, rows: c.frames[k].rows.filter(r => prev.has(r.id)) } : c.frames[k], max = Math.max(1, ...c.frames.map(x => x.rows[0] ? x.rows[0].g : 0));
   $$("#rwcard .rrow").forEach(el => {
     const rank = f.rows.findIndex(r => r.id === el.dataset.id), row = f.rows[rank], was = +el.dataset.g || 0;
     el.style.transition = instant ? "none" : "";
@@ -111,8 +113,12 @@ function raceRun() {
   clearInterval(rwRaceT);
   if (!rw || rw.cards[rw.i].kind !== "race") return;
   const last = rw.cards[rw.i].frames.length - 1;
-  if (rw.k >= last) return;
-  rwRaceT = setInterval(() => { rw.k++; raceRender(rw.k); if (rw.k >= last) clearInterval(rwRaceT); }, raceMs(rw.cards[rw.i]));
+  if (rw.k >= last && !rw.ph) return;
+  // Dos pasos por partido: rw.ph = 1 mientras solo han sumado los que ya estaban
+  rwRaceT = setInterval(() => {
+    if (rw.ph) { rw.ph = 0; raceRender(rw.k); } else { rw.k++; rw.ph = 1; raceRender(rw.k, false, true); }
+    if (rw.k >= last && !rw.ph) clearInterval(rwRaceT);
+  }, raceMs() / 2);
 }
 
 /* Las cifras suben desde 0 hasta su valor */
@@ -147,7 +153,7 @@ function cardHTML(c) {
     const ids = [...new Set(c.frames.flatMap(f => f.rows.map(r => r.id)))], name = {};
     c.frames.forEach(f => f.rows.forEach(r => { name[r.id] = r.name; }));
     const rh = Math.max(26, Math.min(44, Math.floor(520 / ids.length)));   // con muchos goleadores, filas más bajas
-    return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${ids.length};--rh:${rh}px;--fs:${Math.max(.7, Math.min(1, rh / 44)).toFixed(2)}rem;--rt:${Math.round(raceMs(c) * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
+    return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${ids.length};--rh:${rh}px;--fs:${Math.max(.7, Math.min(1, rh / 44)).toFixed(2)}rem;--rt:${Math.round(raceMs() / 2 * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
   }
   if (c.kind === "summary") return `<p class="rwk">${esc(c.kicker)}</p><h2 class="rwt sum kin">${kin(c.title)}</h2><div class="rwtiles">${c.tiles.map(t =>
     `<div class="tile"><span class="te">${t.emoji}</span><small>${esc(t.label)}</small><b>${esc(t.value)}</b>${t.sub ? `<em>${esc(t.sub)}</em>` : ""}</div>`).join("")}</div>`;
@@ -178,7 +184,7 @@ function paintRewind() {
   $("#rwcard").innerHTML = cardHTML(c);
   clearInterval(rwRaceT); clearTimeout(rwTimer); rwTimer = 0; rwHeld = false; $("#rw").classList.remove("paused");
   rwLeft = rwMs(c); rw.k = 0; $("#rwbars").style.setProperty("--rwdur", rwLeft + "ms");
-  if (c.kind === "race") { if (rwReduced()) { rw.k = c.frames.length - 1; raceRender(rw.k, true); } else { raceRender(0, true); void $("#rwcard").offsetWidth; raceRun(); } }
+  if (c.kind === "race") { if (rwReduced()) { rw.k = c.frames.length - 1; raceRender(rw.k, true); } else { rw.ph = 0; raceRender(0, true); void $("#rwcard").offsetWidth; raceRun(); } }
   rwCount(); rwPlay();
 }
 
