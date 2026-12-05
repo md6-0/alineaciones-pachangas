@@ -17,6 +17,8 @@ function paintAccount() {
   $("#acchint").textContent = u ? `Has entrado como ${u.email}: puedes cambiar los datos. Los demás solo los ven.`
     : "Solo quien organiza cambia los datos. Los demás ven la app sin poder tocar nada.";
   $("#accuid").hidden = !u; $("#accuid").textContent = u ? `Tu UID (para añadirlo a las reglas de Firebase): ${u.uid}` : "";
+  $("#accval").textContent = u ? "Has entrado" : "Sin entrar";
+  if (!u && !$("#account").dataset.shown) { $("#account").open = true; $("#account").dataset.shown = "1"; }   // para entrar, abierto la primera vez
   let uploaded = false; try { uploaded = !!localStorage.getItem(UPLOADED_KEY); } catch {}
   $("#migrate").hidden = !(u && readLocalData() && !uploaded);
 }
@@ -54,11 +56,13 @@ $("#migbtn").addEventListener("click", async e => {
 function paintGroup() {
   $("#eyebrow").textContent = groupName();
   const gi = $("#groupname"); if (document.activeElement !== gi) gi.value = groupName();
+  $("#grpval").textContent = groupName();
 }
 
 /** Formato y fecha elegidos (se pinta con la pizarra, porque los dos la cambian). */
 function paintOptions() {
   $$("#modeseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
+  $("#modeval").textContent = `${st.mode} vs ${st.mode}`;
   const wi = $("#matchwhen");
   if (document.activeElement !== wi) wi.value = customDate() ? `${st.date}T${st.time || "00:00"}` : "";
 }

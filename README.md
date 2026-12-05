@@ -54,6 +54,8 @@ En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias
 
 #### ⚙️ Ajustes
 
+Cada ajuste es una tarjeta plegable: cerrada se ve su nombre y su valor (el nombre del grupo, el formato, si has entrado) y al tocarla se despliega.
+
 - **Administrar** (solo con servidor): entrar para editar o salir.
 - **Nombre del grupo**: el que sale encima del título y en la imagen que compartes.
 - **Formato**: 7 vs 7, 8 vs 8 (por defecto) u 11 vs 11. Al cambiarlo, la alineación vuelve a salir sola.

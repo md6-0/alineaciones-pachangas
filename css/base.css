@@ -152,4 +152,3 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
 #p-adm .subseg button{flex:1 1 0;min-width:0;font-weight:700;font-stretch:85%}
 #p-adm[data-sub=pag] [data-subsec]:not([data-subsec~=pag]),#p-adm[data-sub=opc] [data-subsec]:not([data-subsec~=opc]){display:none}
 .viewer #p-adm .subseg,.viewer #p-jug .subseg{display:none}
-#p-opc{margin-top:-18px}   /* la primera fila ya trae 18 px arriba: así, tras el selector, el mismo hueco que en las demás pantallas */

@@ -1,11 +1,19 @@
-/* Pestaña Opciones: una fila por ajuste, la copia de seguridad, el borrado y la versión. */
+/* Admin → Ajustes: una tarjeta plegable por ajuste, la copia de seguridad, el borrado y la versión. */
 
-/* Sin caja: las filas van directamente sobre la carpeta, separadas por una línea; sus botones, a lo ancho */
-.opts{display:flex;flex-direction:column;gap:0}
-.optrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);margin:0}
-.optrow > .btn{width:100%}
-.optrow .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-.optrow h3{margin:0 0 4px;font-size:.95rem;font-weight:700}
+/* Cada ajuste, una tarjeta plegable como las de Historial y Pagos: cerrada, el nombre y su valor; al tocarla, el resto */
+.opts{display:flex;flex-direction:column;gap:10px}
+.optrow{background:var(--surface);border-radius:12px;margin:0}
+.osum{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}
+.osum::-webkit-details-marker{display:none}
+.osum::after{content:"";flex:none;width:8px;height:8px;margin-left:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.optrow[open] > .osum::after{transform:translateY(2px) rotate(-135deg)}
+.otitle{flex:1;min-width:0;font-weight:700;font-size:.95rem}
+.oval{max-width:55%;color:var(--muted);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obody{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.obody > .btn{width:100%}
+.obody .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.obody .textopt{width:100%}
+.obody .seg{align-self:flex-start}
 .optrow .hint{margin:0}
 
 /* Copia de seguridad */
@@ -17,8 +25,7 @@
 .datepick input:focus{outline:2px solid var(--accent);border-color:transparent}
 .textopt{font:inherit;font-weight:600;color:var(--fg);min-width:0;width:min(320px,100%)}
 .textopt:focus{outline:2px solid var(--accent);border-color:transparent}
-.loginform{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.loginform .textopt{width:min(220px,100%)}
+.loginform{display:grid;gap:8px}
 
 /* Borrar todo */
 .btn.danger{color:#f3a59b;border-color:rgba(243,165,155,.45)}
@@ -30,8 +37,7 @@
 
 /* Más compacto en el móvil */
 @media (max-width:520px){
-  .optrow{gap:8px}
-  .optrow h3{font-size:.88rem;margin-bottom:2px}
+  .otitle{font-size:.9rem}
   .optrow .hint{font-size:.74rem;line-height:1.35}
   .optrow .seg button{padding:4px 11px;font-size:.8rem}
   .optrow .btn{padding:5px 11px;font-size:.8rem}
@@ -40,6 +46,9 @@
 
 /* En pantalla ancha, los botones de cada fila a su tamaño, a la derecha del texto */
 @media (min-width:761px){
-  .optrow > .btn{width:auto;min-width:200px}
-  .optrow .btns{width:auto;grid-template-columns:repeat(2,minmax(180px,auto))}
+  .obody{align-items:flex-start}
+  .obody > .btn{width:auto;min-width:200px}
+  .obody .btns{width:auto;grid-template-columns:repeat(2,minmax(180px,auto))}
+  .obody .textopt{width:min(360px,100%)}
+  .loginform{grid-template-columns:repeat(2,minmax(0,240px)) auto}
 }
