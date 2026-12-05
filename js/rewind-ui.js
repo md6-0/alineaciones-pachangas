@@ -142,7 +142,7 @@ function cardHTML(c) {
   if (c.kind === "stats") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwstats">${c.blocks.map(b =>
     `<section class="rwblock"><h3>${esc(b.title)}</h3><ol>${b.rows.map(r => `<li><span>${r.medal}</span><b>${esc(r.name)}</b><em>${esc(r.v)}</em></li>`).join("")}</ol></section>`).join("")}</div>`;
   if (c.kind === "squad") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwsquad">${c.cromos.map(k =>
-    `<div class="cromo"><i aria-hidden="true">${esc([...k.name][0] || "?").toUpperCase()}</i><div><b>${esc(k.name)}</b><span class="nick">${esc(k.nick)}</span><small>${esc(k.stats)}</small></div></div>`).join("")}</div>`;
+    `<div class="cromo"><i aria-hidden="true">${esc([...k.name][0] || "?").toUpperCase()}</i><div><b>${esc(k.name)}</b><span class="nick">${esc(k.nick)}</span>${k.why ? `<span class="why">${esc(k.why)}</span>` : ""}<small>${esc(k.stats)}</small></div></div>`).join("")}</div>`;
   if (c.kind === "race") {
     const ids = [...new Set(c.frames.flatMap(f => f.rows.map(r => r.id)))], name = {};
     c.frames.forEach(f => f.rows.forEach(r => { name[r.id] = r.name; }));
@@ -290,13 +290,14 @@ function drawRewindCard(card, i) {
     c.fillStyle = hot ? acc : "rgba(0,0,0,.2)"; roundRect(c, x, py, w, h, Math.max(r, 28)); c.fill(); c.fillStyle = hot ? st.on : fg;
   };
   if (card.kind === "squad") {
-    rwTag(c, st, card.kicker, X, 270); y = 360;
+    rwTag(c, st, card.kicker, X, 270); y = 330;
     card.cromos.forEach(k => {
-      panel(X, y, W - 180, 300);
-      c.fillStyle = fg; rwFont(c, "800 78px", true); c.fillText(fitText(c, k.name.toUpperCase(), W - 300), X + 56, y + 108);
-      c.fillStyle = acc; rwFont(c, "700 42px", false); c.fillText(fitText(c, k.nick, W - 300), X + 56, y + 175);
-      c.fillStyle = al(.8); rwFont(c, "500 34px", false); c.fillText(fitText(c, k.stats, W - 300), X + 56, y + 240);
-      y += 340;
+      panel(X, y, W - 180, 310);
+      c.fillStyle = fg; rwFont(c, "800 78px", true); c.fillText(fitText(c, k.name.toUpperCase(), W - 300), X + 56, y + 96);
+      c.fillStyle = acc; rwFont(c, "700 42px", false); c.fillText(fitText(c, k.nick, W - 300), X + 56, y + 160);
+      if (k.why) { c.fillStyle = fg; rwFont(c, "italic 500 34px", false); c.fillText(fitText(c, k.why, W - 300), X + 56, y + 212); }
+      c.fillStyle = al(.7); rwFont(c, "500 32px", false); c.fillText(fitText(c, k.stats, W - 300), X + 56, y + 264);
+      y += 335;
     });
   } else if (card.kind === "stats") {
     rwTag(c, st, card.kicker, X, 270);

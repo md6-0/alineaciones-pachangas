@@ -75,28 +75,29 @@ function joinNames(l) {
 }
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
-/** Motes con su encaje: devuelve 0 si no le va a ese jugador y, si le va, un número mayor cuanto mejor le queda.
-    c: sus proporciones (asistencia, victorias, empates, derrotas y goles por partido). */
+/** Motes con su encaje y su porqué: encaje devuelve 0 si no le va a ese jugador y, si le va, un número mayor cuanto mejor le queda;
+    porqué es la frase corta que sale en el cromo. c: sus proporciones (asistencia, victorias, empates, derrotas y goles por partido) y n, los partidos del año. */
+const goles = n => cnt(n, "gol", "goles"), parts = n => cnt(n, "partido", "partidos");
 const MOTES = [
-  ["Delantero centro de los de antes", (r, c) => c.gpm >= 1 ? 4 + c.gpm : 0],
-  ["Hat-trick en el bolsillo", r => r.hat ? 3.5 + r.hat / 10 : 0],
-  ["Olfato de gol", (r, c) => c.gpm >= .5 ? 3 + c.gpm : 0],
-  ["Talismán: si viene, se gana", (r, c) => r.pj >= 3 && c.wr >= .65 ? 3 + c.wr : 0],
-  ["No falla ni con fiebre", (r, c) => c.share >= .85 ? 3 + c.share : 0],
-  ["Rey del empate", (r, c) => r.pj >= 3 && c.draw >= .3 ? 3 + c.draw : 0],
-  ["Imparable mientras duró", r => r.best >= 3 ? 2.5 + r.best / 10 : 0],
-  ["Defensa con alma de delantero", r => r.pos.includes("DEF") && r.g >= 2 ? 3.5 : 0],
-  ["Corazón de equipo, aunque el marcador no acompañe", (r, c) => r.pj >= 3 && c.wr <= .3 ? 2 + (.3 - c.wr) : 0],
-  ["De los de siempre", (r, c) => c.share >= .7 ? 2 + c.share : 0],
-  ["Manos seguras", r => r.pos.includes("POR") ? 4.2 : 0],
-  ["Muro: lo suyo es que no pase nadie", r => r.pos.includes("DEF") && !r.g ? 3.2 : 0],
-  ["Nunca da un balón por perdido", (r, c) => r.pj >= 3 && c.loss >= .5 ? 1.8 : 0],
-  ["Sabe lo que es ganar", (r, c) => r.pj >= 3 && c.wr >= .5 ? 1.6 : 0],
-  ["Va y viene, pero siempre suma", (r, c) => c.share <= .45 ? 1.6 : 0],
-  ["Nueve de área", r => r.pos.includes("ATQ") ? 1.5 : 0],
-  ["Gol de vez en cuando, pero qué gol", (r, c) => r.g >= 1 && c.gpm < .3 ? 1.4 : 0],
-  ["Generoso: los goles, para los demás", r => r.g ? 0 : 1.3],
-  ["El que piensa por todos desde el medio", r => r.pos.includes("MED") ? 1.2 : 0]
+  ["Delantero centro de los de antes", (r, c) => c.gpm >= 1 ? 4 + c.gpm : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
+  ["Hat-trick en el bolsillo", r => r.hat ? 3.5 + r.hat / 10 : 0, r => r.hat > 1 ? `${r.hat} hat-tricks este año` : "Un hat-trick este año"],
+  ["Olfato de gol", (r, c) => c.gpm >= .5 ? 3 + c.gpm : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
+  ["Talismán: si viene, se gana", (r, c) => r.pj >= 3 && c.wr >= .65 ? 3 + c.wr : 0, (r, c) => `Gana el ${pct(r.w, r.pj)} % de sus partidos`],
+  ["No falla ni con fiebre", (r, c) => c.share >= .85 ? 3 + c.share : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
+  ["Rey del empate", (r, c) => r.pj >= 3 && c.draw >= .3 ? 3 + c.draw : 0, r => `Empata el ${pct(r.d, r.pj)} % de sus partidos`],
+  ["Imparable mientras duró", r => r.best >= 3 ? 2.5 + r.best / 10 : 0, r => `${r.best} victorias seguidas`],
+  ["Defensa con alma de delantero", r => r.pos.includes("DEF") && r.g >= 2 ? 3.5 : 0, r => `Defensa y aun así, ${goles(r.g)}`],
+  ["Corazón de equipo, aunque el marcador no acompañe", (r, c) => r.pj >= 3 && c.wr <= .3 ? 2 + (.3 - c.wr) : 0, r => r.w ? `Gana el ${pct(r.w, r.pj)} %, pero no falta` : "Aún sin ganar, pero no falta"],
+  ["De los de siempre", (r, c) => c.share >= .7 ? 2 + c.share : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
+  ["Manos seguras", r => r.pos.includes("POR") ? 4.2 : 0, () => "Portero de la plantilla"],
+  ["Muro: lo suyo es que no pase nadie", r => r.pos.includes("DEF") && !r.g ? 3.2 : 0, () => "Defensa, sin goles: lo suyo es otra cosa"],
+  ["Nunca da un balón por perdido", (r, c) => r.pj >= 3 && c.loss >= .5 ? 1.8 : 0, r => `Pierde el ${pct(r.l, r.pj)} % y vuelve cada semana`],
+  ["Sabe lo que es ganar", (r, c) => r.pj >= 3 && c.wr >= .5 ? 1.6 : 0, r => `Gana el ${pct(r.w, r.pj)} % de sus partidos`],
+  ["Va y viene, pero siempre suma", (r, c) => c.share <= .45 ? 1.6 : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
+  ["Nueve de área", r => r.pos.includes("ATQ") ? 1.5 : 0, () => "Delantero de la plantilla"],
+  ["Gol de vez en cuando, pero qué gol", (r, c) => r.g >= 1 && c.gpm < .3 ? 1.4 : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
+  ["Generoso: los goles, para los demás", r => r.g ? 0 : 1.3, r => `Ningún gol en ${parts(r.apps)}`],
+  ["El que piensa por todos desde el medio", r => r.pos.includes("MED") ? 1.2 : 0, () => "Centrocampista de la plantilla"]
 ];
 /** Motes para cualquiera, por si ya no queda uno que le vaya mejor. */
 const MOTES_GENERALES = ["Pieza clave del vestuario", "El alma del tercer tiempo", "Siempre llega justo", "Compañero de los buenos", "Cumple y no se queja",
@@ -104,21 +105,23 @@ const MOTES_GENERALES = ["Pieza clave del vestuario", "El alma del tercer tiempo
   "Trabajador incansable", "Fiel escudero del equipo", "Más listo de lo que parece", "Una apuesta segura", "Discreto pero imprescindible",
   "Siempre dispuesto", "Pierna fuerte, corazón mayor", "Entra y cambia el ritmo", "Capitán sin brazalete", "El que ordena el desorden",
   "Veterano del barro", "Aparece y se nota", "Vestuario feliz", "El que nunca se queja del césped", "Sin él no es lo mismo"];
+const WHY_GENERAL = "Mote de vestuario: los de sus números ya tenían dueño";
 
-/** Un mote distinto para cada cromo: se reparten de mayor a menor encaje, y quien se queda sin uno propio recibe un mote general.
-    Si hubiera más jugadores que motes, los últimos repiten el primero de los generales. Devuelve { id: mote }. */
+/** Un mote distinto para cada cromo, con su porqué: se reparten de mayor a menor encaje, y quien se queda sin uno propio recibe un mote general.
+    Si hubiera más jugadores que motes, los últimos repiten el primero de los generales. Devuelve { id: { nick, why } }. */
 function assignNicks(squad, d) {
   const texts = [...MOTES.map(m => m[0]), ...MOTES_GENERALES], jitter = str => { let h = 0; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) | 0; return (Math.abs(h) % 1000) / 25000; };
-  const pairs = [];
+  const pairs = [], props = {};
   squad.forEach((r, i) => {
-    const c = { share: r.apps / d.ms.length, wr: r.pj ? r.w / r.pj : 0, draw: r.pj ? r.d / r.pj : 0, loss: r.pj ? r.l / r.pj : 0, gpm: r.g / Math.max(r.apps, 1) };
+    const c = props[r.id] = { n: d.ms.length, share: r.apps / d.ms.length, wr: r.pj ? r.w / r.pj : 0, draw: r.pj ? r.d / r.pj : 0, loss: r.pj ? r.l / r.pj : 0, gpm: r.g / Math.max(r.apps, 1) };
     MOTES.forEach(([, fit], k) => { const f = fit(r, c); if (f > 0) pairs.push([f, i, k]); });
     MOTES_GENERALES.forEach((t, k) => pairs.push([.05 + jitter(r.id + t), i, MOTES.length + k]));   // el repartido «al azar» siempre sale igual
   });
   pairs.sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2]);
   const mine = {}, used = new Set();
-  pairs.forEach(([, i, k]) => { if (mine[squad[i].id] === undefined && !used.has(k)) { mine[squad[i].id] = texts[k]; used.add(k); } });
-  squad.forEach(r => { if (mine[r.id] === undefined) mine[r.id] = MOTES_GENERALES[0]; });
+  const why = (r, k) => k < MOTES.length ? MOTES[k][2](r, props[r.id]) : WHY_GENERAL;
+  pairs.forEach(([, i, k]) => { const r = squad[i]; if (mine[r.id] === undefined && !used.has(k)) { mine[r.id] = { nick: texts[k], why: why(r, k) }; used.add(k); } });
+  squad.forEach(r => { if (mine[r.id] === undefined) mine[r.id] = { nick: MOTES_GENERALES[0], why: WHY_GENERAL }; });
   return mine;
 }
 
@@ -161,7 +164,7 @@ function rewindCards(year) {
   const pages = Math.ceil(squad.length / 4), cut = p => Math.round(p * squad.length / pages);
   for (let p = 0; p < pages; p++) {
     add({ kind: "squad", emoji: "🃏", kicker: `La plantilla del año${pages > 1 ? ` · ${p + 1}/${pages}` : ""}`, title: "",
-      cromos: squad.slice(cut(p), cut(p + 1)).map(r => ({ name: r.name, nick: nicks[r.id],
+      cromos: squad.slice(cut(p), cut(p + 1)).map(r => ({ name: r.name, nick: nicks[r.id].nick, why: nicks[r.id].why,
         stats: `${cnt(r.apps, "partido", "partidos")} · ${cnt(r.g, "gol", "goles")}${r.pj ? ` · ${r.w}V ${r.d}E ${r.l}D` : ""}` })) });
   }
 

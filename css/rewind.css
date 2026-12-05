@@ -78,7 +78,8 @@ body.rw-on{overflow:hidden}
 .cromo i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-stretch:75%;font-size:1.7rem;color:var(--ron);background:var(--racc)}
 .cromo b{display:block;font-size:1.35rem;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.01em}
 .cromo .nick{display:block;font-weight:700;color:var(--racc)}
-.cromo small{display:block;opacity:.8}
+.cromo .why{display:block;font-size:.85rem;font-style:italic;margin-top:1px}
+.cromo small{display:block;opacity:.7;margin-top:2px}
 
 /* Estadísticas del año */
 .rwstats{display:flex;flex-direction:column;gap:14px;width:100%;margin-top:6px}
