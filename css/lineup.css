@@ -3,10 +3,15 @@
 
 .main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;align-items:start}
 @media (max-width:880px){.main{grid-template-columns:1fr}}
-/* En pantalla ancha, Partido jugado y Compartir van encima de la columna de los equipos */
+/* En pantalla ancha, dos columnas como en Historial: a la izquierda la lista de apuntados; a la derecha Partido jugado
+   y Compartir, el campo y, debajo, los dos equipos con sus banquillos uno al lado del otro */
 @media (min-width:881px){
-  .main{grid-template-areas:"board hctl" "board side";grid-template-rows:auto 1fr;row-gap:18px}
-  .main > .board{grid-area:board}.main > .hctl{grid-area:hctl}.main > .side{grid-area:side}
+  #p-alin{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:24px;align-items:start}
+  #p-alin .signbox{margin:0;position:sticky;top:16px}
+  .main{grid-template-columns:minmax(0,1fr);gap:20px}
+  .main > .board{width:min(100%,560px);justify-self:center}
+  .main #teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:44px;align-items:start}
+  .main #teams > :not(.team){grid-column:1 / -1}
 }
 
 /* Columna de los equipos: herramientas y los dos equipos, sin caja alrededor */
@@ -91,7 +96,7 @@
 .sadmin .btns .btn{width:100%}
 
 /* En pantalla ancha los botones no se estiran a todo el ancho */
-@media (min-width:761px){
+@media (min-width:761px) and (max-width:880px){
   .signbox .when{grid-template-columns:minmax(0,1fr) auto;align-items:center}
   .signbox .when .reserve{width:auto}
   .sadmin{grid-template-columns:minmax(0,520px) auto;justify-content:space-between;align-items:center}
