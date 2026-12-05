@@ -50,11 +50,11 @@ async function drawScorersImage() {
     if (podium) {
       c.beginPath(); c.arc(x0 + 24, mid, 24, 0, 7); c.fillStyle = MEDAL_COLORS[rk[i] - 1]; c.fill();
       c.fillStyle = "#16191a"; c.font = `700 24px ${POSTER_F}`;
-    } else { c.fillStyle = "#87a090"; c.font = `600 24px ${POSTER_F}`; }
+    } else { c.fillStyle = "#a9c3b3"; c.font = `600 24px ${POSTER_F}`; }
     c.fillText(String(rk[i]), x0 + 24, mid + 1);
     // Goles en grande; partidos jugados, pequeños y apagados
     font("700 46px", true); c.fillStyle = "#eef3ef"; c.fillText(String(r.g), golC, mid + 1);
-    c.fillStyle = "#9fb5a7"; c.font = `500 26px ${POSTER_F}`; c.fillText(String(r.pj), pjC, mid + 1);
+    c.fillStyle = "#b9cdc0"; c.font = `500 26px ${POSTER_F}`; c.fillText(String(r.pj), pjC, mid + 1);
     // Nombre en el espacio que queda hasta los goles
     c.textAlign = "left"; c.fillStyle = "#eef3ef"; c.font = `${podium ? 600 : 500} 30px ${POSTER_F}`;
     c.fillText(fitText(c, r.name, golC - 70 - nameX), nameX, mid + 1);
@@ -113,12 +113,12 @@ async function drawRankingsImage() {
       c.fillStyle = "rgba(255,255,255,.07)"; c.fillRect(x0, ry, W - 2 * x0, 2);
       c.textBaseline = "middle"; c.textAlign = "center";
       if (n <= 3) { c.beginPath(); c.arc(x0 + 22, mid, 21, 0, 7); c.fillStyle = MEDAL_COLORS[n - 1]; c.fill(); c.fillStyle = "#16191a"; c.font = `700 22px ${POSTER_F}`; }
-      else { c.fillStyle = "#87a090"; c.font = `600 22px ${POSTER_F}`; }
+      else { c.fillStyle = "#a9c3b3"; c.font = `600 22px ${POSTER_F}`; }
       c.fillText(String(n), x0 + 22, mid + 1);
       t.cols.forEach(([, v, kind], k) => {
         if (kind === "big") { font("700 40px", true); c.fillStyle = "#eef3ef"; }
         else if (kind === "win") { font("700 36px", true); c.fillStyle = POSTER_ACC; }
-        else if (kind === "soft") { c.font = `500 24px ${POSTER_F}`; c.fillStyle = "#9fb5a7"; }
+        else if (kind === "soft") { c.font = `500 24px ${POSTER_F}`; c.fillStyle = "#b9cdc0"; }
         else { c.font = `500 30px ${POSTER_F}`; c.fillStyle = "#c9d6ce"; }
         c.fillText(String(v(r)), cx(k), mid + 1);
       });

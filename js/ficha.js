@@ -55,22 +55,22 @@ async function drawPlayerSheet(id) {
     ["PUESTO GOLEADOR", s.rank ? "#" + s.rank : "—", s.hat ? cnt(s.hat, "hat-trick", "hat-tricks") : (s.g ? "" : "Aún sin goles")]];
   tiles.forEach(([k, v, sub], i) => {
     const x = gx + (i % 2) * (tw + 24), y = gy + Math.floor(i / 2) * (th + 24);
-    c.fillStyle = "rgba(255,255,255,.05)"; c.beginPath(); c.roundRect(x, y, tw, th, 14); c.fill();
+    c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.roundRect(x, y, tw, th, 14); c.fill();
     c.textAlign = "center"; c.textBaseline = "middle";
     font("700 118px", true); c.fillStyle = i === 1 ? POSTER_ACC : "#eef3ef"; c.fillText(v, x + tw / 2, y + 100);
     c.fillStyle = POSTER_ACC; c.font = `600 20px ${POSTER_F}`; c.letterSpacing = "3px"; c.fillText(k, x + tw / 2, y + 180); c.letterSpacing = "0px";
-    c.fillStyle = "#9fb5a7"; c.font = `500 24px ${POSTER_F}`; c.fillText(sub, x + tw / 2, y + 217);
+    c.fillStyle = "#b9cdc0"; c.font = `500 24px ${POSTER_F}`; c.fillText(sub, x + tw / 2, y + 217);
   });
 
   // G / E / P
   const ry = gy + 2 * (th + 24) + 6, rh = 150, cw = (gw - 2 * 24) / 3;
   [["GANADOS", s.w, POSTER_ACC], ["EMPATADOS", s.d, "#c9a24a"], ["PERDIDOS", s.l, "#d98a7a"]].forEach(([k, v, col], i) => {
     const x = gx + i * (cw + 24);
-    c.fillStyle = "rgba(255,255,255,.05)"; c.beginPath(); c.roundRect(x, ry, cw, rh, 14); c.fill();
+    c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.roundRect(x, ry, cw, rh, 14); c.fill();
     c.fillStyle = col; c.fillRect(x + 22, ry + 22, 36, 5);
     c.textAlign = "center"; c.textBaseline = "middle";
     font("700 70px", true); c.fillStyle = "#eef3ef"; c.fillText(String(v), x + cw / 2, ry + 78);
-    c.fillStyle = "#9fb5a7"; c.font = `600 18px ${POSTER_F}`; c.letterSpacing = "3px"; c.fillText(k, x + cw / 2, ry + 125); c.letterSpacing = "0px";
+    c.fillStyle = "#b9cdc0"; c.font = `600 18px ${POSTER_F}`; c.letterSpacing = "3px"; c.fillText(k, x + cw / 2, ry + 125); c.letterSpacing = "0px";
   });
   c.textBaseline = "alphabetic"; c.textAlign = "left";
   return cv;

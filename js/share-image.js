@@ -3,7 +3,7 @@
    dentro de una carpeta con una pestaña por equipo (arriba el oscuro, abajo el blanco) y sus banquillos.
    Aquí están también las piezas comunes con la imagen de los equipos (cabecera, carpetas, texto recortado). */
 
-const POSTER_F = "Archivo, system-ui, sans-serif", POSTER_TOP = 400, POSTER_ACC = "#9ad6b0", FOLDER_BG = "#254031";
+const POSTER_F = "Archivo, system-ui, sans-serif", POSTER_TOP = 400, POSTER_ACC = "#9ad6b0", FOLDER_BG = "#284e39";
 const KIT = { W: { bg: "#f5f4ef", ink: "#16191a", label: "EQUIPO BLANCO" }, D: { bg: "#15181a", ink: "#f1f1ee", label: "EQUIPO OSCURO" } };
 
 /** Recorta un texto con «…» para que quepa en el ancho dado. */
@@ -19,18 +19,18 @@ const posterFont = c => (spec, cond) => { c.font = `${spec} ${POSTER_F}`; if ("f
 /** Fondo, franjas diagonales, grupo, título (de size px) y, salvo con info = false, las casillas de día, hora y formato. El contenido empieza en POSTER_TOP. */
 function posterHead(c, title, size = 96, info = true) {
   const W = c.canvas.width, H = c.canvas.height, M = 48, infoY = 250, font = posterFont(c), F = POSTER_F;
-  c.fillStyle = "#1d3327"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#0f2017"; c.fillRect(0, 0, W, H);
   c.save(); c.beginPath(); c.rect(0, 0, W, infoY - 30); c.clip();
   c.strokeStyle = "rgba(255,255,255,.035)"; c.lineWidth = 26;
   for (let x = -infoY; x < W; x += 70) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x + infoY, infoY); c.stroke(); }
   c.restore();
   if (!info) {   // sin las casillas debajo, las franjas se desvanecen en vez de cortarse
-    const g = c.createLinearGradient(0, 120, 0, infoY - 30); g.addColorStop(0, "rgba(29,51,39,0)"); g.addColorStop(1, "#1d3327");
+    const g = c.createLinearGradient(0, 120, 0, infoY - 30); g.addColorStop(0, "rgba(15,32,23,0)"); g.addColorStop(1, "#0f2017");
     c.fillStyle = g; c.fillRect(0, 120, W, infoY - 150);
   }
   c.textBaseline = "alphabetic"; c.textAlign = "left";
   c.fillStyle = POSTER_ACC; c.fillRect(M, 58, 46, 6);
-  c.fillStyle = "#b4c6ba"; c.font = `600 24px ${F}`; c.letterSpacing = "4px";
+  c.fillStyle = "#c6d6cb"; c.font = `600 24px ${F}`; c.letterSpacing = "4px";
   c.fillText(groupName().toUpperCase(), M + 62, 70);
   c.letterSpacing = "0px";
   font(`700 ${size}px`, true); c.fillStyle = "#eef3ef";
@@ -68,7 +68,7 @@ function folder(c, x, y, w, h, { top, bottom } = {}) {
     c.lineTo(x + r, y1 + th); c.arcTo(x, y1 + th, x, y1 + th - r, r);
   } else { c.lineTo(x + r, y1); c.arcTo(x, y1, x, y1 - r, r); }
   c.closePath();
-  c.save(); c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = FOLDER_BG; c.fill(); c.restore();
+  c.fillStyle = FOLDER_BG; c.fill();   // plana, como las carpetas de la app
   // Pestañas del color de la camiseta
   c.save(); c.clip();
   if (top) { c.fillStyle = top[2]; c.fillRect(x, y - top[1], top[0], top[1]); }
