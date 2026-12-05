@@ -9,7 +9,7 @@
   #p-alin{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:24px;align-items:start}
   #p-alin .signbox{margin:0;position:sticky;top:16px}
   .main{grid-template-columns:minmax(0,1fr);gap:20px}
-  .main > .board{width:min(100%,560px);justify-self:center}
+  .main > .board{width:min(100%,460px);justify-self:center}
   .main #teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:44px;align-items:start}
   .main #teams > :not(.team){grid-column:1 / -1}
 }
