@@ -129,6 +129,7 @@ Si has añadido o renombrado algún archivo, inclúyelo también en la lista `SH
 index.html             estructura de la app y de sus pestañas
 sw.js                  funcionamiento sin conexión y versión
 manifest.webmanifest   datos para instalarla (nombre, iconos, colores)
+icon.svg               el icono (círculo menta con el campo); icon-192.png, icon-512.png e icon-512-maskable.png salen de él
 fonts/                 la tipografía Archivo (woff2) y su licencia (OFL)
 tests/                 pruebas automáticas en un navegador real (no se publican)
 
