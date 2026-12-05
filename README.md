@@ -181,7 +181,8 @@ js/tab-payments.js     Admin, Pagos: quién ha pagado la pista y la lista de qui
 js/tab-stats.js        pestaña Estadísticas
 js/share-scorers.js    clasificaciones para compartir (goleadores o las 3): texto, imagen y su menú
 js/ficha.js            ficha individual de cada jugador (ventana para elegir e imagen)
-js/rewind-ui.js        Rewind en pantalla: recuadro de Estadísticas, historias e imagen de cada una
+js/rewind-ui.js        Rewind en pantalla: recuadro de Estadísticas e historias (avance, gestos, carrera, animaciones)
+js/rewind-image.js     Rewind: la imagen de cada historia para compartir
 js/tab-options.js      Admin, Ajustes (también entrar y salir, y subir los datos del dispositivo)
 js/updates.js          aviso de versión nueva
 js/main.js             arranque
