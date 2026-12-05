@@ -77,7 +77,7 @@ function payHTML(m) {
 function renderPayments() {
   const box = $("#paylist"), sum = $("#paysum");
   if (!canEdit()) { box.innerHTML = ""; sum.innerHTML = ""; return; }
-  if (paysFailed) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">No se pueden leer los pagos. Lo más habitual: las reglas de Firebase todavía no incluyen tu cuenta (tu UID está en Opciones → Administrar) o el bloque de <b>payments</b>. Cuando esté arreglado, pulsa Reintentar.</p><div class="btns"><button class="btn" id="payretry" type="button">Reintentar</button></div>'; return; }
+  if (paysFailed) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">No se pueden leer los pagos. Lo más habitual: las reglas de Firebase todavía no incluyen tu cuenta (tu UID está en Admin → Ajustes → Administrar) o el bloque de <b>payments</b>. Cuando esté arreglado, pulsa Reintentar.</p><div class="btns"><button class="btn" id="payretry" type="button">Reintentar</button></div>'; return; }
   if (failed) { sum.innerHTML = ""; box.innerHTML = `<p class="hint">${LOAD_ERROR}</p>`; return; }
   if (!histLoaded || !paysLoaded) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">Cargando pagos…</p>'; return; }
   const ae = document.activeElement;

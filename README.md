@@ -24,8 +24,8 @@ La primera pestaña es el **próximo partido**: arriba, quién va; debajo, cómo
 Con el servidor configurado (ver *Para desarrolladores → Servidor*), basta con pasar el enlace de la app:
 
 - **Quien abre el enlace** ve el próximo partido (la lista y la alineación), el historial con resultados y goles, y las estadísticas, sin poder cambiar nada ni compartir; las pestañas Jugadores y Pagos, Compartir y Fichas no aparecen. Para apuntarse, se lo dice a quien organiza.
-- **Quien organiza entra en Opciones → Administrar** con su correo y contraseña, y entonces lo cambia todo. Lo que guarda llega al momento a todos los demás.
-- **Subir los datos de este dispositivo**: si el móvil de quien organiza tenía datos de antes del servidor, Opciones ofrece subirlos (sustituyen a los del servidor).
+- **Quien organiza entra en Admin → Ajustes → Administrar** con su correo y contraseña, y entonces lo cambia todo. Lo que guarda llega al momento a todos los demás.
+- **Subir los datos de este dispositivo**: si el móvil de quien organiza tenía datos de antes del servidor, Admin → Ajustes ofrece subirlos (sustituyen a los del servidor).
 
 ### 👟 Jugadores
 
@@ -40,7 +40,11 @@ Encima de la lista, un **calendario**: primero el año con sus 12 meses y el nú
 
 En el historial, cada partido sale plegado con la fecha y el resultado (el que aún no tiene resultado, abierto) y se despliega al tocarlo. Quien organiza apunta el resultado y quién marcó cada gol (con **+** y **−** junto a cada goleador para sumarle o quitarle uno). Con **Cargar en la pizarra** recupera la alineación de un partido: sus jugadores pasan a ser los apuntados, con la misma colocación y formato (los que ya no están en la plantilla se quedan fuera). La pestaña de estadísticas muestra goleadores (con sus partidos jugados; a igualdad de goles, va antes quien ha jugado menos partidos), partidos jugados y partidos ganados, empatados y perdidos de cada jugador. Los datos no mienten. Con **Compartir** mandas, en texto por WhatsApp o como imagen, solo la tabla de goleadores o **las 3 clasificaciones** (goleadores, partidos jugados y ganados, empatados y perdidos) en una misma imagen; la elección se recuerda. Con **Fichas** eliges (con un check) a los jugadores que quieras y se crea una imagen con las estadísticas de cada uno: partidos, goles y media por partido, victorias, puesto de goleador, hat-tricks y ganados, empatados y perdidos. Solo lleva datos públicos (nunca la asistencia); si hay varios jugadores se mandan todas juntas desde el menú de compartir del móvil o se descargan una a una.
 
-### 💶 Pagos
+### 🛡️ Admin
+
+La última pestaña junta **Pagos** y **Ajustes**, con un selector arriba. Quien solo ve tiene ahí únicamente los ajustes (entrar y la versión).
+
+#### 💶 Pagos
 
 Solo para quien organiza (ni se ve ni se descarga para los demás). Por cada partido del historial, la pista (20 € por defecto, se cambia en cada partido) se reparte entre todos los que jugaron, banquillo incluido, y tocas a cada uno cuando te paga (o **Han pagado todos**). Arriba sale lo que queda por cobrar, y **Quién falta** manda por WhatsApp (o copia) la lista de quién debe cada partido, con lo que le toca y el total de cada uno. Los partidos ya cobrados se quedan plegados.
 
@@ -48,12 +52,12 @@ Solo para quien organiza (ni se ve ni se descarga para los demás). Por cada par
 
 En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias a pantalla completa, al estilo de los resúmenes anuales de las apps de música pero con estética de fútbol: fondos planos de color (verde, violeta, naranja, azul, crema y rosa) con grano, líneas de campo, rótulos inclinados como los de una retransmisión y letra enorme y estrecha. Al pasar de historia, el color nuevo sube desde abajo y las letras del título suben una a una. Pasan solas cada pocos segundos (con la barra de arriba llenándose); se pueden pasar deslizando hacia arriba (y hacia abajo para volver) o tocando a la derecha (y a la izquierda), y se congelan manteniendo el dedo pulsado. Las cifras suben desde cero, y con «reducir movimiento» activado en el móvil no hay avance automático ni animaciones. Lleva los números del año, el duelo Blanco contra Oscuro, premios (pichichi, el fijo, el amuleto, la racha, la pareja letal, enemigos íntimos, la mayor goleada, el partido más loco y los hat-tricks), **la carrera del pichichi** (cómo suben, bajan y aparecen todos los que han marcado, partido a partido), **la plantilla del año** (un cromo con mote, distinto para cada uno, y números para cada uno que haya jugado al menos 4 partidos), **las estadísticas del año** (los tres primeros en partidos, goles y victorias) y un **resumen del año** en una sola imagen. Cada historia se comparte como imagen vertical. Solo lo ve quien organiza hasta que pulsa **Publicar para todos**; entonces aparece en Estadísticas para el grupo, y es el mismo para todos.
 
-### ⚙️ Opciones
+#### ⚙️ Ajustes
 
 - **Administrar** (solo con servidor): entrar para editar o salir.
 - **Nombre del grupo**: el que sale encima del título y en la imagen que compartes.
 - **Formato**: 7 vs 7, 8 vs 8 (por defecto) u 11 vs 11. Al cambiarlo, la alineación vuelve a salir sola.
-- **Copia de seguridad** (como todo lo de Opciones salvo Administrar, solo para quien organiza): descarga un archivo con todos los jugadores, el historial y los pagos, y restáuralo en el mismo móvil o en otro. Es la forma de pasar los datos de un dispositivo a otro.
+- **Copia de seguridad** (como todo lo de Ajustes salvo Administrar, solo para quien organiza): descarga un archivo con todos los jugadores, el historial y los pagos, y restáuralo en el mismo móvil o en otro. Es la forma de pasar los datos de un dispositivo a otro.
 - **Borrar todos los datos**: deja la app vacía, para empezar de cero. Pide confirmación y no se puede deshacer.
 - **Versión**: al final de la pestaña, con un botón para buscar actualizaciones.
 
@@ -63,7 +67,7 @@ En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias
 
 1. Abre [md6-0.github.io/alineaciones-pachangas](https://md6-0.github.io/alineaciones-pachangas/) en el navegador del móvil.
 2. Instálala: en Android, menú del navegador → *Añadir a pantalla de inicio*; en iPhone, botón *Compartir* → *Añadir a pantalla de inicio*.
-3. Con el servidor ya configurado (como la versión publicada), la app abre con los datos del grupo. Sin servidor, la primera vez la app trae una plantilla de ejemplo de 24 jugadores (Jugador 1, Jugador 2…), suficientes para cualquier formato, con los primeros apuntados y ya colocados en la pizarra, para que pruebes sin preparar nada. Cámbiales el nombre y las posiciones en **Jugadores**, o restaura tu copia en **Opciones** (⚙) si ya tenías datos: la copia sustituye a la plantilla de ejemplo.
+3. Con el servidor ya configurado (como la versión publicada), la app abre con los datos del grupo. Sin servidor, la primera vez la app trae una plantilla de ejemplo de 24 jugadores (Jugador 1, Jugador 2…), suficientes para cualquier formato, con los primeros apuntados y ya colocados en la pizarra, para que pruebes sin preparar nada. Cámbiales el nombre y las posiciones en **Jugadores**, o restaura tu copia en **Admin → Ajustes** si ya tenías datos: la copia sustituye a la plantilla de ejemplo.
 
 Cuando hay una versión nueva, la app la busca sola al volver a ella y cada media hora, y te avisa arriba con un botón **Actualizar**: tú decides cuándo, para que no se recargue mientras escribes.
 
@@ -92,11 +96,11 @@ Para compartir la app con el grupo, los datos van a un proyecto de Firebase en e
 3. **Compilación → Authentication → Comenzar → Método de acceso**: activa **Correo electrónico/contraseña**. En **Usuarios → Agregar usuario**, crea el de quien organiza y copia su **UID**.
 4. **Firestore Database → Reglas**: pega `firestore.rules` cambiando `PON_AQUI_TU_UID` por ese UID, y **Publicar**. Si ya las tenías publicadas de antes, añade el bloque que falte (`match /payments/{id}`): sin él, ni quien organiza puede ver los pagos.
 5. **Configuración del proyecto → Tus apps → Web (`</>`)**: registra la app (sin Hosting) y copia el objeto `firebaseConfig` en `js/firebase-config.js` (`const FIREBASE_CONFIG = { … };`). No es secreto: lo que protege los datos son las reglas.
-6. Publica una versión nueva. Quien organiza entra en **Opciones → Administrar** y, si tenía datos en el móvil, pulsa **Subir los datos de este dispositivo**.
+6. Publica una versión nueva. Quien organiza entra en **Admin → Ajustes → Administrar** y, si tenía datos en el móvil, pulsa **Subir los datos de este dispositivo**.
 
 Nadie más puede crear cuentas que escriban: aunque alguien se registrara con la clave pública del proyecto, las reglas solo dejan escribir al UID de quien organiza.
 
-**Varias personas pueden organizar.** Para dar acceso a otra (por ejemplo, un amigo que te ayude con las alineaciones): en **Authentication → Usuarios → Agregar usuario** crea su cuenta con su correo y una contraseña que solo él conozca (o que la cambie al entrar), copia su **UID** y añádelo a la lista de `esQuienOrganiza()` en las reglas, por ejemplo `request.auth.uid in ["UID_1", "UID_2"]`, y **Publica**. No hace falta tocar la app: entra en **Opciones → Administrar** con su correo. Tiene los mismos permisos que quien organiza, incluidos los pagos y borrar datos. Si dos personas editan a la vez, gana el último cambio guardado, y los dos ven los cambios del otro al momento. Para quitarle el acceso, borra su UID de la lista y publica.
+**Varias personas pueden organizar.** Para dar acceso a otra (por ejemplo, un amigo que te ayude con las alineaciones): en **Authentication → Usuarios → Agregar usuario** crea su cuenta con su correo y una contraseña que solo él conozca (o que la cambie al entrar), copia su **UID** y añádelo a la lista de `esQuienOrganiza()` en las reglas, por ejemplo `request.auth.uid in ["UID_1", "UID_2"]`, y **Publica**. No hace falta tocar la app: entra en **Admin → Ajustes → Administrar** con su correo. Tiene los mismos permisos que quien organiza, incluidos los pagos y borrar datos. Si dos personas editan a la vez, gana el último cambio guardado, y los dos ven los cambios del otro al momento. Para quitarle el acceso, borra su UID de la lista y publica.
 
 ### Pruebas
 
@@ -113,7 +117,7 @@ Cada prueba levanta su propio servidor local y no necesita internet. Las del ser
 
 ### Publicar una versión nueva
 
-Antes de subir cambios hay que **aumentar `VERSION` en `sw.js`** (por ejemplo, de `1.7.0` a `1.7.1`) y el número que se ve en Opciones, al final de `index.html`. El de `sw.js` es lo que hace que el navegador detecte que hay algo nuevo y muestre el aviso. Sin cambiarlo, quien ya tenga la app instalada seguirá con la versión anterior.
+Antes de subir cambios hay que **aumentar `VERSION` en `sw.js`** (por ejemplo, de `1.7.0` a `1.7.1`) y el número que se ve en Admin → Ajustes, al final de `index.html`. El de `sw.js` es lo que hace que el navegador detecte que hay algo nuevo y muestre el aviso. Sin cambiarlo, quien ya tenga la app instalada seguirá con la versión anterior.
 
 Si has añadido o renombrado algún archivo, inclúyelo también en la lista `SHELL` de `sw.js`, para que se guarde en el dispositivo y la app siga funcionando sin conexión (una prueba lo comprueba).
 
@@ -134,10 +138,10 @@ css/board.css          la pizarra: campo, imanes y huecos
 css/lineup.css         pestaña Partido: lista de apuntados, equipos, banquillos y menú Compartir
 css/players.css        pestaña Jugadores
 css/history.css        pestaña Historial
-css/payments.css       pestaña Pagos
+css/payments.css       Admin: Pagos
 css/stats.css          pestaña Estadísticas
 css/rewind.css         Rewind del año (recuadro e historias)
-css/options.css        pestaña Opciones
+css/options.css        Admin: Ajustes
 
 js/util.js             utilidades generales: DOM, texto, fechas y descargas
 js/sample-squad.js     plantilla de ejemplo de la primera visita (sin servidor)
@@ -170,12 +174,12 @@ js/share.js            menú Compartir de la pestaña Partido
 js/share-signup.js     lista por WhatsApp con los apuntados
 js/tab-players.js      pestaña Jugadores
 js/tab-history.js      pestaña Historial
-js/tab-payments.js     pestaña Pagos: quién ha pagado la pista y la lista de quién falta (solo quien organiza)
+js/tab-payments.js     Admin, Pagos: quién ha pagado la pista y la lista de quién falta (solo quien organiza)
 js/tab-stats.js        pestaña Estadísticas
 js/share-scorers.js    clasificaciones para compartir (goleadores o las 3): texto, imagen y su menú
 js/ficha.js            ficha individual de cada jugador (ventana para elegir e imagen)
 js/rewind-ui.js        Rewind en pantalla: recuadro de Estadísticas, historias e imagen de cada una
-js/tab-options.js      pestaña Opciones (también entrar y salir, y subir los datos del dispositivo)
+js/tab-options.js      Admin, Ajustes (también entrar y salir, y subir los datos del dispositivo)
 js/updates.js          aviso de versión nueva
 js/main.js             arranque
 ```
@@ -213,6 +217,6 @@ Los datos son seis colecciones: `players` (cada jugador: `name`, `pos` con sus p
 ### Ampliar la app
 
 - **Otra formación:** se cambia en `FORMS` (`config.js`). Las de tres líneas (3-3-1) y cuatro (4-2-3-1) ya tienen sus alturas en `LINES`.
-- **Un formato nuevo:** su formación en `FORMS`, cuántos jugadores necesita en `NEED` y su botón en Opciones (`index.html`). Si necesita otro campo, se dibuja en `pitch.js` y en `drawPitchLines` (`share-image.js`).
+- **Un formato nuevo:** su formación en `FORMS`, cuántos jugadores necesita en `NEED` y su botón en Admin → Ajustes (`index.html`). Si necesita otro campo, se dibuja en `pitch.js` y en `drawPitchLines` (`share-image.js`).
 - **Una estadística nueva:** se calcula en `computeStats` (`stats.js`) y se añade su tarjeta en `tab-stats.js`.
 - **Un archivo nuevo:** se añade a `index.html` en el lugar que le corresponda según de qué dependa, y a la lista `SHELL` de `sw.js`.

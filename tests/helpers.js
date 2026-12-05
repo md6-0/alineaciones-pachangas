@@ -64,8 +64,10 @@ function checker() {
   return { ok, done };
 }
 
-/** Abre una pestaña. En Historial, además despliega todas las tarjetas de partido (cerradas solo se ve fecha y resultado). */
+/** Abre una pestaña (pag y opc: Admin con esa subsección). En Historial, además despliega todas las tarjetas de partido (cerradas solo se ve fecha y resultado). */
 async function tab(page, id) {
+  // Pagos y Opciones son subsecciones de Admin
+  if (id === 'pag' || id === 'opc') { await page.click('#t-adm'); await page.evaluate(s => setSub('adm', s), id); return; }
   await page.click('#t-' + id);
   if (id === 'hist') await page.evaluate(() => document.querySelectorAll('#hlist details.match').forEach(d => { histOpen[d.dataset.id] = d.open = true; }));
 }

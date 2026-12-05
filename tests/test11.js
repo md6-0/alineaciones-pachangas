@@ -23,7 +23,7 @@ const ratings = { p0: { media: 75 }, p2: { media: 92 } };
   const viewer = await teamsOf(v.page);
   const adminPage = await v.ctx.newPage();
   await adminPage.goto(v.url); await adminPage.waitForSelector('#board .mag');
-  await adminPage.click('#t-opc');
+  await tab(adminPage, 'opc');
   await adminPage.fill('#loginmail', 'mario@example.com'); await adminPage.fill('#loginpass', 'secreta'); await adminPage.click('#loginbtn');
   await adminPage.waitForTimeout(600);
   const admin = await teamsOf(adminPage);

@@ -1,5 +1,5 @@
 "use strict";
-/* Pestaña Opciones: entrar para editar (con servidor), subir los datos del dispositivo, nombre del grupo, formato,
+/* Admin → Ajustes: entrar para editar (con servidor), subir los datos del dispositivo, nombre del grupo, formato,
    copia de seguridad y borrar todo. El día y la hora del partido se eligen arriba en la pestaña Partido (sus controles se pintan aquí).
    La versión y «Buscar actualizaciones» están en updates.js. */
 

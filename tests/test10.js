@@ -18,7 +18,7 @@ const matches = { '2026-11-01': match('2026-11-01', [0, 1], [2, 3]), '2026-11-08
     for (const id of Object.keys(d.matches)) await db.doc('matches/' + id).set(d.matches[id]);
   }, { players, matches });
   await tab(page, 'pag'); await page.waitForTimeout(150);
-  ok('título Pagos', (await page.textContent('#h1')) === 'Pagos');
+  ok('título Admin', (await page.textContent('#h1')) === 'Admin');
   ok('una tarjeta por partido, la más reciente arriba', (await page.locator('.pay').count()) === 2 && (await page.getAttribute('.pay >> nth=0', 'data-id')) === '2026-11-08');
   ok('20 € entre 5 = 4,00 €; entre 4 = 5,00 €', /4,00 €/.test(await page.innerText('.pay >> nth=0')) && /5,00 €/.test(await page.innerText('.pay >> nth=1')));
   ok('todo pendiente: 9 pagos, 40 €', /40,00 € por cobrar · 9 pagos pendientes/.test(await page.innerText('#paysum')), await page.innerText('#paysum'));
@@ -58,9 +58,10 @@ const matches = { '2026-11-01': match('2026-11-01', [0, 1], [2, 3]), '2026-11-08
   const cloud = { players, matches, payments: { '2026-11-08': { court: 20, paid: { p0: true } } } };
   const v = await open({ cloud, waitFor: '#board' });
   await v.page.waitForTimeout(300);
-  ok('sin pestaña Pagos', !(await v.page.isVisible('#t-pag')));
-  await v.page.evaluate(() => { st.tab = 'pag'; showTab(); });
-  ok('no se puede abrir Pagos', await v.page.evaluate(() => st.tab === 'alin'));
+  await v.page.click('#t-adm');
+  ok('en Admin, sin Pagos', !(await v.page.isVisible('#p-adm [data-sub=pag]')) && !(await v.page.isVisible('#paylist')) && await v.page.isVisible('#account'));
+  await v.page.evaluate(() => setSub('adm', 'pag'));
+  ok('no se puede abrir Pagos', !(await v.page.isVisible('#paylist')));
   ok('no ha leído los pagos', await v.page.evaluate(() => !Object.keys(payments).length && !offPayments));
   ok('el servidor no deja leerlos', await v.page.evaluate(() => new Promise(r => db.collection('payments').onSnapshot(() => r(false), () => r(true)))));
 

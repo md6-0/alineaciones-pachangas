@@ -133,3 +133,9 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
   [data-sub=pj] [data-subsec]:not([data-subsec~=pj]),[data-sub=gep] [data-subsec]:not([data-subsec~=gep]),
   [data-sub=rw] [data-subsec]:not([data-subsec~=rw]){display:none}
 }
+
+/* Admin (Pagos y Ajustes): el selector se ve también en pantalla ancha; quien no organiza solo tiene Ajustes, sin selector */
+#p-adm .subseg{display:flex;width:100%;box-sizing:border-box;margin-bottom:18px}
+#p-adm .subseg button{flex:1 1 0;min-width:0;font-weight:700;font-stretch:85%}
+#p-adm[data-sub=pag] [data-subsec]:not([data-subsec~=pag]),#p-adm[data-sub=opc] [data-subsec]:not([data-subsec~=opc]){display:none}
+.viewer #p-adm .subseg{display:none}

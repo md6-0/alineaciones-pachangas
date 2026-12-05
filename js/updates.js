@@ -1,7 +1,7 @@
 "use strict";
 /* Versiones nuevas. El service worker no se activa solo: aparece una banda arriba y el usuario decide
    cuándo actualizar, para que la app no se recargue mientras escribe. La app busca versión nueva al volver
-   a ella y cada media hora; en Opciones hay un botón para buscarla a mano. */
+   a ella y cada media hora; en Admin → Ajustes hay un botón para buscarla a mano. */
 
 let swReg = null, swPending = null, swReloading = false;
 

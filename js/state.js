@@ -17,8 +17,11 @@ try { const s = JSON.parse(localStorage.getItem(PREFS_KEY) || "null"); if (s && 
 if (!FORMS[st.mode]) st.mode = "8";
 if (st.simg !== "all") st.simg = "scorers";
 // Las direcciones #jugadores, #historial… abren esa pestaña
-const HASH_TABS = { "#jugadores": "jug", "#historial": "hist", "#estadisticas": "stats", "#pagos": "pag", "#opciones": "opc" };
+const HASH_TABS = { "#jugadores": "jug", "#historial": "hist", "#estadisticas": "stats", "#pagos": "adm:pag", "#opciones": "adm:opc", "#admin": "adm" };
 if (HASH_TABS[location.hash]) st.tab = HASH_TABS[location.hash];
+// Pagos y Opciones son ahora subsecciones de Admin (también si venían de una versión anterior)
+if (/^(pag|opc)$/.test(st.tab)) st.tab = "adm:" + st.tab;
+if (st.tab.startsWith("adm:")) { st.sub = Object.assign({}, st.sub, { adm: st.tab.slice(4) }); st.tab = "adm"; }
 
 const save = () => { try { localStorage.setItem(PREFS_KEY, JSON.stringify(st)); } catch {} };
 

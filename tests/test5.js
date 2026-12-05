@@ -6,7 +6,7 @@ const { ok, done } = checker();
 (async () => {
   const app = await open(), { page } = app;
   await tab(page, 'opc');
-  ok('título', (await page.textContent('#h1')) === 'Opciones');
+  ok('título', (await page.textContent('#h1')) === 'Admin');
   ok('versión', /^Mi pachanga · versión \d+\.\d+\.\d+$/.test(await page.innerText('#appver span')));
 
   // Nombre del grupo
