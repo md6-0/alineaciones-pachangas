@@ -12,7 +12,7 @@
 .mres b{font-weight:800;font-stretch:80%;font-size:1.15rem;font-variant-numeric:tabular-nums}
 .mbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px}
 .mhead{display:flex;flex-direction:column;gap:10px}
-.msub{margin:0;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
 /* Cargar en la pizarra y Borrar partido, a partes iguales */
 .mfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
 .mfoot > *{width:100%;min-height:42px}

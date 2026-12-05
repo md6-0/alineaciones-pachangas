@@ -2,7 +2,8 @@
 /* Pestaña Historial: los partidos guardados, con el resultado, los goles de cada jugador.
    Quien organiza apunta resultados y goles, y borra partidos; los demás solo los ven. */
 
-const RESULT = { W: '<span class="res W">Gana Blanco</span>', D: '<span class="res D">Gana Oscuro</span>', draw: '<span class="res">Empate</span>' };
+/** Etiqueta del resultado: el color del que gana (el calendario y su detalle siguen diciendo «Gana Blanco»). */
+const RESULT = { W: '<span class="res W" title="Gana Blanco">Blanco</span>', D: '<span class="res D" title="Gana Oscuro">Oscuro</span>', draw: '<span class="res">Empate</span>' };
 
 function goalsHTML(m, team, list) {
   const g = (m.goals && m.goals[team]) || {};
@@ -31,7 +32,6 @@ const histOpen = {};
 
 function matchHTML(m) {
   const sc = m.score || {}, w = sc.W, d = sc.D, res = matchResult(m);
-  const f = m.formation || {}, mode = esc(m.mode || "7");
   // Quien solo ve, el marcador como texto
   const goalsInput = (team, v, label) => canEdit()
     ? `<input type="number" inputmode="numeric" min="0" max="99" data-s="${team}" value="${typeof v === "number" ? v : ""}" aria-label="Goles del ${label}">`
@@ -45,7 +45,6 @@ function matchHTML(m) {
         <span class="mres"><b>${num(w)} – ${num(d)}</b>${res ? RESULT[res] : '<span class="res">Sin resultado</span>'}</span></summary>
       <div class="mbody">
       <div class="mhead">
-        <p class="msub">${mode} vs ${mode} · Blanco ${esc(f.W || "—")} · Oscuro ${esc(f.D || "—")}</p>
         <div class="score">Blanco ${goalsInput("W", w, "Equipo Blanco")}<span class="dash">–</span>${goalsInput("D", d, "Equipo Oscuro")} Oscuro</div>
       </div>
       <div class="mteams">${mteamHTML(m, "W")}${mteamHTML(m, "D")}</div>

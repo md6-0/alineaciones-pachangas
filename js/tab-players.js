@@ -22,8 +22,6 @@ function renderPlayers() {
   renderAttendance();
   if (!canEdit()) { box.innerHTML = ""; return; }   // solo para quien organiza
   if (!loaded) { box.innerHTML = `<p class="hint">${failed ? LOAD_ERROR : "Cargando jugadores…"}</p>`; return; }
-  const wilds = P.filter(p => p.wild).length;
-  $("#pcount").textContent = cnt(P.length - wilds, "fijo", "fijos") + (wilds ? " · " + cnt(wilds, "wildcard", "wildcards") : "");
   // Mientras se escribe en una casilla no se repinta la tabla (perdería el foco)
   const ae = document.activeElement;
   if (box.contains(ae) && ae.tagName === "INPUT") return;
@@ -67,13 +65,17 @@ plist.addEventListener("click", e => {
   if (del && confirmFirst(del, "¿Seguro?", 3000)) removePlayer(p.id).catch(() => toast("No se pudo quitar al jugador."));
 });
 
+/* Añadir jugador: en una ventana, para que la pestaña quede limpia (la lista propuesta es la que se está viendo) */
+$("#addopen").addEventListener("click", () => { $("#adddlg").showModal(); $("#newname").focus(); });
+$("#addcancel").addEventListener("click", () => $("#adddlg").close());
+$("#adddlg").addEventListener("close", () => { $("#newname").value = ""; });
 $("#addform").addEventListener("submit", e => {
   e.preventDefault();
   const inp = $("#newname"), name = inp.value.trim();
-  if (!name) return;
+  if (!name) { inp.focus(); return; }
   const wild = $("#newkind").value === "wild";
   addPlayer(name, wild)
-    .then(() => { inp.value = ""; toast(`${name} añadido a ${wild ? "wildcards" : "fijos"}.`); })
+    .then(() => { $("#adddlg").close(); toast(`${name} añadido a ${wild ? "wildcards" : "fijos"}.`); })
     .catch(e => toast(e && e.code === "quota_exceeded" ? "No caben más jugadores." : "No se pudo añadir el jugador."));
 });
 

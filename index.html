@@ -195,9 +195,18 @@
           <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
         </div>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.42.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga · versión 2.43.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
+
+  <dialog id="adddlg" aria-labelledby="addtitle">
+    <form class="addrow" id="addform">
+      <h2 id="addtitle">Añadir jugador</h2>
+      <input id="newname" type="text" placeholder="Nombre del jugador" aria-label="Nombre del nuevo jugador" maxlength="25">
+      <select id="newkind" aria-label="Lista del nuevo jugador"><option value="fijo">Fijo</option><option value="wild">Wildcard</option></select>
+      <div class="dlgbtns"><button type="button" class="btn ghost" id="addcancel">Cancelar</button><button class="btn" type="submit">Añadir</button></div>
+    </form>
+  </dialog>
 
   <dialog id="fichadlg" aria-labelledby="fichatitle">
     <form method="dialog" id="fichaform">
@@ -235,14 +244,7 @@
   <section id="p-jug" class="folder" role="tabpanel" aria-labelledby="t-jug" hidden>
     <div class="pcol">
       <div class="seg subseg" role="group" aria-label="Qué lista"><button type="button" class="edit-only" data-sub="fijos">Fijos</button><button type="button" class="edit-only" data-sub="wild">Wildcards</button><button type="button" data-sub="asis">Asistencia</button></div>
-      <div class="ptools edit-only" data-subsec="fijos wild">
-        <span class="pcount" id="pcount"></span>
-        <form class="addrow" id="addform">
-          <input id="newname" type="text" placeholder="Nombre del jugador" aria-label="Nombre del nuevo jugador" maxlength="25">
-          <select id="newkind" aria-label="Lista del nuevo jugador"><option value="fijo">Fijo</option><option value="wild">Wildcard</option></select>
-          <button class="btn" type="submit">Añadir jugador</button>
-        </form>
-      </div>
+      <div class="ptools edit-only" data-subsec="fijos wild"><button class="btn" id="addopen" type="button">Añadir jugador</button></div>
       <div class="plistwrap" id="plist" data-subsec="fijos wild"></div>
       <div class="attend" id="attend" data-subsec="asis"></div>
       <p class="hint edit-only" id="phint" data-subsec="fijos wild">Los cambios se guardan al salir de cada casilla. Marca varias posiciones si alguien es polivalente. Fijos son los de siempre; wildcards, quienes se apuntan alguna vez y aún no se sabe si serán fijos (pásalos de una lista a otra con el botón de cada fila). En cada equipo va a la portería quien tenga la posición POR.</p>

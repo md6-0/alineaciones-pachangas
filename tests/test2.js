@@ -6,20 +6,24 @@ const { ok, done } = checker();
   const app = await open(), { page } = app;
   await tab(page, 'jug');
   ok('título', (await page.textContent('#h1')) === 'Jugadores');
-  ok('24 fijos', (await page.innerText('#pcount')) === '24 fijos');
+  const fijos = () => page.locator('.plgroup[data-subsec=fijos] h2').textContent();
+  ok('24 fijos', (await fijos()) === 'Fijos · 24');
   ok('lista con 24 jugadores', (await page.locator('#plist .plrow').count()) === 24);
 
   // Añadir
+  ok('sin recuento arriba ni formulario a la vista', !(await page.locator('#pcount').count()) && !(await page.isVisible('#newname')));
+  await page.click('#addopen');
+  ok('Añadir jugador abre la ventana', await page.isVisible('#adddlg') && await page.evaluate(() => document.activeElement.id === 'newname'));
   await page.fill('#newname', '  Íñigo Pérez ');
   await page.click('#addform button[type=submit]');
   await page.waitForTimeout(100);
-  ok('añadido', (await page.innerText('#pcount')) === '25 fijos');
+  ok('añadido y se cierra la ventana', (await fijos()) === 'Fijos · 25' && !(await page.isVisible('#adddlg')));
   ok('aviso de añadido', (await toastText(page)) === 'Íñigo Pérez añadido a fijos.', await toastText(page));
   ok('campo vacío', (await page.inputValue('#newname')) === '');
   const row = page.locator('#plist .plrow').last();
   const id = await row.getAttribute('data-id');
   ok('id a partir del nombre', /^inigo-perez-[a-z0-9]{1,4}$/.test(id), id);
-  ok('vacío no añade', await (async () => { await page.fill('#newname', '   '); await page.click('#addform button[type=submit]'); return (await page.innerText('#pcount')) === '25 fijos'; })());
+  ok('vacío no añade', await (async () => { await page.click('#addopen'); await page.fill('#newname', '   '); await page.click('#addform button[type=submit]'); const r = (await fijos()) === 'Fijos · 25' && await page.isVisible('#adddlg'); await page.click('#addcancel'); return r && !(await page.isVisible('#adddlg')); })());
 
   // Posiciones
   await row.locator('[data-pos=DEF]').click(); await page.waitForTimeout(100);
@@ -49,14 +53,14 @@ const { ok, done } = checker();
   await del.click();
   ok('pide confirmación', (await del.innerText()) === '¿Seguro?');
   await del.click(); await page.waitForTimeout(100);
-  ok('quitado', (await page.innerText('#pcount')) === '24 fijos');
+  ok('quitado', (await fijos()) === 'Fijos · 24');
   await tab(page, 'alin');
   ok('desaparece de la pizarra', (await page.locator(`.mag[data-n="${id}"]`).count()) === 0 && (await page.locator('#board .mag').count()) === 14);
 
   // Persistencia
   await page.reload(); await showAllPartido(page); await page.waitForSelector('#board .mag');
   await tab(page, 'jug');
-  ok('persiste tras recargar', (await page.innerText('#pcount')) === '24 fijos');
+  ok('persiste tras recargar', (await fijos()) === 'Fijos · 24');
 
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close(); done();

@@ -12,7 +12,7 @@ const match = (date, score) => ({ date, mode: '7', formation: { W: '3-2-1', D: '
   await page.click('#t-hist'); await page.waitForTimeout(200);
   const card = id => page.locator(`#hlist .match[data-id="${id}"]`);
   ok('con resultado, plegada', !(await card('2026-10-04').evaluate(d => d.open)));
-  ok('plegada se ve la fecha y el resultado', /3 – 1/.test(await card('2026-10-04').locator('summary').innerText()) && /gana blanco/i.test(await card('2026-10-04').locator('summary').innerText()));
+  ok('plegada se ve la fecha y el resultado', /3 – 1/.test(await card('2026-10-04').locator('summary').innerText()) && /blanco/i.test(await card('2026-10-04').locator('summary').innerText()));
   ok('sin resultado, abierta para apuntarlo', await card('2026-11-08').evaluate(d => d.open));
   await card('2026-10-04').locator('summary').click();
   ok('al tocarla se despliega', await card('2026-10-04').locator('[data-mload]').isVisible());

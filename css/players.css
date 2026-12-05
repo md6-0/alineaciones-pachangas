@@ -2,14 +2,16 @@
 
 
 .pcol{display:flex;flex-direction:column;gap:14px}
-/* Arriba: el recuento; debajo, nombre y lista en una fila y Añadir a lo ancho */
-.ptools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center}
-.pcount{font-weight:800;font-stretch:80%;font-size:1.25rem;font-variant-numeric:tabular-nums;margin-right:auto}
-.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+/* Arriba, el botón de añadir (a lo ancho); el formulario sale en una ventana */
+.ptools{display:grid;grid-template-columns:minmax(0,1fr)}
+#adddlg{border:1px solid var(--line);border-radius:14px;background:var(--folder);color:var(--fg);padding:20px;width:min(92vw,420px);box-sizing:border-box}
+#adddlg::backdrop{background:rgba(10,18,14,.65)}
+#adddlg h2{grid-column:1 / -1;margin:0 0 4px;font-size:1.25rem;font-weight:800;font-stretch:78%;text-transform:uppercase;letter-spacing:.02em}
+.dlgbtns{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
 .addrow input,.addrow select{font:inherit;color:var(--fg)}
 .addrow input{width:100%}
 .addrow select{width:auto}
-.addrow .btn{grid-column:1 / -1}
 
 .plistwrap{display:flex;flex-direction:column;gap:2px}
 /* Cada lista (fijos, wildcards): una carpeta con la pestaña verde de .ftab */
