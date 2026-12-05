@@ -8,8 +8,8 @@
 .paylist{display:flex;flex-direction:column;gap:10px}
 
 .pay{background:var(--surface);border-radius:12px}
-.pay summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;cursor:pointer;list-style:none}
-.pay summary::-webkit-details-marker{display:none}
+.pay summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;cursor:pointer}
+.pay summary .pk{margin-left:auto}
 .pdate{font-weight:800;font-stretch:78%;font-size:1.15rem;text-transform:uppercase;letter-spacing:.01em}
 .pk{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pay.full .pdate{color:var(--muted)}

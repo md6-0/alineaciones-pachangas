@@ -3,10 +3,7 @@
 .hlist{display:flex;flex-direction:column;gap:14px}
 /* Cada partido, plegable: cerrado se ve la fecha y el resultado; al tocarlo, el resto */
 .match{background:var(--surface);border-radius:12px}
-.msum{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}
-.msum::-webkit-details-marker{display:none}
-.msum::after{content:"";flex:none;width:8px;height:8px;margin-left:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
-.match[open] > .msum::after{transform:translateY(2px) rotate(-135deg)}
+.msum{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
 .mdate{flex:1;min-width:0;font-weight:800;font-stretch:78%;font-size:1.15rem;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mres{display:flex;align-items:center;gap:8px;flex:none}
 .mres b{font-weight:800;font-stretch:80%;font-size:1.15rem;font-variant-numeric:tabular-nums}

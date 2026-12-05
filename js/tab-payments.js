@@ -64,7 +64,7 @@ function payHTML(m) {
   const ps = payers(m), paid = payOf(m.id).paid || {}, k = ps.filter(p => paid[p.id]).length, full = k === ps.length;
   const open = m.id in payOpen ? payOpen[m.id] : !full;
   return `<details class="pay${full ? " full" : ""}" data-id="${esc(m.id)}"${open ? " open" : ""}>
-      <summary><span class="pdate">${esc(fmtDate(m.date || m.id))}</span><span class="pk">${full ? "Pagado ✓" : `Faltan ${euros(shareOf(m) * (ps.length - k))}`}</span></summary>
+      <summary><span class="pdate" title="${esc(fmtDate(m.date || m.id))}">${esc(fmtDateShort(m.date || m.id))}</span><span class="pk">${full ? "Pagado ✓" : `Faltan ${euros(shareOf(m) * (ps.length - k))}`}</span></summary>
       <div class="pbody">
         <div class="prow"><label>Pista <input type="number" inputmode="decimal" min="0" max="999" step="0.5" data-court value="${courtOf(m.id)}" aria-label="Precio de la pista"> €</label>
           <span class="pper"><b>${euros(shareOf(m))}</b> cada uno · han pagado ${k} de ${ps.length}</span></div>
