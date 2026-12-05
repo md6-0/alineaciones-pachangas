@@ -72,6 +72,7 @@ const positions = page => page.locator('#board .mag').evaluateAll(els => Object.
 
   // Retocar la alineación: el amigo ve la misma
   await admin.locator('#board').scrollIntoViewIfNeeded();
+  await admin.locator('#board .mag.W').nth(2).evaluate(e => e.scrollIntoView({ block: 'center' }));   // que no quede tapado por el menú de abajo
   const a1 = admin.locator('#board .mag.W').nth(2), b1 = await a1.boundingBox(), bd = await admin.locator('#board').boundingBox();
   await admin.mouse.move(b1.x + b1.width / 2, b1.y + 8); await admin.mouse.down();
   await admin.mouse.move(bd.x + bd.width * 0.5, bd.y + bd.height * 0.25, { steps: 6 }); await admin.mouse.up();

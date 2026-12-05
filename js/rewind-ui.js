@@ -55,7 +55,7 @@ const rwReduced = () => window.matchMedia && matchMedia("(prefers-reduced-motion
 /** Lo que dura cada historia en pantalla (las de mucho contenido, más). */
 /** Cada cuadro de la carrera dura menos cuantos más partidos haya, para que la carrera entera no pase de ~40 s. */
 const raceMs = () => 3000;   // por partido: primero suman los que ya estaban y, a mitad, entran los nuevos
-const rwMs = c => c.kind === "race" ? c.frames.length * raceMs(c) + 3500 : ["squad", "stats", "summary"].includes(c.kind) ? 9000 : 6000;
+const rwMs = c => c.kind === "race" ? c.frames.length * raceMs() + 2500 : ["squad", "stats", "summary"].includes(c.kind) ? 9000 : 6000;
 let rwWipeT = 0, rwPending = null, rwWheelT = 0;
 let rwTimer = 0, rwStart = 0, rwLeft = 0, rwHeld = false, rwRaceT = 0, rwNoClick = 0;
 
@@ -96,7 +96,7 @@ function rwRelease() {
 /* La carrera del pichichi: las barras suben y se ordenan cuadro a cuadro */
 /** Pinta el partido k. partial: solo los goles de los que ya estaban en la lista (los nuevos entran después). */
 function raceRender(k, instant, partial) {
-  const c = rw.cards[rw.i], prev = k > 0 && partial ? new Set(c.frames[k - 1].rows.map(r => r.id)) : null;
+  const c = rw.cards[rw.i], prev = partial ? new Set(k > 0 ? c.frames[k - 1].rows.map(r => r.id) : []) : null;
   const f = prev ? { label: c.frames[k].label, rows: c.frames[k].rows.filter(r => prev.has(r.id)) } : c.frames[k], max = Math.max(1, ...c.frames.map(x => x.rows[0] ? x.rows[0].g : 0));
   $$("#rwcard .rrow").forEach(el => {
     const rank = f.rows.findIndex(r => r.id === el.dataset.id), row = f.rows[rank], was = +el.dataset.g || 0;
@@ -184,7 +184,7 @@ function paintRewind() {
   $("#rwcard").innerHTML = cardHTML(c);
   clearInterval(rwRaceT); clearTimeout(rwTimer); rwTimer = 0; rwHeld = false; $("#rw").classList.remove("paused");
   rwLeft = rwMs(c); rw.k = 0; $("#rwbars").style.setProperty("--rwdur", rwLeft + "ms");
-  if (c.kind === "race") { if (rwReduced()) { rw.k = c.frames.length - 1; raceRender(rw.k, true); } else { rw.ph = 0; raceRender(0, true); void $("#rwcard").offsetWidth; raceRun(); } }
+  if (c.kind === "race") { if (rwReduced()) { rw.k = c.frames.length - 1; raceRender(rw.k, true); } else { rw.ph = 1; raceRender(0, true, true); void $("#rwcard").offsetWidth; raceRun(); } }   // empieza con la lista vacía
   rwCount(); rwPlay();
 }
 

@@ -14,6 +14,8 @@ const { ok, done } = checker();
   ok(await page.evaluate(() => { const n = document.querySelector('.tabs'), r = n.getBoundingClientRect();
     return getComputedStyle(n).position === 'fixed' && r.bottom < innerHeight - 4 && r.left > 4 && parseFloat(getComputedStyle(n).borderRadius) >= 20; }), 'el menú es una píldora flotante abajo');
   ok(await page.evaluate(() => [...document.querySelectorAll('.tabs .tab')].every(t => t.querySelector('svg') && t.innerText.trim())), 'cada pestaña con icono y nombre');
+  ok(await page.evaluate(() => { const n = document.querySelector('.tabs').getBoundingClientRect(), b = document.querySelector('#t-alin .tico').getBoundingClientRect();
+    return Math.abs((b.left + b.right) / 2 - (n.left + n.right) / 2) < 2 && b.top < n.top; }), 'Partido, en el centro y sobresaliendo del menú');
   // Jugadores: las acciones secundarias se abren con ⋯
   await tab(page, 'jug');
   const row = page.locator('.plrow').first();
