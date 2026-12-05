@@ -34,7 +34,7 @@ $(".tabs").addEventListener("click", e => {
 
 /* Subsecciones de Jugadores, Historial, Estadísticas y Admin. Un selector arriba de la pestaña enseña una parte cada vez
    (los elementos llevan data-subsec con las subsecciones en las que salen). En pantalla ancha se ve todo, salvo en Admin. */
-const SUBS = { jug: ["fijos", "wild", "asis"], hist: ["lista", "cal"], stats: ["goles", "pj", "gep", "rw"], adm: ["pag", "opc"] };
+const SUBS = { jug: ["fijos", "wild", "asis"], hist: ["lista", "cal"], stats: ["goles", "pj", "gep", "rw"], adm: ["opc", "pag"] };
 const ADMIN_SUBS = ["rw", "pag", "fijos", "wild"];   // solo para quien organiza
 const subOk = s => canEdit() || !ADMIN_SUBS.includes(s);
 const subOf = tab => { const s = (st.sub || {})[tab]; return SUBS[tab].includes(s) && subOk(s) ? s : SUBS[tab].find(subOk); };

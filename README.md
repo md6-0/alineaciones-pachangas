@@ -42,7 +42,7 @@ En el historial, cada partido sale plegado con la fecha y el resultado (el que a
 
 ### 🛡️ Admin
 
-La última pestaña junta **Pagos** y **Ajustes**, con un selector arriba. Quien solo ve tiene ahí únicamente los ajustes (entrar y la versión).
+La última pestaña junta **Ajustes** y **Pagos**, con un selector arriba. Quien solo ve tiene ahí únicamente los ajustes (entrar y la versión).
 
 #### 💶 Pagos
 
