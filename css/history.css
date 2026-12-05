@@ -1,4 +1,4 @@
-/* Pestaña Historial: una tarjeta por partido con el resultado, los dos equipos y los goles. */
+/* Pestaña Historial: el calendario y una tarjeta plegable por partido con el resultado, los dos equipos y los goles. */
 
 .hlist{display:flex;flex-direction:column;gap:14px}
 /* Cada partido, plegable: cerrado se ve la fecha y el resultado; al tocarlo, el resto */

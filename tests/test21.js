@@ -1,12 +1,12 @@
-/* Acabado: botones de Partido bajo la fecha, menú inferior, fila compacta de Jugadores, estados vacíos con salida y fuente propia. */
+/* Acabado: Partido jugado y Compartir encima de la pizarra, menú inferior, fila compacta de Jugadores, estados vacíos con salida y fuente propia. */
 const { open, checker, tab } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
   const app = await open({ mode: null }), { page } = app;
-  // Partido jugado y Compartir dentro de Partido, debajo de Reservar
-  ok(await page.evaluate(() => { const h = document.querySelector('#hctl'), r = document.querySelector('#reserve');
-    return !!h.closest('#p-alin') && h.getBoundingClientRect().top > r.getBoundingClientRect().bottom; }), 'Partido jugado y Compartir van debajo de Reservar el campo');
+  // Partido jugado y Compartir dentro de Partido, encima de la pizarra (sección Alineación en el móvil)
+  ok(await page.evaluate(() => { const h = document.querySelector('#hctl'), b = document.querySelector('#board');
+    return !!h.closest('#p-alin .main') && h.getBoundingClientRect().bottom <= b.getBoundingClientRect().top; }), 'Partido jugado y Compartir van encima de la pizarra');
   const hh = async () => page.evaluate(() => Math.round(document.querySelector('header').getBoundingClientRect().height));
   const h1 = await hh(); await tab(page, 'hist'); const h2 = await hh();
   ok(h1 === h2, `la cabecera mide lo mismo en todas las pestañas (${h1} y ${h2})`);

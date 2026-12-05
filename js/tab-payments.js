@@ -1,5 +1,5 @@
 "use strict";
-/* Pestaña Pagos (solo quien organiza): quién ha pagado su parte de la pista en cada partido y la lista de lo que falta.
+/* Admin → Pagos (solo quien organiza): quién ha pagado su parte de la pista en cada partido y la lista de lo que falta.
    Cada partido tiene su documento payments/{id del partido} = { court: precio de la pista, paid: { idJugador: true } }.
    La pista se reparte a partes iguales entre todos los que jugaron (los dos equipos, banquillo incluido).
    Las reglas de Firebase solo dejan leer y escribir los pagos a quien organiza: los demás ni los descargan. */

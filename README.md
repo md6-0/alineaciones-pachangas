@@ -10,7 +10,7 @@ Es una aplicación web que se instala en el móvil como cualquier otra app y fun
 
 ### 📋 Partido
 
-La primera pestaña es el **próximo partido**: arriba, quién va; debajo, cómo quedan los equipos. En el móvil, las pestañas van en un menú fijo abajo, en este orden: Historial, Stats, Partido (en el centro y en grande), Jugadores y Admin; **Partido jugado** y **Compartir** están en esta pestaña, debajo del día y la hora. En el móvil, Partido (lista y alineación), Jugadores (fijos, wildcards y asistencia), Historial (partidos y calendario) y Estadísticas (goles, partidos y G/E/P) se dividen en subsecciones que se eligen arriba de cada pestaña.
+La pestaña principal es el **próximo partido** (en el móvil, el botón grande del centro del menú; en pantalla ancha, la primera carpeta): arriba, quién va; debajo, cómo quedan los equipos. En el móvil, las pestañas van en un menú fijo abajo, en este orden: Historial, Stats, Partido (en el centro y en grande), Jugadores y Admin; **Partido jugado** y **Compartir** van en la sección Alineación, encima de la pizarra (en pantalla ancha, encima de los equipos). En el móvil, Partido (lista y alineación), Jugadores (fijos, wildcards y asistencia), Historial (partidos y calendario) y Estadísticas (goles, partidos y G/E/P) se dividen en subsecciones que se eligen arriba de cada pestaña.
 
 - **Apuntados**: la lista por orden de llegada, con el día y la hora como título y el número de apuntados bien grande. Los apunta quien organiza. Si hay más de los que pide el formato, entran igual y los últimos van al banquillo.
 - **La alineación sale sola** con los apuntados: Equipo Blanco y Equipo Oscuro equilibrando porteros, defensas, medios y delanteros.
@@ -31,11 +31,11 @@ Con el servidor configurado (ver *Para desarrolladores → Servidor*), basta con
 
 Quien solo ve tiene aquí la lista de todos ordenada por asistencia. Para quien organiza, los jugadores están en dos listas: **fijos** (los de siempre) y **wildcards** (gente que a lo mejor se apunta alguna vez y aún no se sabe si será fija). **Añadir jugador** abre una ventana para darle nombre y elegir la lista, y en cada fila, tras **⋯**, un botón lo pasa de una a otra; en Partido, el desplegable «Apuntar a…» los separa por grupos. Cada jugador tiene nombre, una o varias posiciones (POR, DEF, MED, ATQ) y se edita su nombre (hasta 25 caracteres). Los equipos se equilibran por posiciones (en cada equipo va a la portería quien tenga la posición POR). En Partido, quien organiza puede **Mezclar equipos** (🔀): cada pulsación da otro reparto igual de equilibrado por posiciones, y el mismo lo ven todos; con **Rehacer equipos** vuelve al mejor reparto (los dos deshacen los retoques a mano, y piden confirmación si los hay).
 
-### 📋 Asistencia (solo quien organiza)
-Al pie de la pestaña Jugadores hay un ranking de asistencia: a cuántos partidos del historial ha ido cada jugador, el porcentaje, una barra, los puntos de los últimos 6 partidos y la fecha de la última vez. Se puede ver sobre todo el historial o solo sobre los últimos 10 partidos. Los demás no la ven.
+### 📋 Asistencia
+En la sección Asistencia de Jugadores (en pantalla ancha, al pie) hay un ranking de asistencia: a cuántos partidos del historial ha ido cada jugador, el porcentaje, una barra, los puntos de los últimos 6 partidos y la fecha de la última vez. Quien organiza puede verlo sobre todo el historial o solo sobre los últimos 10 partidos; los demás lo ven sobre todo el historial y sin la etiqueta de wildcard.
 
 ### 🏆 Historial y estadísticas
-Encima de la lista, un **calendario**: primero el año con sus 12 meses y el número de partidos de cada uno; al tocar un mes se ve ese mes (al pasar el ratón o enfocar un día sale su detalle: resultado y goleadores) marca los días con partido (blanco si gana Blanco, oscuro si gana Oscuro, dorado si empatan, discontinuo si falta el resultado); se cambia de mes con las flechas y al tocar un día se va a su tarjeta.
+En la sección **Calendario** (en pantalla ancha, a la izquierda de la lista de partidos): primero el año con sus 12 meses y el número de partidos de cada uno; al tocar un mes se ve ese mes (al pasar el ratón o enfocar un día sale su detalle: resultado y goleadores) marca los días con partido (blanco si gana Blanco, oscuro si gana Oscuro, dorado si empatan, discontinuo si falta el resultado); se cambia de mes con las flechas y al tocar un día se va a su tarjeta.
 
 
 En el historial, cada partido sale plegado con la fecha y el resultado (el que aún no tiene resultado, abierto) y se despliega al tocarlo. Quien organiza apunta el resultado y quién marcó cada gol (con **+** y **−** junto a cada goleador para sumarle o quitarle uno). Con **Cargar en la pizarra** recupera la alineación de un partido: sus jugadores pasan a ser los apuntados, con la misma colocación y formato (los que ya no están en la plantilla se quedan fuera). La pestaña de estadísticas muestra goleadores (con sus partidos jugados; a igualdad de goles, va antes quien ha jugado menos partidos), partidos jugados y partidos ganados, empatados y perdidos de cada jugador. Los datos no mienten. Con **Compartir** mandas, en texto por WhatsApp o como imagen, solo la tabla de goleadores o **las 3 clasificaciones** (goleadores, partidos jugados y ganados, empatados y perdidos) en una misma imagen; la elección se recuerda. Con **Fichas** eliges (con un check) a los jugadores que quieras y se crea una imagen con las estadísticas de cada uno: partidos, goles y media por partido, victorias, puesto de goleador, hat-tricks y ganados, empatados y perdidos. Solo lleva datos públicos (nunca la asistencia); si hay varios jugadores se mandan todas juntas desde el menú de compartir del móvil o se descargan una a una.
@@ -43,14 +43,6 @@ En el historial, cada partido sale plegado con la fecha y el resultado (el que a
 ### 🛡️ Admin
 
 La última pestaña junta **Ajustes** y **Pagos**, con un selector arriba. Quien solo ve tiene ahí únicamente los ajustes (entrar y la versión).
-
-#### 💶 Pagos
-
-Solo para quien organiza (ni se ve ni se descarga para los demás). Por cada partido del historial, la pista (20 € por defecto, se cambia en cada partido) se reparte entre todos los que jugaron, banquillo incluido, y tocas a cada uno cuando te paga (o **Han pagado todos**). Arriba sale lo que queda por cobrar, y **Quién falta** manda por WhatsApp (o copia) la lista de quién debe cada partido, con lo que le toca y el total de cada uno. Los partidos ya cobrados se quedan plegados.
-
-### 🎬 Rewind del año
-
-En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias a pantalla completa, al estilo de los resúmenes anuales de las apps de música, con el aspecto de la app (sus verdes, texto crema y acento menta, las franjas diagonales, etiquetas y tarjetas redondeadas), líneas de campo y letra enorme y estrecha. Al pasar de historia, el color nuevo sube desde abajo y las letras del título suben una a una. Pasan solas cada pocos segundos (con la barra de arriba llenándose); se pueden pasar deslizando hacia arriba (y hacia abajo para volver) o tocando a la derecha (y a la izquierda), y se congelan manteniendo el dedo pulsado. Las cifras suben desde cero, y con «reducir movimiento» activado en el móvil no hay avance automático ni animaciones. Lleva los números del año, el duelo Blanco contra Oscuro, premios (pichichi, el fijo, el amuleto, la racha, la pareja letal, enemigos íntimos, la mayor goleada, el partido más loco y los hat-tricks), **la carrera del pichichi** (partido a partido, empezando con la lista vacía y 3 segundos por partido: primero suman los que ya estaban y después entran los que marcan por primera vez), **la plantilla del año** (un cromo para cada uno que haya jugado al menos 4 partidos, con un mote distinto, el porqué del mote y sus números), **las estadísticas del año** (los tres primeros en partidos, goles y victorias) y un **resumen del año** en una sola imagen. Cada historia se comparte como imagen vertical. Solo lo ve quien organiza hasta que pulsa **Publicar para todos**; entonces aparece en Estadísticas para el grupo, y es el mismo para todos.
 
 #### ⚙️ Ajustes
 
@@ -64,6 +56,14 @@ Cada ajuste es una tarjeta plegable: cerrada se ve su nombre y su valor (el nomb
 - **Versión**: al final de la pestaña, con un botón para buscar actualizaciones.
 
 ---
+
+#### 💶 Pagos
+
+Solo para quien organiza (ni se ve ni se descarga para los demás). Por cada partido del historial, la pista (20 € por defecto, se cambia en cada partido) se reparte entre todos los que jugaron, banquillo incluido, y tocas a cada uno cuando te paga (o **Han pagado todos**). Arriba sale lo que queda por cobrar, y **Quién falta** manda por WhatsApp (o copia) la lista de quién debe cada partido, con lo que le toca y el total de cada uno. Los partidos ya cobrados se quedan plegados.
+
+### 🎬 Rewind del año
+
+En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias a pantalla completa, al estilo de los resúmenes anuales de las apps de música, con el aspecto de la app (sus verdes, texto crema y acento menta, las franjas diagonales, etiquetas y tarjetas redondeadas), líneas de campo y letra enorme y estrecha. Al pasar de historia, el color nuevo sube desde abajo y las letras del título suben una a una. Pasan solas cada pocos segundos (con la barra de arriba llenándose); se pueden pasar deslizando hacia arriba (y hacia abajo para volver) o tocando a la derecha (y a la izquierda), y se congelan manteniendo el dedo pulsado. Las cifras suben desde cero, y con «reducir movimiento» activado en el móvil no hay avance automático ni animaciones. Lleva los números del año, el duelo Blanco contra Oscuro, premios (pichichi, el fijo, el amuleto, la racha, la pareja letal, enemigos íntimos, la mayor goleada, el partido más loco y los hat-tricks), **la carrera del pichichi** (partido a partido, empezando con la lista vacía y 3 segundos por partido: primero suman los que ya estaban y después entran los que marcan por primera vez), **la plantilla del año** (un cromo para cada uno que haya jugado al menos 4 partidos, con un mote distinto, el porqué del mote y sus números), **las estadísticas del año** (los tres primeros en partidos, goles y victorias) y un **resumen del año** en una sola imagen. Cada historia se comparte como imagen vertical. Solo lo ve quien organiza hasta que pulsa **Publicar para todos**; entonces aparece en Estadísticas para el grupo, y es el mismo para todos.
 
 ## Saltar al campo
 

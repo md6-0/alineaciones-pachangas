@@ -1,4 +1,4 @@
-/* Pestaña Pagos: lo que queda por cobrar y una tarjeta plegable por partido con quién ha pagado. */
+/* Admin → Pagos: lo que queda por cobrar y una tarjeta plegable por partido con quién ha pagado. */
 
 /* Resumen y Quién falta en la misma fila */
 .paybar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
