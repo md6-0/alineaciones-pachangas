@@ -5,12 +5,12 @@
 
 /** Un fondo plano y un color vivo por historia, como las equipaciones: césped, negro estadio, naranja balón, azul noche, papel de programa y rojo derbi.
     fg: texto (RGB); acc: color vivo; on: texto sobre el color vivo. */
-/* Colores de las historias: los de la app (verdes de la carpeta y el fondo, texto crema y acento menta), con una en menta para variar */
+/* Colores de las historias: los verdes de la app (fondo, carpeta y pizarra), con texto crema y acento menta */
 const RW_STYLES = [
   { bg: "#0f2017", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
   { bg: "#284e39", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
   { bg: "#1b3828", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
-  { bg: "#9ad6b0", fg: [16, 34, 27], acc: "#0f2017", on: "#eef3ef" },
+  { bg: "#0f2017", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
   { bg: "#2f5e44", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
   { bg: "#1d3327", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" }];
 const rwStyle = i => RW_STYLES[i % RW_STYLES.length];
