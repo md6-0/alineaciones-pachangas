@@ -3,6 +3,11 @@
 
 .main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px;align-items:start}
 @media (max-width:880px){.main{grid-template-columns:1fr}}
+/* En pantalla ancha, Partido jugado y Compartir van encima de la columna de los equipos */
+@media (min-width:881px){
+  .main{grid-template-areas:"board hctl" "board side";grid-template-rows:auto 1fr;row-gap:18px}
+  .main > .board{grid-area:board}.main > .hctl{grid-area:hctl}.main > .side{grid-area:side}
+}
 
 /* Columna de los equipos: herramientas y los dos equipos, sin caja alrededor */
 .side{display:flex;flex-direction:column;gap:0;min-width:0}
@@ -82,3 +87,12 @@
 .sadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .sadmin .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sadmin .btns .btn{width:100%}
+
+/* En pantalla ancha los botones no se estiran a todo el ancho */
+@media (min-width:761px){
+  .signbox .when{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .signbox .when .reserve{width:auto}
+  .sadmin{grid-template-columns:minmax(0,520px) auto;justify-content:space-between;align-items:center}
+  .sadmin .btns{grid-template-columns:repeat(2,auto)}
+  .sadmin .btns .btn{width:auto}
+}

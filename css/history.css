@@ -103,3 +103,11 @@ button.cd.has:hover{outline:2px solid var(--accent)}
 .cm.has b{color:var(--accent)}
 .cm:hover{outline:2px solid var(--accent)}
 .cback{font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.08em;background:none;border:0;color:var(--accent);cursor:pointer;padding:0 0 8px}
+
+/* En pantalla ancha: el calendario a la izquierda y la lista de partidos a la derecha */
+@media (min-width:761px){
+  #p-hist{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:20px;align-items:start}
+  #p-hist .cal{max-width:none;margin:0;position:sticky;top:16px}
+  .mfoot{grid-template-columns:repeat(2,auto);justify-content:end}
+  .mfoot > *{width:auto}
+}

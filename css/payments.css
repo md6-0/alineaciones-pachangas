@@ -26,3 +26,5 @@
 .pchip.on{background:var(--accent);border-color:var(--accent);color:#16191a}
 .pfoot{display:flex}
 .pfoot .btn{width:100%}
+
+@media (min-width:761px){.pfoot{justify-content:flex-end}.pfoot .btn{width:auto}}

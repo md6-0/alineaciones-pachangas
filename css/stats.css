@@ -44,3 +44,10 @@ table.st{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .fichaopt small{color:var(--faint);font-size:.74rem;white-space:nowrap}
 .fichaact{display:flex;justify-content:flex-end;gap:8px}
 .fichaact .btn:disabled{opacity:.45;cursor:default}
+
+/* En pantalla ancha, el Rewind de quien organiza va después de las tablas (quien solo ve lo sigue teniendo arriba) */
+@media (min-width:761px){
+  #p-stats{display:flex;flex-direction:column}
+  #rwbox[data-subsec]{order:2;margin-top:28px}
+  #rwbox .rwadmin{max-width:560px}
+}

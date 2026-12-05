@@ -69,3 +69,6 @@
 @media (max-width:520px){
   .attrow{row-gap:6px}
 }
+
+/* En pantalla ancha, Añadir jugador no ocupa todo el ancho */
+@media (min-width:761px){.ptools{grid-template-columns:auto;justify-content:start}#addopen{min-width:240px}}

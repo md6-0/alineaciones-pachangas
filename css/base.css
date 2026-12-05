@@ -145,7 +145,6 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
   [data-sub=pj] [data-subsec]:not([data-subsec~=pj]),[data-sub=gep] [data-subsec]:not([data-subsec~=gep]),
   [data-sub=rw] [data-subsec]:not([data-subsec~=rw]),[data-sub=apunt] [data-subsec]:not([data-subsec~=apunt]),
   [data-sub=ali] [data-subsec]:not([data-subsec~=ali]){display:none}
-  #p-alin .hctl{margin-bottom:16px}
 }
 
 /* Admin (Pagos y Ajustes): el selector se ve también en pantalla ancha; quien no organiza solo tiene Ajustes, sin selector */

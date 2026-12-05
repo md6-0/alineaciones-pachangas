@@ -37,3 +37,9 @@
   .optrow .btn{padding:5px 11px;font-size:.8rem}
   .datepick input,.textopt{font-size:.85rem}
 }
+
+/* En pantalla ancha, los botones de cada fila a su tamaño, a la derecha del texto */
+@media (min-width:761px){
+  .optrow > .btn{width:auto;min-width:200px}
+  .optrow .btns{width:auto;grid-template-columns:repeat(2,minmax(180px,auto))}
+}
