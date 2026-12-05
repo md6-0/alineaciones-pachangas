@@ -5,13 +5,14 @@
 
 /** Un fondo plano y un color vivo por historia, como las equipaciones: césped, negro estadio, naranja balón, azul noche, papel de programa y rojo derbi.
     fg: texto (RGB); acc: color vivo; on: texto sobre el color vivo. */
+/* Colores de las historias: los de la app (verdes de la carpeta y el fondo, texto crema y acento menta), con una en menta para variar */
 const RW_STYLES = [
-  { bg: "#5fae85", fg: [10, 36, 24], acc: "#fff0a0", on: "#0a2418" },
-  { bg: "#8f82d6", fg: [28, 20, 62], acc: "#fff0a0", on: "#1c143e" },
-  { bg: "#ff9a66", fg: [52, 20, 6], acc: "#fff7ea", on: "#341406" },
-  { bg: "#5b8fd9", fg: [10, 28, 70], acc: "#ffe38c", on: "#0a1c46" },
-  { bg: "#ece3cc", fg: [24, 34, 28], acc: "#5fae85", on: "#0a2418" },
-  { bg: "#ee6f84", fg: [70, 12, 28], acc: "#fff0a0", on: "#460c1c" }];
+  { bg: "#0f2017", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
+  { bg: "#284e39", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
+  { bg: "#1b3828", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
+  { bg: "#9ad6b0", fg: [16, 34, 27], acc: "#0f2017", on: "#eef3ef" },
+  { bg: "#2f5e44", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" },
+  { bg: "#1d3327", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" }];
 const rwStyle = i => RW_STYLES[i % RW_STYLES.length];
 const rwAl = (st, a) => `rgba(${st.fg[0]},${st.fg[1]},${st.fg[2]},${a})`;
 const rwFiesta = c => c.kind === "intro" || c.kind === "outro" || c.kind === "summary" || c.emoji === "🥇";
@@ -245,34 +246,34 @@ function rwFit(c, text, weight, from, min, max, cond) {
   while (z > min && c.measureText(text).width > max) { z -= 2; rwFont(c, `${weight} ${z}px`, cond); }
   return z;
 }
-/** Etiqueta inclinada, como los rótulos de las retransmisiones; devuelve su ancho. */
+/** Etiqueta menta como las pestañas de las tarjetas de la app; devuelve su ancho. */
 function rwTag(c, st, text, x, y, size = 34) {
-  rwFont(c, `800 ${size}px`, true); if ("letterSpacing" in c) c.letterSpacing = `${Math.round(size * .14)}px`;
+  rwFont(c, `700 ${size}px`, false); if ("letterSpacing" in c) c.letterSpacing = `${Math.round(size * .1)}px`;
   const t = text.toUpperCase(), w = Math.min(920, c.measureText(t).width + 56), h = Math.round(size * 1.7);
-  c.save(); c.translate(x, y); c.transform(1, 0, -.2, 1, 0, 0);
-  c.fillStyle = st.acc; c.fillRect(0, -h, w, h);
+  c.save(); c.translate(x, y);
+  c.fillStyle = st.acc; roundRect(c, 0, -h, w, h, 22); c.fill();
   c.fillStyle = st.on; c.textAlign = "left"; c.fillText(fitText(c, t, w - 44), 24, -h * .3); c.restore();
   if ("letterSpacing" in c) c.letterSpacing = "0px";
   return w;
 }
 
-/** Fondo de las imágenes: color plano, franjas de césped, grano, líneas de campo, el número de camiseta gigante y, en las de fiesta, confeti. */
+/** Fondo de las imágenes: color plano, las franjas diagonales de arriba (como en la app), líneas de campo y, en las de fiesta, confeti. */
 function rwBackdrop(c, W, H, i, fiesta) {
   const st = rwStyle(i), al = a => rwAl(st, a);
   let n = 11 + i * 17; const rnd = () => (n = n * 16807 % 2147483647) / 2147483647;
   c.fillStyle = st.bg; c.fillRect(0, 0, W, H);
-  c.fillStyle = al(.05); for (let x = 0; x < W; x += 208) c.fillRect(x, 0, 104, H);   // franjas de césped
-  c.fillStyle = "rgba(0,0,0,.07)"; for (let k = 0; k < 5200; k++) c.fillRect(rnd() * W, rnd() * H, 2 + rnd() * 2, 2 + rnd() * 2);   // grano
-  c.save(); c.textAlign = "right"; c.strokeStyle = al(.14); c.lineWidth = 7; rwFont(c, "800 1250px", true);
-  c.strokeText(String(i + 1).padStart(2, "0"), W + 30, H - 140); c.restore();   // número de camiseta
-  c.strokeStyle = al(.16); c.lineWidth = 6;   // el campo
+  c.save(); const fade = c.createLinearGradient(0, 0, 0, 640); fade.addColorStop(0, al(.06)); fade.addColorStop(1, al(0));
+  c.fillStyle = fade; c.beginPath();   // franjas diagonales que se desvanecen hacia abajo
+  for (let x = -700; x < W + 700; x += 150) { c.moveTo(x, 0); c.lineTo(x + 72, 0); c.lineTo(x + 72 - 640, 640); c.lineTo(x - 640, 640); }
+  c.fill(); c.restore();
+  c.strokeStyle = al(.1); c.lineWidth = 6;   // el campo
   c.strokeRect(50, 50, W - 100, H - 100);
   c.beginPath(); c.moveTo(50, H / 2); c.lineTo(W - 50, H / 2); c.stroke();
   c.beginPath(); c.arc(W / 2, H / 2, 260, 0, Math.PI * 2); c.stroke();
   c.strokeRect(W / 2 - 330, 50, 660, 250); c.strokeRect(W / 2 - 330, H - 300, 660, 250);
   if (fiesta) {
     for (let k = 0; k < 40; k++) {
-      c.save(); c.translate(rnd() * W, rnd() * H * .9); c.rotate(rnd() * 6.28); c.fillStyle = k % 2 ? st.acc : al(.9);
+      c.save(); c.translate(rnd() * W, rnd() * H * .9); c.rotate(rnd() * 6.28); c.fillStyle = [st.acc, al(.9), "#eef3ef"][k % 3];
       const z = 14 + rnd() * 14; c.fillRect(-z / 2, -z / 2, z, z); c.restore();
     }
   }
@@ -286,14 +287,12 @@ function drawRewindCard(card, i) {
   const X = 90;
   let y;
   const panel = (x, py, w, h, r = 8, hot = false) => {   // cajas planas con borde, como las de un marcador
-    c.fillStyle = hot ? acc : al(.1); roundRect(c, x, py, w, h, r); c.fill();
-    c.strokeStyle = hot ? acc : al(.38); c.lineWidth = 3; c.stroke(); c.fillStyle = hot ? st.on : fg;
+    c.fillStyle = hot ? acc : "rgba(0,0,0,.2)"; roundRect(c, x, py, w, h, Math.max(r, 28)); c.fill(); c.fillStyle = hot ? st.on : fg;
   };
   if (card.kind === "squad") {
     rwTag(c, st, card.kicker, X, 270); y = 360;
     card.cromos.forEach(k => {
       panel(X, y, W - 180, 300);
-      c.fillStyle = acc; c.fillRect(X, y, 16, 300);
       c.fillStyle = fg; rwFont(c, "800 78px", true); c.fillText(fitText(c, k.name.toUpperCase(), W - 300), X + 56, y + 108);
       c.fillStyle = acc; rwFont(c, "700 42px", false); c.fillText(fitText(c, k.nick, W - 300), X + 56, y + 175);
       c.fillStyle = al(.8); rwFont(c, "500 34px", false); c.fillText(fitText(c, k.stats, W - 300), X + 56, y + 240);
@@ -367,27 +366,28 @@ function drawRewindCard(card, i) {
   } else {
     // Historia de premio: pegatina con el emoji, rótulo, título gigante y el dato en una caja de color
     const cy = 640;
-    c.save(); c.translate(X + 120, cy); c.rotate(-.14);
-    c.fillStyle = acc; c.beginPath(); c.arc(0, 0, 120, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = st.bg; c.lineWidth = 8; c.beginPath(); c.arc(0, 0, 136, 0, Math.PI * 2); c.stroke();
-    c.strokeStyle = acc; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 144, 0, Math.PI * 2); c.stroke();
+    c.save(); c.translate(X + 120, cy);
+    c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.arc(0, 0, 130, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = acc; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 130, 0, Math.PI * 2); c.stroke();
     c.textAlign = "center"; c.fillStyle = fg; rwFont(c, "150px", false); c.fillText(card.emoji, 0, 52); c.restore();
     c.textAlign = "left"; rwTag(c, st, card.kicker, X, 920);
-    const len = card.title.length, ts = len <= 10 ? 300 : len <= 18 ? 220 : len <= 28 ? 160 : len <= 56 ? 118 : 90;
-    c.fillStyle = fg; rwFont(c, `800 ${ts}px`, true); y = wrapLeft(c, card.title.toUpperCase(), X, 1010 + ts * .8, W - 180, Math.round(ts * .9));
+    const len = card.title.length; let ts = len <= 10 ? 300 : len <= 18 ? 220 : len <= 28 ? 160 : len <= 56 ? 118 : 90;
+    const words = card.title.toUpperCase().split(" ");   // que la palabra más larga quepa en una línea
+    rwFont(c, `800 ${ts}px`, true);
+    while (ts > 70 && Math.max(...words.map(w => c.measureText(w).width)) > W - 180) { ts -= 10; rwFont(c, `800 ${ts}px`, true); }
+    c.fillStyle = fg; y = wrapLeft(c, card.title.toUpperCase(), X, 1010 + ts * .8, W - 180, Math.round(ts * .9));
     if (card.big) {
       const t = card.big.toUpperCase(); rwFont(c, "800 100px", true);
       if (c.measureText(t).width <= W - 300) {
         const bh = 130, bw = c.measureText(t).width + 70, by = y + 20;
-        c.save(); c.translate(X, by); c.transform(1, 0, -.18, 1, 0, 0);
-        c.fillStyle = al(.28); c.fillRect(12, 12, bw, bh); c.fillStyle = acc; c.fillRect(0, 0, bw, bh);
+        c.save(); c.translate(X, by);
+        c.fillStyle = acc; roundRect(c, 0, 0, bw, bh, 30); c.fill();
         c.fillStyle = st.on; c.fillText(t, 36, 102); c.restore();
         y = by + bh;
       } else { c.fillStyle = acc; rwFont(c, "800 76px", true); y = wrapLeft(c, t, X, y + 90, W - 180, 84); c.fillStyle = fg; }
     }
-    if (card.lines.length) { rwFont(c, "700 44px", false); y += 50; card.lines.forEach(l => { c.fillStyle = acc; c.fillRect(X, y - 36, 10, 46); c.fillStyle = fg; y = wrapLeft(c, l, X + 30, y, W - 220, 56) + 10; }); }
+    if (card.lines.length) { rwFont(c, "700 44px", false); y += 50; card.lines.forEach(l => { c.fillStyle = acc; roundRect(c, X, y - 36, 10, 46, 5); c.fill(); c.fillStyle = fg; y = wrapLeft(c, l, X + 30, y, W - 220, 56) + 10; }); }
   }
-  c.fillStyle = acc; c.fillRect(0, H - 64, W, 14);
   c.fillStyle = al(.85); c.textAlign = "left"; rwFont(c, "800 32px", true); if ("letterSpacing" in c) c.letterSpacing = "4px";
   c.fillText(fitText(c, `PACHANGA REWIND ${rw ? rw.year : ""} · ${groupName().toUpperCase()}`, W - 180), X, H - 100);
   if ("letterSpacing" in c) c.letterSpacing = "0px";
