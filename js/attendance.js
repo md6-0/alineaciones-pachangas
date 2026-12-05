@@ -23,13 +23,15 @@ function computeAttendance(list, range) {
 function renderAttendance() {
   const box = $("#attend");
   if (!box) return;
-  if (!canEdit() || !loaded || !histLoaded || !P.length) { box.innerHTML = ""; return; }
-  if (!matches.length) { box.innerHTML = emptyHTML("La asistencia sale cuando haya partidos en el historial.", "alin", "Ir a Partido"); return; }
-  const { total, rows } = computeAttendance(matches, attRange);
+  if (!loaded || !histLoaded || !P.length) { box.innerHTML = ""; return; }
+  if (!matches.length) { box.innerHTML = canEdit() ? emptyHTML("La asistencia sale cuando haya partidos en el historial.", "alin", "Ir a Partido") : emptyHTML("La asistencia sale cuando haya partidos en el historial."); return; }
+  // Quien organiza elige el periodo; los demás ven la de siempre (todos los partidos)
+  const admin = canEdit(), range = admin ? attRange : "all";
+  const { total, rows } = computeAttendance(matches, range);
   const seg = `<div class="seg" id="attseg" role="group" aria-label="Periodo de la asistencia">
     <button type="button" data-att="all" aria-pressed="${attRange === "all"}">Todo</button><button type="button" data-att="10" aria-pressed="${attRange === "10"}">Últimos 10</button></div>`;
   box.innerHTML = `<section class="plgroup ftab"><h2>Asistencia · ${cnt(total, "partido", "partidos")}</h2>
-    <div class="attbar">${seg}<span class="hint">Solo la ves tú. Los puntos son los últimos ${Math.min(ATT_DOTS, total)} partidos (el más reciente, a la derecha).</span></div>
+    <div class="attbar">${admin ? seg : ""}<span class="hint">${admin ? "" : "Quién ha venido a más partidos. "}Los puntos son los últimos ${Math.min(ATT_DOTS, total)} partidos (el más reciente, a la derecha).</span></div>
     <div class="attrows">${rows.map(r => `<div class="attrow">
       <span class="attname">${esc(r.name)}${r.wild ? '<small>wildcard</small>' : ""}</span>
       <span class="attmeter" aria-hidden="true"><i style="width:${Math.round(r.pct * 100)}%"></i></span>

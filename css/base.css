@@ -124,7 +124,6 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
     box-shadow:0 6px 14px -4px rgba(0,0,0,.5)}
   #t-alin .tico svg{width:26px;height:26px;stroke-width:2.1}
   #t-alin[aria-selected="true"] .tico svg{transform:none}
-  .viewer .tabs #t-hist{grid-column:1 / 3}   /* sin Jugadores, Historial ocupa su sitio y Partido sigue en el centro */
   .tico{display:block}
   #t-alin{order:0}
   .tico svg{display:block;width:22px;height:22px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
@@ -149,4 +148,4 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
 #p-adm .subseg{display:flex;width:100%;box-sizing:border-box;margin-bottom:18px}
 #p-adm .subseg button{flex:1 1 0;min-width:0;font-weight:700;font-stretch:85%}
 #p-adm[data-sub=pag] [data-subsec]:not([data-subsec~=pag]),#p-adm[data-sub=opc] [data-subsec]:not([data-subsec~=opc]){display:none}
-.viewer #p-adm .subseg{display:none}
+.viewer #p-adm .subseg,.viewer #p-jug .subseg{display:none}

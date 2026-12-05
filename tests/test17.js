@@ -21,9 +21,10 @@ const { ok, done } = checker();
   ok('puntos de los últimos partidos', (await page.locator('.attrow').first().locator('.attdots i.y').count()) === 3);
   await page.click('[data-att="10"]');
   ok('el rango de 10 se puede elegir', await page.evaluate(() => attRange === '10'));
-  // Quien solo ve no la tiene
+  // Quien solo ve la tiene con todos los partidos, sin elegir periodo
   await page.evaluate(() => { db.cloud = true; db.user = null; renderAttendance(); });
-  ok('quien solo ve no la ve', (await page.locator('#attend .attrow').count()) === 0);
+  ok('quien solo ve la ve, de todos los partidos y sin selector', (await page.locator('#attend .attrow').count()) > 0 && !(await page.locator('#attseg').count())
+    && await page.evaluate(() => /Quién ha venido/.test(document.querySelector('#attend .attbar').textContent)));
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close();
   done();

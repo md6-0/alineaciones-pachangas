@@ -23,7 +23,7 @@ La primera pestaña es el **próximo partido**: arriba, quién va; debajo, cómo
 
 Con el servidor configurado (ver *Para desarrolladores → Servidor*), basta con pasar el enlace de la app:
 
-- **Quien abre el enlace** ve el próximo partido (la lista y la alineación), el historial con resultados y goles, y las estadísticas, sin poder cambiar nada ni compartir; las pestañas Jugadores y Pagos, Compartir y Fichas no aparecen. Para apuntarse, se lo dice a quien organiza.
+- **Quien abre el enlace** ve el próximo partido (la lista y la alineación), el historial con resultados y goles, y las estadísticas, sin poder cambiar nada ni compartir. En Jugadores ve la lista de todos ordenada por asistencia a los partidos; Pagos, Compartir y Fichas no le aparecen. Para apuntarse, se lo dice a quien organiza.
 - **Quien organiza entra en Admin → Ajustes → Administrar** con su correo y contraseña, y entonces lo cambia todo. Lo que guarda llega al momento a todos los demás.
 - **Subir los datos de este dispositivo**: si el móvil de quien organiza tenía datos de antes del servidor, Admin → Ajustes ofrece subirlos (sustituyen a los del servidor).
 

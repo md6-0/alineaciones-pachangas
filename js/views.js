@@ -5,7 +5,7 @@
 
 const TABS = ["alin", "jug", "hist", "stats", "adm"];
 const TITLES = { jug: "Jugadores", hist: "Historial", stats: "Estadísticas", adm: "Admin" };
-const EDIT_TABS = ["jug"];   // pestañas solo para quien edita
+const EDIT_TABS = [];   // pestañas solo para quien edita (ahora todas se ven; lo de editar va dentro)
 
 /** Muestra la pestaña de st.tab y pone su título. */
 function showTab() {
@@ -35,7 +35,7 @@ $(".tabs").addEventListener("click", e => {
 /* Subsecciones de Jugadores, Historial, Estadísticas y Admin. Un selector arriba de la pestaña enseña una parte cada vez
    (los elementos llevan data-subsec con las subsecciones en las que salen). En pantalla ancha se ve todo, salvo en Admin. */
 const SUBS = { jug: ["fijos", "wild", "asis"], hist: ["lista", "cal"], stats: ["goles", "pj", "gep", "rw"], adm: ["pag", "opc"] };
-const ADMIN_SUBS = ["rw", "pag"];   // solo para quien organiza
+const ADMIN_SUBS = ["rw", "pag", "fijos", "wild"];   // solo para quien organiza
 const subOk = s => canEdit() || !ADMIN_SUBS.includes(s);
 const subOf = tab => { const s = (st.sub || {})[tab]; return SUBS[tab].includes(s) && subOk(s) ? s : SUBS[tab].find(subOk); };
 function paintSubs() {
