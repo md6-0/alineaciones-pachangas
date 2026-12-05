@@ -64,7 +64,11 @@ function checker() {
   return { ok, done };
 }
 
-const tab = (page, id) => page.click('#t-' + id);
+/** Abre una pestaña. En Historial, además despliega todas las tarjetas de partido (cerradas solo se ve fecha y resultado). */
+async function tab(page, id) {
+  await page.click('#t-' + id);
+  if (id === 'hist') for (const sm of await page.locator('#hlist details.match:not([open]) > summary').all()) await sm.click();
+}
 const toastText = async page => (await page.locator('#toast').isVisible()) ? page.innerText('#toast') : '';
 
 module.exports = { ROOT, serve, open, useFakeCloud, checker, tab, toastText };

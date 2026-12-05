@@ -1,10 +1,18 @@
 /* Pestaña Historial: una tarjeta por partido con el resultado, los dos equipos y los goles. */
 
 .hlist{display:flex;flex-direction:column;gap:14px}
-.match{background:var(--surface);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
-.mhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.mdate{margin:0;font-weight:800;font-stretch:78%;font-size:1.35rem;text-transform:uppercase;letter-spacing:.01em}
-.msub{margin:2px 0 0;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Cada partido, plegable: cerrado se ve la fecha y el resultado; al tocarlo, el resto */
+.match{background:var(--surface);border-radius:12px}
+.msum{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none}
+.msum::-webkit-details-marker{display:none}
+.msum::after{content:"";flex:none;width:8px;height:8px;margin-left:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.match[open] > .msum::after{transform:translateY(2px) rotate(-135deg)}
+.mdate{flex:1;min-width:0;font-weight:800;font-stretch:78%;font-size:1.15rem;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mres{display:flex;align-items:center;gap:8px;flex:none}
+.mres b{font-weight:800;font-stretch:80%;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.mbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px}
+.mhead{display:flex;flex-direction:column;gap:10px}
+.msub{margin:0;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
 /* Cargar en la pizarra y Borrar partido, a partes iguales */
 .mfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
 .mfoot > *{width:100%;min-height:42px}
@@ -47,8 +55,8 @@
 .gadd button{min-height:42px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:10px;padding:0 14px;font-size:.82rem;font-weight:700;font-stretch:85%;white-space:nowrap}
 
 @media (max-width:520px){
-  .match{padding:14px}
-  .mhead{gap:8px}
+  .msum{padding:12px 14px}.mbody{padding:0 14px 14px}
+  .mres .res{padding:3px 8px;font-size:.64rem}
 }
 .score .sval{display:inline-block;min-width:1.6em;text-align:center;font-size:1.1rem;font-variant-numeric:tabular-nums}
 

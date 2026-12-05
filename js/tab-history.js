@@ -26,6 +26,9 @@ function mteamHTML(m, team) {
   return `<div class="mteam ${team}"><h3><span class="l"><span class="sw ${team}"></span>${TEAMS[team]}</span></h3>${lines || '<p class="hint">Sin jugadores</p>'}${goalsHTML(m, team, list)}</div>`;
 }
 
+/** Tarjetas abiertas o cerradas a mano (id → true/false), para que no cambien al repintar. */
+const histOpen = {};
+
 function matchHTML(m) {
   const sc = m.score || {}, w = sc.W, d = sc.D, res = matchResult(m);
   const f = m.formation || {}, mode = esc(m.mode || "7");
@@ -33,14 +36,22 @@ function matchHTML(m) {
   const goalsInput = (team, v, label) => canEdit()
     ? `<input type="number" inputmode="numeric" min="0" max="99" data-s="${team}" value="${typeof v === "number" ? v : ""}" aria-label="Goles del ${label}">`
     : `<b class="sval">${typeof v === "number" ? v : "–"}</b>`;
-  return `<article class="match" data-id="${esc(m.id)}">
+  // Plegada: fecha y resultado. Abierta: marcador editable, equipos, goles y acciones
+  if (!(m.id in histOpen)) histOpen[m.id] = !res;   // la primera vez: sin resultado (el recién jugado), abierta; luego, como se quedó
+  const open = histOpen[m.id];
+  const num = v => typeof v === "number" ? v : "–";
+  return `<details class="match" data-id="${esc(m.id)}"${open ? " open" : ""}>
+      <summary class="msum"><span class="mdate" title="${esc(fmtDate(m.date || m.id))}">${esc(fmtDateShort(m.date || m.id))}</span>
+        <span class="mres"><b>${num(w)} – ${num(d)}</b>${res ? RESULT[res] : '<span class="res">Sin resultado</span>'}</span></summary>
+      <div class="mbody">
       <div class="mhead">
-        <div><p class="mdate">${esc(fmtDate(m.date || m.id))}</p><p class="msub">${mode} vs ${mode} · Blanco ${esc(f.W || "—")} · Oscuro ${esc(f.D || "—")}</p></div>
-        <div class="score">Blanco ${goalsInput("W", w, "Equipo Blanco")}<span class="dash">–</span>${goalsInput("D", d, "Equipo Oscuro")} Oscuro ${res ? RESULT[res] : '<span class="res">Sin resultado</span>'}</div>
+        <p class="msub">${mode} vs ${mode} · Blanco ${esc(f.W || "—")} · Oscuro ${esc(f.D || "—")}</p>
+        <div class="score">Blanco ${goalsInput("W", w, "Equipo Blanco")}<span class="dash">–</span>${goalsInput("D", d, "Equipo Oscuro")} Oscuro</div>
       </div>
       <div class="mteams">${mteamHTML(m, "W")}${mteamHTML(m, "D")}</div>
       <div class="mfoot edit-only"><button type="button" class="btn ghost" data-mload>Cargar en la pizarra</button><button type="button" class="del" data-mdel>Borrar partido</button></div>
-    </article>`;
+      </div>
+    </details>`;
 }
 
 /* ---------- Calendario: un mes con los días de partido marcados (toca uno para ir a su tarjeta) ---------- */
@@ -160,10 +171,13 @@ $("#cal").addEventListener("click", e => {
   const m = matches.find(x => matchDate(x) === day.dataset.cday); if (!m) return;
   const card = hlist.querySelector(`.match[data-id="${CSS.escape(m.id)}"]`); if (!card) return;
   setSub("hist", "lista");   // en el móvil, el calendario y la lista son subsecciones distintas
+  card.open = histOpen[m.id] = true;
   card.scrollIntoView({ behavior: "smooth", block: "start" });
   card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
 });
 hlist.addEventListener("click", e => {
+  const sm = e.target.closest("summary.msum");
+  if (sm) { const d = sm.parentElement; histOpen[d.dataset.id] = !d.open; return; }   // recordar lo que se abre o cierra a mano
   const ga = e.target.closest("[data-gadd]"), gd = e.target.closest("[data-gdel]"), gi = e.target.closest("[data-ginc]");
   if (gi) {
     const box = gi.closest(".goals");

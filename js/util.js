@@ -33,6 +33,8 @@ const todayIso = () => isoDate(new Date());
 const fromIso = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d, 12); };
 /** «Jueves 5 nov 2026». */
 const fmtDate = iso => { const dt = fromIso(iso); return `${WEEKDAYS[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`; };
+/** «Jue 5 nov 2026», para donde falta sitio. */
+const fmtDateShort = iso => { const dt = fromIso(iso); return `${WEEKDAYS[dt.getDay()].slice(0, 3)} ${dt.getDate()} ${MONTHS[dt.getMonth()]} ${dt.getFullYear()}`; };
 
 /* ---------- Archivos ---------- */
 
