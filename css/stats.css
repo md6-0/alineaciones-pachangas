@@ -23,7 +23,6 @@ table.st{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 /* Más aire en el móvil: la carpeta deja solo 12 px a los lados; aquí se le suman 6 para que las tarjetas no queden pegadas al borde */
 .stats-note{padding:0 4px 4px;margin-top:16px}
 @media (max-width:520px){
-  #p-stats{padding:18px 18px 18px}
   .scard{padding:18px 16px}
   .st th,.st td{padding-left:8px;padding-right:8px}
 }

@@ -1,6 +1,5 @@
 /* Pestaña Jugadores: herramientas de arriba y la tabla editable. */
 
-#p-jug{padding:14px}
 
 .pcol{display:flex;flex-direction:column;gap:14px}
 /* Arriba: el recuento; debajo, nombre y lista en una fila y Añadir a lo ancho */

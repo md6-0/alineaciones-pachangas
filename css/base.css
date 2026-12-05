@@ -104,7 +104,7 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
 .tab .ts,.tico{display:none}
 #t-alin{order:-1}   /* en pantalla ancha, Partido es la primera carpeta; en el móvil va en el centro del menú */
 .folder{background:var(--folder);border:0;border-radius:0 14px 14px 14px;padding:20px}
-@media (max-width:520px){.folder{padding:12px}}
+@media (max-width:520px){.folder{padding:16px}}   /* el mismo margen interior en todas las pantallas */
 
 /* En el móvil, menú inferior: una píldora flotante con icono y nombre («Estadísticas» se acorta a «Stats») */
 @media (max-width:760px){
@@ -136,6 +136,7 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
 .subseg{display:none}
 @media (max-width:760px){
   .subseg{display:flex;width:100%;box-sizing:border-box;margin-bottom:18px}
+  .pcol > .subseg{margin-bottom:4px}   /* la columna ya separa 14 px */
   .subseg button{flex:1 1 0;min-width:0;font-weight:700;font-stretch:85%}
   [data-sub=fijos] [data-subsec]:not([data-subsec~=fijos]),[data-sub=wild] [data-subsec]:not([data-subsec~=wild]),
   [data-sub=asis] [data-subsec]:not([data-subsec~=asis]),[data-sub=lista] [data-subsec]:not([data-subsec~=lista]),
@@ -149,3 +150,4 @@ select,.textopt,.datepick input,.addrow input,.addrow select,.sadd select,.rwadm
 #p-adm .subseg button{flex:1 1 0;min-width:0;font-weight:700;font-stretch:85%}
 #p-adm[data-sub=pag] [data-subsec]:not([data-subsec~=pag]),#p-adm[data-sub=opc] [data-subsec]:not([data-subsec~=opc]){display:none}
 .viewer #p-adm .subseg,.viewer #p-jug .subseg{display:none}
+#p-opc{margin-top:-18px}   /* la primera fila ya trae 18 px arriba: así, tras el selector, el mismo hueco que en las demás pantallas */
