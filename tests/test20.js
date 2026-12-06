@@ -38,6 +38,13 @@ const matches = {
     return [off, on];
   });
   ok('carrera: quien vino a un partido sale, salvo con el interruptor', fran[0] === true && fran[1] === false, JSON.stringify(fran));
+  const fran2 = await page.evaluate(() => {
+    const m = matches.find(x => x.id === '2025-05-05'), keep = m.goals; m.goals = { W: { p1: 2, p5: 9 }, D: { p3: 1 } };
+    const has = () => rewindCards('2025').find(c => c.kind === 'stats').blocks.find(b => b.title === 'Más goles').rows.some(r => r.name.includes('Fran'));
+    const off = has(); settings.statsSkipOnce = true; const on = has(); settings.statsSkipOnce = false; m.goals = keep;
+    return [off, on];
+  });
+  ok('estadísticas del año: igual con el interruptor', fran2[0] === true && fran2[1] === false, JSON.stringify(fran2));
   const sum = cards.find(c => c.kind === 'summary');
   ok('resumen con partidos, goles y jugadores', sum.tiles.slice(0, 3).map(t => t.value).join() === '5,15,6', JSON.stringify(sum.tiles.slice(0, 3)));
   ok('resumen con pichichi y goleada', sum.tiles.some(t => t.label === 'Pichichi' && t.value === 'Bea') && sum.tiles.some(t => t.label === 'La mayor goleada'));

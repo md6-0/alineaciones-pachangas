@@ -148,7 +148,7 @@ function cardHTML(c) {
   if (c.kind === "stats") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwstats">${c.blocks.map(b =>
     `<section class="rwblock"><h3>${esc(b.title)}</h3><ol>${b.rows.map(r => `<li><span>${r.medal}</span><b>${esc(r.name)}</b><em>${esc(r.v)}</em></li>`).join("")}</ol></section>`).join("")}</div>`;
   if (c.kind === "squad") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwsquad">${c.cromos.map(k =>
-    `<div class="cromo"><i aria-hidden="true">${esc([...k.name][0] || "?").toUpperCase()}</i><div><b>${esc(k.name)}</b><span class="nick">${esc(k.nick)}</span>${k.why ? `<span class="why">${esc(k.why)}</span>` : ""}<small>${esc(k.stats)}</small></div></div>`).join("")}</div>`;
+    `<div class="cromo"><i aria-hidden="true">${esc([...k.name][0] || "?").toUpperCase()}</i><div><b>${esc(k.name)}</b>${k.nicks.map(n => `<span class="nick">${esc(n.nick)}</span>${n.why ? `<span class="why">${esc(n.why)}</span>` : ""}`).join("")}<small>${esc(k.stats)}</small></div></div>`).join("")}</div>`;
   if (c.kind === "race") {
     const ids = [...new Set(c.frames.flatMap(f => f.rows.map(r => r.id)))], name = {};
     c.frames.forEach(f => f.rows.forEach(r => { name[r.id] = r.name; }));

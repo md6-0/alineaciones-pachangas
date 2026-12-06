@@ -105,10 +105,13 @@ const MOTES_GENERALES = ["Pieza clave del vestuario", "El alma del tercer tiempo
   "Trabajador incansable", "Fiel escudero del equipo", "Más listo de lo que parece", "Una apuesta segura", "Discreto pero imprescindible",
   "Siempre dispuesto", "Pierna fuerte, corazón mayor", "Entra y cambia el ritmo", "Capitán sin brazalete", "El que ordena el desorden",
   "Veterano del barro", "Aparece y se nota", "Vestuario feliz", "El que nunca se queja del césped", "Sin él no es lo mismo"];
-const WHY_GENERAL = "Mote de vestuario: los de sus números ya tenían dueño";
+/** Motes que dicen lo mismo con otras palabras (goles, victorias, asistencia, derrotas, posición): nadie se lleva dos de la misma familia. */
+const MOTE_FAMILIA = { 0: "gol", 2: "gol", 16: "gol", 3: "gana", 13: "gana", 4: "viene", 9: "viene", 14: "viene", 8: "pierde", 12: "pierde", 10: "pos", 15: "pos", 18: "pos" };
+const NICKS_PER_CROMO = 2;
 
-/** Un mote distinto para cada cromo, con su porqué: se reparten de mayor a menor encaje, y quien se queda sin uno propio recibe un mote general.
-    Si hubiera más jugadores que motes, los últimos repiten el primero de los generales. Devuelve { id: { nick, why } }. */
+/** Dos motes distintos para cada cromo, con su porqué. Se reparten por rondas (primero uno para cada uno, luego el segundo),
+    de mayor a menor encaje, sin repetir mote entre cromos ni familia en el mismo cromo. Si ya no queda uno que le vaya,
+    recibe un mote general, que no lleva porqué (no sale de sus números). Devuelve { id: [{ nick, why }] }. */
 function assignNicks(squad, d) {
   const texts = [...MOTES.map(m => m[0]), ...MOTES_GENERALES], jitter = str => { let h = 0; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) | 0; return (Math.abs(h) % 1000) / 25000; };
   const pairs = [], props = {};
@@ -118,10 +121,17 @@ function assignNicks(squad, d) {
     MOTES_GENERALES.forEach((t, k) => pairs.push([.05 + jitter(r.id + t), i, MOTES.length + k]));   // el repartido «al azar» siempre sale igual
   });
   pairs.sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2]);
-  const mine = {}, used = new Set();
-  const why = (r, k) => k < MOTES.length ? MOTES[k][2](r, props[r.id]) : WHY_GENERAL;
-  pairs.forEach(([, i, k]) => { const r = squad[i]; if (mine[r.id] === undefined && !used.has(k)) { mine[r.id] = { nick: texts[k], why: why(r, k) }; used.add(k); } });
-  squad.forEach(r => { if (mine[r.id] === undefined) mine[r.id] = { nick: MOTES_GENERALES[0], why: WHY_GENERAL }; });
+  const mine = Object.fromEntries(squad.map(r => [r.id, []])), fams = Object.fromEntries(squad.map(r => [r.id, new Set()])), used = new Set();
+  const why = (r, k) => k < MOTES.length ? MOTES[k][2](r, props[r.id]) : "";
+  for (let round = 1; round <= NICKS_PER_CROMO; round++) {
+    pairs.forEach(([, i, k]) => {
+      const r = squad[i], fam = MOTE_FAMILIA[k];
+      if (mine[r.id].length >= round || used.has(k) || (fam && fams[r.id].has(fam))) return;
+      mine[r.id].push({ nick: texts[k], why: why(r, k) }); used.add(k); if (fam) fams[r.id].add(fam);
+    });
+    // Más cromos que motes: se repite un general que ese no tenga
+    squad.forEach(r => { if (mine[r.id].length < round) mine[r.id].push({ nick: MOTES_GENERALES.find(t => !mine[r.id].some(x => x.nick === t)), why: "" }); });
+  }
   return mine;
 }
 
@@ -158,22 +168,24 @@ function rewindCards(year) {
   if (d.crazy && d.crazy.tot >= 8 && d.crazy.m !== (d.biggest && d.biggest.m)) { const m = d.crazy.m; add({ emoji: "🎢", kicker: "El partido más loco", title: `${m.score.W} – ${m.score.D}`, big: date(m) }); }
   if (d.hattricks.length) add({ emoji: "🎩", kicker: "Noches mágicas", title: cnt(d.hattricks.length, "hat-trick", "hat-tricks"), lines: d.hattricks.map(h => `${h.name}: ${h.n} goles · ${fmtDate(h.date)}`) });
 
-  // La plantilla: un cromo para cada uno con al menos REWIND_MIN partidos, hasta 4 por historia (repartidos a partes iguales)
+  // La plantilla: un cromo para cada uno con al menos REWIND_MIN partidos, hasta 3 por historia (repartidos a partes iguales)
   const squad = regular.sort((a, b) => b.apps - a.apps || b.g - a.g || a.name.localeCompare(b.name, "es"));
   const nicks = assignNicks(squad, d);
-  const pages = Math.ceil(squad.length / 4), cut = p => Math.round(p * squad.length / pages);
+  const pages = Math.ceil(squad.length / 3), cut = p => Math.round(p * squad.length / pages);
   for (let p = 0; p < pages; p++) {
     add({ kind: "squad", emoji: "🃏", kicker: `La plantilla del año${pages > 1 ? ` · ${p + 1}/${pages}` : ""}`, title: "",
-      cromos: squad.slice(cut(p), cut(p + 1)).map(r => ({ name: r.name, nick: nicks[r.id].nick, why: nicks[r.id].why,
+      cromos: squad.slice(cut(p), cut(p + 1)).map(r => ({ name: r.name, nicks: nicks[r.id],
         stats: `${cnt(r.apps, "partido", "partidos")} · ${cnt(r.g, "gol", "goles")}${r.pj ? ` · ${r.w}V ${r.d}E ${r.l}D` : ""}` })) });
   }
 
 
-  // Las estadísticas del año: los tres primeros puestos de cada cuenta; en cada puesto salen todos los empatados
+  // Las estadísticas del año: los tres primeros puestos de cada cuenta; en cada puesto salen todos los empatados.
+  // Con el interruptor de Estadísticas, quien solo vino a un partido ese año no entra.
+  const SP = P.filter(r => !statsSkipOnce() || r.apps > 1);
   const top = (title, score, unit) => {
-    const vals = [...new Set(P.map(score).filter(v => v > 0))].sort((a, b) => b - a).slice(0, 3);
+    const vals = [...new Set(SP.map(score).filter(v => v > 0))].sort((a, b) => b - a).slice(0, 3);
     return vals.length ? { title, rows: vals.map((v, i) => ({ medal: ["🥇", "🥈", "🥉"][i],
-      name: joinNames(P.filter(r => score(r) === v).map(r => r.name).sort((a, b) => a.localeCompare(b, "es"))), v: unit(v) })) } : null;
+      name: joinNames(SP.filter(r => score(r) === v).map(r => r.name).sort((a, b) => a.localeCompare(b, "es"))), v: unit(v) })) } : null;
   };
   const blocks = [top("Más partidos", r => r.apps, n => cnt(n, "partido", "partidos")), top("Más goles", r => r.g, n => cnt(n, "gol", "goles")),
     top("Más victorias", r => r.w, n => cnt(n, "victoria", "victorias"))].filter(Boolean);

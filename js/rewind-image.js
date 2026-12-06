@@ -68,13 +68,19 @@ function drawRewindCard(card, i) {
   };
   if (card.kind === "squad") {
     rwTag(c, st, card.kicker, X, 270); y = 330;
-    card.cromos.forEach(k => {
-      panel(X, y, W - 180, 310);
+    // Cada cromo crece con sus líneas (nombre, motes con su porqué y números); el hueco que sobra se reparte entre ellos
+    const LH = { nick: 52, why: 46 }, hOf = k => 96 + k.nicks.reduce((t, n) => t + LH.nick + (n.why ? LH.why : 0), 0) + 74;
+    const hs = card.cromos.map(hOf), gap = Math.min(36, Math.max(18, (1780 - y - hs.reduce((a, b) => a + b, 0)) / Math.max(1, hs.length - 1)));
+    card.cromos.forEach((k, j) => {
+      panel(X, y, W - 180, hs[j]);
       c.fillStyle = fg; rwFont(c, "800 78px", true); c.fillText(fitText(c, k.name.toUpperCase(), W - 300), X + 56, y + 96);
-      c.fillStyle = acc; rwFont(c, "700 42px", false); c.fillText(fitText(c, k.nick, W - 300), X + 56, y + 160);
-      if (k.why) { c.fillStyle = fg; rwFont(c, "italic 500 34px", false); c.fillText(fitText(c, k.why, W - 300), X + 56, y + 212); }
-      c.fillStyle = al(.7); rwFont(c, "500 32px", false); c.fillText(fitText(c, k.stats, W - 300), X + 56, y + 264);
-      y += 335;
+      let ly = y + 96;
+      k.nicks.forEach(n => {
+        ly += LH.nick; c.fillStyle = acc; rwFont(c, "700 42px", false); c.fillText(fitText(c, n.nick, W - 300), X + 56, ly);
+        if (n.why) { ly += LH.why; c.fillStyle = fg; rwFont(c, "italic 500 34px", false); c.fillText(fitText(c, n.why, W - 300), X + 56, ly); }
+      });
+      c.fillStyle = al(.7); rwFont(c, "500 32px", false); c.fillText(fitText(c, k.stats, W - 300), X + 56, ly + 54);
+      y += hs[j] + gap;
     });
   } else if (card.kind === "stats") {
     rwTag(c, st, card.kicker, X, 270);
