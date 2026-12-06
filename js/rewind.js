@@ -52,7 +52,7 @@ function rewindData(year) {
         const pl = team.find(p => p.id === id) || { id, name: nameOf(id) };
         get(pl).g += g[id];
         if (g[id] >= 3) get(pl).hat++;
-        if (g[id] >= 3) hattricks.push({ name: get(pl).name, n: g[id], date: m.date || m.id });
+        if (g[id] >= 3) hattricks.push({ id, name: get(pl).name, n: g[id], date: m.date || m.id });
       });
     });
   });
@@ -156,7 +156,9 @@ function rewindCards(year) {
   if (riv.length) { const r = riv[0]; add({ emoji: "⚔️", kicker: "Enemigos íntimos", title: `${BY[r.a.id] ? BY[r.a.id].n : r.a.name} contra ${BY[r.b.id] ? BY[r.b.id].n : r.b.name}`, big: `${r.n} veces frente a frente` }); }
   if (d.biggest && d.biggest.diff >= 3) { const m = d.biggest.m; add({ emoji: "💥", kicker: "La mayor goleada", title: `${m.score.W} – ${m.score.D}`, big: date(m) }); }
   if (d.crazy && d.crazy.tot >= 8 && d.crazy.m !== (d.biggest && d.biggest.m)) { const m = d.crazy.m; add({ emoji: "🎢", kicker: "El partido más loco", title: `${m.score.W} – ${m.score.D}`, big: date(m) }); }
-  if (d.hattricks.length) add({ emoji: "🎩", kicker: "Noches mágicas", title: cnt(d.hattricks.length, "hat-trick", "hat-tricks"), lines: d.hattricks.map(h => `${h.name}: ${h.n} goles · ${fmtDate(h.date)}`) });
+  // Con el interruptor de Estadísticas, los de quien solo vino a un partido ese año no cuentan
+  const appsOf = Object.fromEntries(P.map(r => [r.id, r.apps])), hats = d.hattricks.filter(h => !statsSkipOnce() || (appsOf[h.id] || 0) > 1);
+  if (hats.length) add({ emoji: "🎩", kicker: "Noches mágicas", title: cnt(hats.length, "hat-trick", "hat-tricks"), lines: hats.map(h => `${h.name}: ${h.n} goles · ${fmtDate(h.date)}`) });
 
   // La plantilla: un cromo para cada uno con al menos REWIND_MIN partidos, hasta 3 por historia (repartidos a partes iguales)
   const squad = regular.sort((a, b) => b.apps - a.apps || b.g - a.g || a.name.localeCompare(b.name, "es"));
