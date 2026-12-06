@@ -29,6 +29,16 @@ const { ok, done } = checker();
   await page.waitForTimeout(200);
   await page.evaluate(() => { db.cloud = true; db.user = null; renderAttendance(); });
   const heads = await page.locator('#attend table.st th').allInnerTexts();
+  // Ajuste: dejar fuera a quien solo vino a un partido (b y c fueron a uno; a, a tres)
+  await page.evaluate(() => { db.cloud = false; applyRole && applyRole(); });
+  await tab(page, 'opc'); await page.locator('label.switch').click(); await page.waitForTimeout(200);
+  ok('el interruptor se guarda en los ajustes del grupo', await page.evaluate(() => settings.statsSkipOnce === true && $('#statsval').textContent === 'Desde 2 partidos'));
+  const st1 = await page.evaluate(() => computeStats(matches).all.map(r => r.name));
+  ok('stats sin quien vino a uno', st1.length === 1 && st1[0] === names[0], st1.join(','));
+  await page.evaluate(() => { db.cloud = true; db.user = null; renderAttendance(); });
+  ok('la tabla de Jugadores tampoco los enseña', (await page.locator('#attend tbody tr').count()) === 1);
+  await page.evaluate(() => { settings.statsSkipOnce = false; renderAttendance(); });
+
   ok('quien solo ve: tabla con PJ, goles y G/E/P, sin asistencia', heads.slice(2).join(' ') === 'PJ Goles G E P' && !(await page.locator('#attend .attrow, #attseg').count()), heads.join('|'));
   const rows = await page.locator('#attend tbody tr').evaluateAll(trs => trs.map(tr => [...tr.cells].map(td => td.textContent.trim())));
   ok('toda la plantilla', rows.length === await page.evaluate(() => P.length));

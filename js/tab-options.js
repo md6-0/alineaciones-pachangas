@@ -69,6 +69,13 @@ function paintOptions() {
 
 /* ---------- Ajustes ---------- */
 
+function paintStatsOpt() { const on = statsSkipOnce(); $("#statsonce").checked = on; $("#statsval").textContent = on ? "Desde 2 partidos" : "Todos"; }
+paintStatsOpt();
+$("#statsonce").addEventListener("change", e => {
+  const saving = setStatsSkipOnce(e.target.checked); paintStatsOpt(); renderStats(); renderAttendance();
+  saving.catch(() => toast("No se pudo guardar el cambio."));
+});
+
 $("#groupname").addEventListener("change", async e => {
   const saving = setGroupName(e.target.value); paintGroup();
   try { await saving; } catch { toast("No se pudo guardar el nombre del grupo."); }

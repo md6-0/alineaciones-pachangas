@@ -49,3 +49,12 @@
   .obody .textopt{width:min(360px,100%)}
   .loginform{grid-template-columns:repeat(2,minmax(0,240px)) auto}
 }
+
+/* Interruptor (casilla con aspecto de toggle) */
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:.92rem;font-weight:600;line-height:1.3}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.sw-track{flex:none;width:44px;height:26px;border-radius:13px;background:var(--bg);border:1px solid var(--line);position:relative;transition:background .15s}
+.sw-track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--faint);transition:transform .15s,background .15s}
+.switch input:checked + .sw-track{background:var(--accent);border-color:var(--accent)}
+.switch input:checked + .sw-track::after{transform:translateX(18px);background:var(--bg)}
+.switch input:focus-visible + .sw-track{outline:2px solid var(--accent);outline-offset:2px}

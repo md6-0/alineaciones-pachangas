@@ -24,10 +24,10 @@ function computeAttendance(list, range) {
    (a igualdad, más goles; luego el nombre). Las mismas cuentas que la pestaña Stats. */
 function squadStatsHTML() {
   const { all, withResult } = computeStats(matches), by = Object.fromEntries(all.map(r => [r.id, r]));
-  const rows = P.map(p => Object.assign({ g: 0, pj: 0, w: 0, d: 0, l: 0 }, by[p.id], { name: p.n }))
+  const rows = P.filter(p => !statsSkipOnce() || by[p.id]).map(p => Object.assign({ g: 0, pj: 0, w: 0, d: 0, l: 0 }, by[p.id], { name: p.n }))
     .sort((a, b) => b.pj - a.pj || b.g - a.g || a.name.localeCompare(b.name, "es"));
   return statCard(`Plantilla · ${cnt(matches.length, "partido", "partidos")}`, rows, r => r.pj, [["PJ", "big c", r => r.pj], ["Goles", "c", r => r.g], ["G", "win c", r => r.w], ["E", "c", r => r.d], ["P", "c", r => r.l]], "", "asis")
-    + `<p class="hint stats-note">PJ y G/E/P cuentan los partidos con resultado apuntado (${withResult} de ${matches.length}). Los goles cuentan siempre.</p>`;
+    + `<p class="hint stats-note">PJ y G/E/P cuentan los partidos con resultado apuntado (${withResult} de ${matches.length}). Los goles cuentan siempre.${statsSkipOnce() ? " No sale quien solo ha venido a un partido." : ""}</p>`;
 }
 
 function renderAttendance() {

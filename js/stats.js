@@ -1,11 +1,11 @@
 "use strict";
 /* Reglas de las estadísticas: goles, partidos jugados y ganados, empatados y perdidos de cada jugador. No tocan la pantalla.
    Partidos y G/E/P cuentan solo los partidos con el resultado de los dos equipos (los suplentes cuentan como jugadores);
-   los goles cuentan siempre. */
+   los goles cuentan siempre. Si el ajuste lo pide, quien solo ha venido a un partido (con resultado o sin él) no sale. */
 
 function computeStats(list) {
   const S = {};
-  const get = (id, name) => S[id] || (S[id] = { id, name, g: 0, pj: 0, w: 0, d: 0, l: 0 });
+  const get = (id, name) => S[id] || (S[id] = { id, name, g: 0, pj: 0, w: 0, d: 0, l: 0, apps: 0 });
   let withResult = 0;
   list.forEach(m => {
     const sc = m.score || {}, has = matchResult(m) !== null;
@@ -13,6 +13,7 @@ function computeStats(list) {
     SIDES.forEach(team => {
       (Array.isArray(m[team]) ? m[team] : []).forEach(pl => {
         const r = get(pl.id, pl.name);
+        r.apps++;
         if (!has) return;
         r.pj++;
         const mine = sc[team], theirs = sc[other(team)];
@@ -23,7 +24,8 @@ function computeStats(list) {
     });
   });
   // El nombre actual si el jugador sigue en la lista; si no, el del partido
-  const rows = Object.values(S).map(r => Object.assign(r, { name: BY[r.id] ? BY[r.id].n : r.name }));
+  const rows = Object.values(S).map(r => Object.assign(r, { name: BY[r.id] ? BY[r.id].n : r.name }))
+    .filter(r => !statsSkipOnce() || r.apps > 1);
   const byName = (a, b) => a.name.localeCompare(b.name);
   return {
     withResult,
