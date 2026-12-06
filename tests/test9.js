@@ -80,7 +80,7 @@ const matches = {
   ok('compartir esta (en el ordenador, se descarga)', dl.suggestedFilename() === 'pachanga-rewind-2025-1.png');
   ok('imagen de la historia de estadísticas', (await page.evaluate(() => { const i = rw.cards.findIndex(c => c.kind === 'stats'); const c = drawRewindCard(rw.cards[i], i); return [c.width, c.height].join('x'); })) === '1080x1920');
   ok('suena la grada al abrir', await page.evaluate(() => !rwSound.muted && document.querySelector('#rwsound').getAttribute('aria-pressed') === 'false'));
-  ok('los audios de la grada y del morse se sirven', await page.evaluate(async () => (await Promise.all(['audio/grada.mp3', 'audio/gol-morse.mp3'].map(u => fetch(u).then(r => r.ok && r.headers.get('content-length') !== '0')))).every(Boolean)));
+  ok('los audios de la grada y del morse se sirven', await page.evaluate(async () => (await Promise.all(['audio/grada.mp3', 'audio/gol-morse.mp3', 'audio/gol-grito.mp3'].map(u => fetch(u).then(r => r.ok && r.headers.get('content-length') !== '0')))).every(Boolean)));
   await page.click('#rwsound');
   ok('el altavoz lo silencia y se recuerda', await page.evaluate(() => rwSound.muted && JSON.parse(localStorage.getItem(PREFS_KEY)).rwMute === true && document.querySelector('#rwsound').getAttribute('aria-pressed') === 'true'));
   ok('silenciar no pasa de historia', await page.evaluate(() => rw && rw.i === 0));

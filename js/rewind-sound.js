@@ -1,11 +1,11 @@
 "use strict";
-/* Sonido del Rewind: ambiente de estadio de fondo, en bucle (audio/grada.mp3), y el clásico morse de gol de la radio en la historia
-   del Pichichi (audio/gol-morse.mp3). Con Web Audio, para que el bucle no tenga corte y la grada baje mientras suena el morse.
+/* Sonido del Rewind: ambiente de estadio de fondo, en bucle (audio/grada.mp3), y en la historia del Pichichi el clásico morse de gol
+   de la radio (audio/gol-morse.mp3) seguido del grito de gol (audio/gol-grito.mp3). Con Web Audio, para que el bucle no tenga corte y la grada baje mientras suena el morse.
    La grada sube un poco en las historias de fiesta y cuando alguien marca en la carrera. Se silencia con el altavoz (se recuerda en
    este dispositivo). Los audios se piden al abrir el Rewind por primera vez y luego quedan en la caché. Lo usa rewind-ui.js. */
 
 const rwSound = (() => {
-  const FILES = { grada: "audio/grada.mp3", morse: "audio/gol-morse.mp3" };
+  const FILES = { grada: "audio/grada.mp3", morse: "audio/gol-morse.mp3", grito: "audio/gol-grito.mp3" };
   const BASE = .75;   // volumen normal de la grada
   let ctx = null, master = null, bed = null, loop = null, wanted = null;
   const buffers = {}, loading = {};
@@ -37,12 +37,16 @@ const rwSound = (() => {
     g.linearRampToValueAtTime(BASE * level, t + .25); g.setValueAtTime(BASE * level, t + .25 + hold); g.linearRampToValueAtTime(BASE, t + 1.4 + hold);
   }
 
+  /** Suena un audio ya cargado en el instante at (del reloj del audio). */
+  function play(b, vol, at) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g).connect(master); s.start(at); }
+
+  /** El gol del Pichichi, como en la radio: los pitidos del morse y, al acabar, el grito de la grada. La grada de fondo se aparta mientras tanto. */
   function morse() {
-    load("morse").then(b => {
+    Promise.all([load("morse"), load("grito").catch(() => null)]).then(([m, g]) => {
       if (!ctx || !on()) return;
-      const s = ctx.createBufferSource(), g = ctx.createGain();
-      s.buffer = b; g.gain.value = .8; s.connect(g).connect(master); s.start();
-      swell(.35, b.duration - .4);   // la grada se aparta mientras suena el morse
+      const t = ctx.currentTime + .05, gAt = t + m.duration - .15;
+      play(m, .8, t); if (g) play(g, 1.3, gAt);
+      swell(.35, (g ? gAt - t + g.duration - .8 : m.duration) - .4);
     }).catch(() => {});
   }
 
@@ -52,7 +56,7 @@ const rwSound = (() => {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
     ctx = new AC(); master = ctx.createGain(); master.connect(ctx.destination);
     bed = ctx.createGain(); bed.gain.value = 0; bed.connect(master);
-    startBed(); load("morse").catch(() => {});
+    startBed(); load("morse").catch(() => {}); load("grito").catch(() => {});
     return true;
   }
 
