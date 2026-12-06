@@ -1,6 +1,6 @@
 "use strict";
 /* Sonido del Rewind: ambiente de estadio de fondo, en bucle (audio/grada.mp3), y en la historia del Pichichi el clásico morse de gol
-   de la radio (audio/gol-morse.mp3) seguido del grito de gol (audio/gol-grito.mp3). Con Web Audio, para que el bucle no tenga corte y la grada baje mientras suena el morse.
+   de la radio (audio/gol-morse.mp3) a la vez que el grito de gol (audio/gol-grito.mp3). Con Web Audio, para que el bucle no tenga corte y la grada baje mientras suena el morse.
    La grada sube un poco en las historias de fiesta y cuando alguien marca en la carrera. Se silencia con el altavoz (se recuerda en
    este dispositivo). Los audios se piden al abrir el Rewind por primera vez y luego quedan en la caché. Lo usa rewind-ui.js. */
 
@@ -40,13 +40,13 @@ const rwSound = (() => {
   /** Suena un audio ya cargado en el instante at (del reloj del audio). */
   function play(b, vol, at) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g).connect(master); s.start(at); }
 
-  /** El gol del Pichichi, como en la radio: los pitidos del morse y, al acabar, el grito de la grada. La grada de fondo se aparta mientras tanto. */
+  /** El gol del Pichichi: los pitidos del morse de la radio y el grito de la grada, a la vez. La grada de fondo se aparta mientras tanto. */
   function morse() {
     Promise.all([load("morse"), load("grito").catch(() => null)]).then(([m, g]) => {
       if (!ctx || !on()) return;
-      const t = ctx.currentTime + .05, gAt = t + m.duration - .05;
-      play(m, .8, t); if (g) play(g, 1.3, gAt);
-      swell(.35, (g ? gAt - t + g.duration - .8 : m.duration) - .4);
+      const t = ctx.currentTime + .05;
+      play(m, .6, t); if (g) play(g, 1, t);   // más bajos que por separado, para que juntos no saturen
+      swell(.35, Math.max(m.duration, g ? g.duration - .8 : 0) - .4);
     }).catch(() => {});
   }
 
