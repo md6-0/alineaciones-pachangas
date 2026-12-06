@@ -44,7 +44,7 @@ const rwSound = (() => {
   function morse() {
     Promise.all([load("morse"), load("grito").catch(() => null)]).then(([m, g]) => {
       if (!ctx || !on()) return;
-      const t = ctx.currentTime + .05, gAt = t + m.duration - .15;
+      const t = ctx.currentTime + .05, gAt = t + m.duration - .05;
       play(m, .8, t); if (g) play(g, 1.3, gAt);
       swell(.35, (g ? gAt - t + g.duration - .8 : m.duration) - .4);
     }).catch(() => {});
