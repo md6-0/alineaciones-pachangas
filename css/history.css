@@ -36,6 +36,12 @@
 .mteam h3 span.l{display:flex;align-items:center;gap:8px}
 .mteam h3 small{font-weight:600;font-size:.75rem;color:var(--muted);text-transform:none;font-stretch:100%}
 .mline{display:flex;gap:10px;font-size:.88rem;line-height:1.4}
+.mps{display:flex;flex-wrap:wrap;gap:4px 6px}
+.mp{display:inline-flex;align-items:center;gap:2px}
+.mp button{border:0;background:transparent;color:var(--faint);font:inherit;font-size:.95rem;line-height:1;padding:0 4px;min-height:24px;border-radius:6px;cursor:pointer}
+.mp button:hover{color:var(--fg)}
+.mp button.arm{color:#f3a59b;font-size:.72rem;font-weight:700}
+.madd{margin-top:4px}
 .mline .r{flex:0 0 34px;font-size:.62rem;font-weight:700;letter-spacing:.12em;color:var(--faint);padding-top:3px}
 
 /* Goles */

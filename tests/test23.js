@@ -18,6 +18,19 @@ const match = (date, score) => ({ date, mode: '7', formation: { W: '3-2-1', D: '
   ok('al tocarla se despliega', await card('2026-10-04').locator('[data-mload]').isVisible());
   await page.evaluate(() => renderHistory());
   ok('sigue abierta al repintar', await card('2026-10-04').evaluate(d => d.open));
+  // Corregir el equipo de un partido ya guardado: quitar a quien no vino (con sus goles) y añadir a quien faltaba
+  await page.evaluate(() => changeGoal('2026-10-04', 'W', 'jugador-2', 1)); await page.waitForTimeout(150);
+  const c = card('2026-10-04'), sc = () => page.evaluate(() => matchById('2026-10-04').score.W);
+  ok('marca un gol: 4', (await sc()) === 4);
+  const x = c.locator('.mteam.W [data-mrem="jugador-2"]');
+  await x.click();
+  ok('primero pide confirmar', /quitar/i.test(await x.textContent()) && (await page.evaluate(() => matchById('2026-10-04').W.length)) === 7);
+  await x.click(); await page.waitForTimeout(200);
+  ok('quitado del equipo y su gol fuera del marcador', await page.evaluate(() => { const m = matchById('2026-10-04'); return m.W.length === 6 && !m.W.some(p => p.id === 'jugador-2') && m.score.W === 3; }));
+  const free = await c.locator('.mteam.D [data-msel] option').evaluateAll(os => os.map(o => o.value).filter(Boolean));
+  ok('se puede añadir a quien no está en el partido', free.includes('jugador-2') && !free.includes('jugador-1'));
+  await c.locator('.mteam.D [data-msel]').selectOption('jugador-2'); await c.locator('.mteam.D [data-madd]').click(); await page.waitForTimeout(200);
+  ok('añadido al Oscuro', await page.evaluate(() => matchById('2026-10-04').D.some(p => p.id === 'jugador-2')));
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close();
   done();

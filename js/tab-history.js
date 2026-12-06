@@ -1,6 +1,7 @@
 "use strict";
 /* Pestaña Historial: los partidos guardados, con el resultado, los goles de cada jugador.
-   Quien organiza apunta resultados y goles, y borra partidos; los demás solo los ven. */
+   Quien organiza apunta resultados y goles, corrige los equipos (quitar a quien no vino, añadir a quien faltaba) y borra partidos;
+   los demás solo los ven. */
 
 /** Etiqueta del resultado: el color del que gana (el calendario y su detalle siguen diciendo «Gana Blanco»). */
 const RESULT = { W: '<span class="res W" title="Gana Blanco">Blanco</span>', D: '<span class="res D" title="Gana Oscuro">Oscuro</span>', draw: '<span class="res">Empate</span>' };
@@ -19,12 +20,17 @@ function goalsHTML(m, team, list) {
 }
 
 function mteamHTML(m, team) {
-  const list = Array.isArray(m[team]) ? m[team] : [];
+  const list = Array.isArray(m[team]) ? m[team] : [], ed = canEdit();
+  // Quien organiza puede quitar a alguien que al final no vino (×) o añadir a quien faltaba
+  const who = p => ed ? `<span class="mp">${esc(p.name)}<button type="button" data-mrem="${esc(p.id)}" aria-label="Quitar a ${esc(p.name)} de este partido">×</button></span>` : esc(p.name);
   const lines = ROLE_ORDER.map(r => {
     const ps = list.filter(p => p.role === r);
-    return ps.length ? `<div class="mline"><span class="r">${r}</span><span>${ps.map(p => esc(p.name)).join(", ")}</span></div>` : "";
+    return ps.length ? `<div class="mline"><span class="r">${r}</span><span class="mps">${ps.map(who).join(ed ? "" : ", ")}</span></div>` : "";
   }).join("");
-  return `<div class="mteam ${team}"><h3><span class="l"><span class="sw ${team}"></span>${TEAMS[team]}</span></h3>${lines || '<p class="hint">Sin jugadores</p>'}${goalsHTML(m, team, list)}</div>`;
+  const inMatch = new Set(["W", "D"].flatMap(t => (m[t] || []).map(p => p.id)));
+  const free = ed ? P.filter(p => !inMatch.has(p.id)).sort((a, b) => a.n.localeCompare(b.n, "es")) : [];
+  const add = ed && free.length ? `<div class="gadd madd"><select data-msel aria-label="Añadir al ${TEAMS[team]}"><option value="">Añadir jugador…</option>${free.map(p => `<option value="${esc(p.id)}">${esc(p.n)}</option>`).join("")}</select><button type="button" data-madd>Añadir</button></div>` : "";
+  return `<div class="mteam ${team}" data-team="${team}"><h3><span class="l"><span class="sw ${team}"></span>${TEAMS[team]}</span></h3>${lines || '<p class="hint">Sin jugadores</p>'}${add}${goalsHTML(m, team, list)}</div>`;
 }
 
 /** Tarjetas abiertas o cerradas a mano (id → true/false), para que no cambien al repintar. */
@@ -188,6 +194,20 @@ hlist.addEventListener("click", e => {
     const pid = ga ? box.querySelector("[data-gsel]").value : gd.dataset.gdel;
     if (!pid) { toast("Elige quién marcó el gol."); return; }
     changeGoal(mid, team, pid, ga ? 1 : -1).catch(() => toast("No se pudo guardar el gol."));
+    return;
+  }
+  const rem = e.target.closest("[data-mrem]");
+  if (rem) {
+    if (!confirmFirst(rem, "¿Quitar?", 3000)) return;
+    const mt = rem.closest(".mteam"), pid = rem.dataset.mrem, name = rem.parentElement.firstChild.textContent;
+    removeFromMatch(mt.closest(".match").dataset.id, mt.dataset.team, pid).then(() => toast(`${name} quitado de este partido.`), () => toast("No se pudo quitar."));
+    return;
+  }
+  const ma = e.target.closest("[data-madd]");
+  if (ma) {
+    const mt = ma.closest(".mteam"), pid = mt.querySelector("[data-msel]").value;
+    if (!pid) { toast("Elige a quién añadir."); return; }
+    addToMatch(mt.closest(".match").dataset.id, mt.dataset.team, pid).catch(() => toast("No se pudo añadir."));
     return;
   }
   const ld = e.target.closest("[data-mload]");

@@ -40,7 +40,7 @@ const { ok, done } = checker();
   ok('un partido', (await match.count()) === 1);
   ok('fecha del partido', (await match.locator('.mdate').textContent()) === 'Sáb 7 mar 2099');
   ok('sin resultado', (await match.locator('.res').innerText()).toLowerCase() === 'sin resultado');
-  ok('7 nombres por equipo', (await match.locator('.mteam.W .mline span:not(.r)').allInnerTexts()).join(', ').split(', ').length === 7);
+  ok('7 nombres por equipo', (await match.locator('.mteam.W .mp').count()) === 7);
 
   // Resultado
   await match.locator('input[data-s=W]').fill('3'); await match.locator('input[data-s=W]').press('Tab');

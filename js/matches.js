@@ -51,6 +51,27 @@ function changeGoal(mid, team, pid, delta) {
   });
 }
 
+/** Quita a un jugador de un equipo de un partido ya guardado (por si al final no vino). Sus goles, si tenía, se restan del marcador. */
+function removeFromMatch(mid, team, pid) {
+  return queueMatch(mid, () => {
+    const m = matchById(mid); if (!m) return;
+    const upd = { [team]: (m[team] || []).filter(p => p.id !== pid) };
+    const g = ((m.goals && m.goals[team]) || {})[pid] || 0;
+    if (g) { const sc = m.score && typeof m.score[team] === "number" ? m.score[team] : 0; upd.goals = { [team]: { [pid]: 0 } }; upd.score = { [team]: Math.max(0, sc - g) }; }
+    return db.doc("matches/" + mid).update(upd);
+  });
+}
+
+/** Añade a un jugador de la plantilla a un equipo de un partido ya guardado (en su primera posición). */
+function addToMatch(mid, team, pid) {
+  return queueMatch(mid, () => {
+    const m = matchById(mid), p = P.find(x => x.id === pid); if (!m || !p) return;
+    if (["W", "D"].some(t => (m[t] || []).some(x => x.id === pid))) return;
+    const role = ROLE_ORDER.includes((p.pos || [])[0]) ? p.pos[0] : "MED";
+    return db.doc("matches/" + mid).update({ [team]: (m[team] || []).concat({ id: p.id, name: p.n, role, x: 50, y: 50 }) });
+  });
+}
+
 /** Borra el partido y, si los hay, sus pagos. */
 const deleteMatch = id => db.doc("matches/" + id).delete().then(() => canEdit() ? db.doc("payments/" + id).delete() : null);
 
