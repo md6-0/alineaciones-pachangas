@@ -64,9 +64,10 @@ function openRewind(year) {
   if (!cards) { toast("Ese año no hay partidos."); return; }
   rw = { year, cards, i: 0, k: 0 };
   $("#rw").hidden = false; document.body.classList.add("rw-on");
+  rwSound.open(); paintSoundBtn();
   paintRewind();
 }
-function closeRewind() { clearTimeout(rwWipeT); rwPending = null; $("#rw").classList.remove("painted"); $("#rwwipe").classList.remove("on", "back"); clearTimeout(rwTimer); clearInterval(rwRaceT); rwHeld = false; rw = null; $("#rw").hidden = true; $("#rw").classList.remove("paused"); document.body.classList.remove("rw-on"); }
+function closeRewind() { rwSound.close(); clearTimeout(rwWipeT); rwPending = null; $("#rw").classList.remove("painted"); $("#rwwipe").classList.remove("on", "back"); clearTimeout(rwTimer); clearInterval(rwRaceT); rwHeld = false; rw = null; $("#rw").hidden = true; $("#rw").classList.remove("paused"); document.body.classList.remove("rw-on"); }
 function stepRewind(d) {
   if (!rw) return;
   const i = rw.i + d;
@@ -85,12 +86,12 @@ function rwHold() {
   if (!rw || rwHeld) return;
   rwHeld = true; clearInterval(rwRaceT);
   if (rwTimer) { clearTimeout(rwTimer); rwTimer = 0; rwLeft = Math.max(0, rwLeft - (Date.now() - rwStart)); }
-  $("#rw").classList.add("paused");
+  $("#rw").classList.add("paused"); rwSound.pause();
 }
 function rwRelease() {
   if (!rw || !rwHeld) return;
   rwHeld = false; $("#rw").classList.remove("paused");
-  rwPlay(); raceRun();
+  rwSound.resume(); rwPlay(); raceRun();
 }
 
 /* La carrera del pichichi: las barras suben y se ordenan cuadro a cuadro */
@@ -98,16 +99,18 @@ function rwRelease() {
 function raceRender(k, instant, partial) {
   const c = rw.cards[rw.i], prev = partial ? new Set(k > 0 ? c.frames[k - 1].rows.map(r => r.id) : []) : null;
   const f = prev ? { label: c.frames[k].label, rows: c.frames[k].rows.filter(r => prev.has(r.id)) } : c.frames[k], max = Math.max(1, ...c.frames.map(x => x.rows[0] ? x.rows[0].g : 0));
+  let scored = false;
   $$("#rwcard .rrow").forEach(el => {
     const rank = f.rows.findIndex(r => r.id === el.dataset.id), row = f.rows[rank], was = +el.dataset.g || 0;
     el.style.transition = instant ? "none" : "";
     el.style.setProperty("--rank", rank < 0 ? $$("#rwcard .rrow").length : rank);
-    el.classList.remove("up"); if (!instant && row && row.g > was) { void el.offsetWidth; el.classList.add("up"); }   // se ilumina el que acaba de marcar
+    el.classList.remove("up"); if (!instant && row && row.g > was) { void el.offsetWidth; el.classList.add("up"); scored = true; }   // se ilumina el que acaba de marcar
     el.dataset.g = row ? row.g : 0; el.style.setProperty("--w", row ? Math.round(row.g / max * 100) + "%" : "0%");
     el.classList.toggle("out", rank < 0); el.classList.toggle("lead", rank === 0);
     el.querySelector("em").textContent = row ? row.g : 0;
   });
   const m = $("#rwcard .racemonth"); if (m) m.textContent = f.label;
+  if (scored) rwSound.goal();
 }
 function raceRun() {
   clearInterval(rwRaceT);
@@ -185,14 +188,23 @@ function paintRewind() {
   clearInterval(rwRaceT); clearTimeout(rwTimer); rwTimer = 0; rwHeld = false; $("#rw").classList.remove("paused");
   rwLeft = rwMs(c); rw.k = 0; $("#rwbars").style.setProperty("--rwdur", rwLeft + "ms");
   if (c.kind === "race") { if (rwReduced()) { rw.k = c.frames.length - 1; raceRender(rw.k, true); } else { rw.ph = 1; raceRender(0, true, true); void $("#rwcard").offsetWidth; raceRun(); } }   // empieza con la lista vacía
-  rwCount(); rwPlay();
+  rwCount(); rwPlay(); rwSound.card(c);
 }
+
+/* Sonido de grada (rewind-sound.js): botón para silenciarlo, que se recuerda en este dispositivo */
+const SPK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>';
+function paintSoundBtn() {
+  const b = $("#rwsound"), m = rwSound.muted;
+  b.innerHTML = SPK + (m ? '<path d="M17 9l5 6M22 9l-5 6"/></svg>' : '<path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>');
+  b.setAttribute("aria-pressed", String(m)); b.setAttribute("aria-label", m ? "Activar el sonido" : "Silenciar");
+}
+$("#rwsound").addEventListener("click", () => { rwSound.toggle(); paintSoundBtn(); });
 
 $("#rwprev").addEventListener("click", () => { if (Date.now() > rwNoClick) stepRewind(-1); });
 $("#rwnext").addEventListener("click", () => { if (Date.now() > rwNoClick) stepRewind(1); });
 let rwHoldT = 0;
 $("#rw").addEventListener("pointerdown", e => {
-  if (e.target.closest("#rwshare, #rwclose")) return;
+  if (e.target.closest("#rwshare, #rwclose, #rwsound")) return;
   clearTimeout(rwHoldT); rwHoldT = setTimeout(rwHold, 220);
 });
 ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#rw").addEventListener(ev, () => {
@@ -209,7 +221,7 @@ document.addEventListener("keydown", e => {
 });
 /* Deslizar hacia arriba pasa a la siguiente (como en las stories de móvil); hacia abajo, a la anterior. También la rueda. */
 let rwSwipe = null;
-$("#rw").addEventListener("pointerdown", e => { rwSwipe = e.target.closest("#rwshare, #rwclose") ? null : { x: e.clientX, y: e.clientY }; });
+$("#rw").addEventListener("pointerdown", e => { rwSwipe = e.target.closest("#rwshare, #rwclose, #rwsound") ? null : { x: e.clientX, y: e.clientY }; });
 $("#rw").addEventListener("pointerup", e => {
   const s0 = rwSwipe; rwSwipe = null;
   if (!s0 || !rw) return;

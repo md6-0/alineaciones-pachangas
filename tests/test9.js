@@ -79,6 +79,11 @@ const matches = {
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#rwshare')]);
   ok('compartir esta (en el ordenador, se descarga)', dl.suggestedFilename() === 'pachanga-rewind-2025-1.png');
   ok('imagen de la historia de estadísticas', (await page.evaluate(() => { const i = rw.cards.findIndex(c => c.kind === 'stats'); const c = drawRewindCard(rw.cards[i], i); return [c.width, c.height].join('x'); })) === '1080x1920');
+  ok('suena la grada al abrir', await page.evaluate(() => !rwSound.muted && document.querySelector('#rwsound').getAttribute('aria-pressed') === 'false'));
+  await page.click('#rwsound');
+  ok('el altavoz lo silencia y se recuerda', await page.evaluate(() => rwSound.muted && JSON.parse(localStorage.getItem(PREFS_KEY)).rwMute === true && document.querySelector('#rwsound').getAttribute('aria-pressed') === 'true'));
+  ok('silenciar no pasa de historia', await page.evaluate(() => rw && rw.i === 0));
+  await page.click('#rwsound');
   ok('imagen vertical', (await page.evaluate(() => { const c = drawRewindCard(rw.cards[3], 3); return [c.width, c.height].join('x'); })) === '1080x1920');
   await page.keyboard.press('Escape');
   ok('Escape cierra', await page.isHidden('#rw'));

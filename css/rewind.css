@@ -43,6 +43,8 @@ body.rw-on{overflow:hidden}
 .rwbars i.now::after{content:"";position:absolute;inset:0;background:var(--racc);transform-origin:left;animation:rwFill var(--rwdur,6s) linear both}
 .rw.paused .rwbars i.now::after{animation-play-state:paused}
 @keyframes rwFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rwsound{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));right:58px;z-index:3;border:0;background:transparent;color:var(--rfg);padding:8px 10px;cursor:pointer;display:grid;place-items:center}
+.rwsound svg{display:block;width:24px;height:24px}
 .rwclose{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));right:12px;z-index:3;border:0;background:transparent;color:var(--rfg);font-size:1.4rem;padding:6px 10px;cursor:pointer}
 .rwtap{position:absolute;top:0;bottom:0;width:38%;border:0;background:transparent;z-index:1;cursor:pointer}
 .rwtap.prev{left:0}.rwtap.next{right:0;width:62%}
