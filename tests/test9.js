@@ -35,8 +35,8 @@ const matches = {
   ok('números del año', by('El año en números').title === '5 partidos' && by('El año en números').lines[0].startsWith('⚽ 15 goles'), JSON.stringify(by('El año en números')));
   ok('Blanco contra Oscuro', by('Blanco contra Oscuro').title === '4 – 0');
   ok('pichichi', by('Pichichi').title === 'Bea' && by('Pichichi').big === '8 goles');
-  ok('el fijo', by('El fijo').title === 'Ana, Bea, Carla y Dani' && by('El fijo').big === '5 de 5 partidos');
-  ok('la racha', by('La racha').title === 'Ana y Bea' && by('La racha').big === '2 victorias seguidas', JSON.stringify(by('La racha')));
+  ok('los fijos, en plural si son varios', by('Los fijos').title === 'Ana, Bea, Carla y Dani' && by('Los fijos').big === '5 de 5 partidos' && !by('El fijo').title);
+  ok('las rachas, en plural si son varios', by('Las rachas').title === 'Ana y Bea' && by('Las rachas').big === '2 victorias seguidas', JSON.stringify(by('Las rachas')));
   ok('noches mágicas (hat-tricks)', by('Noches mágicas').title === '2 hat-tricks');
   const fin = cards.find(c => c.kind === 'stats');
   const rowsOf = t => fin.blocks.find(b => b.title === t).rows.map(r => r.name + ' ' + r.v).join(', ');

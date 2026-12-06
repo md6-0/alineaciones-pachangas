@@ -144,12 +144,12 @@ function rewindCards(year) {
   const race = rewindRace(d, P);
   if (race.length >= 3 && race[race.length - 1].rows.length >= 2) add({ kind: "race", emoji: "🏁", kicker: "La carrera del pichichi", title: "", frames: race });
   const fijo = best(P, r => r.apps, 2);
-  if (fijo.length) add({ emoji: "📅", kicker: "El fijo", title: joinNames(names(fijo)), big: `${fijo[0].apps} de ${d.ms.length} partidos` });
+  if (fijo.length) add({ emoji: "📅", kicker: fijo.length > 1 ? "Los fijos" : "El fijo", title: joinNames(names(fijo)), big: `${fijo[0].apps} de ${d.ms.length} partidos` });
   const minPj = Math.max(REWIND_MIN, Math.ceil(d.withResult * .3));
   const amu = best(P.filter(r => r.pj >= minPj), r => r.w / r.pj, 1e-9);
-  if (amu.length && amu[0].w) add({ emoji: "🍀", kicker: "El amuleto", title: joinNames(names(amu)), big: `${pct(amu[0].w, amu[0].pj)}% de victorias` });
+  if (amu.length && amu[0].w) add({ emoji: "🍀", kicker: amu.length > 1 ? "Los amuletos" : "El amuleto", title: joinNames(names(amu)), big: `${pct(amu[0].w, amu[0].pj)}% de victorias` });
   const racha = best(P, r => r.best, 2);
-  if (racha.length) add({ emoji: "🔥", kicker: "La racha", title: joinNames(names(racha)), big: `${racha[0].best} victorias seguidas` });
+  if (racha.length) add({ emoji: "🔥", kicker: racha.length > 1 ? "Las rachas" : "La racha", title: joinNames(names(racha)), big: `${racha[0].best} victorias seguidas` });
   const pareja = best(d.pairs.filter(p => p.n >= 3), p => p.w * 1000 + pct(p.w, p.n), 1000);
   if (pareja.length) { const p = pareja[0]; add({ emoji: "🤝", kicker: "La pareja letal", title: `${BY[p.a.id] ? BY[p.a.id].n : p.a.name} y ${BY[p.b.id] ? BY[p.b.id].n : p.b.name}`, big: `${cnt(p.w, "victoria", "victorias")} juntos` }); }
   const riv = best(d.rivals, r => r.n, 3);
@@ -186,9 +186,9 @@ function rewindCards(year) {
     { emoji: "👟", label: "Jugadores", value: String(P.length) }];
   if (d.withResult) tiles.push({ emoji: "⚪⚫", label: "Blanco – Oscuro", value: `${d.winsW} – ${d.winsD}`, sub: d.draws ? cnt(d.draws, "empate", "empates") : "" });
   if (pich.length) tiles.push({ emoji: "🥇", label: "Pichichi", value: joinNames(names(pich)), sub: cnt(pich[0].g, "gol", "goles") });
-  if (fijo.length) tiles.push({ emoji: "📅", label: "El fijo", value: joinNames(names(fijo)), sub: `${fijo[0].apps} de ${d.ms.length} partidos` });
-  if (amu.length && amu[0].w) tiles.push({ emoji: "🍀", label: "El amuleto", value: joinNames(names(amu)), sub: `${pct(amu[0].w, amu[0].pj)}% de victorias` });
-  if (racha.length) tiles.push({ emoji: "🔥", label: "La racha", value: joinNames(names(racha)), sub: `${racha[0].best} victorias seguidas` });
+  if (fijo.length) tiles.push({ emoji: "📅", label: fijo.length > 1 ? "Los fijos" : "El fijo", value: joinNames(names(fijo)), sub: `${fijo[0].apps} de ${d.ms.length} partidos` });
+  if (amu.length && amu[0].w) tiles.push({ emoji: "🍀", label: amu.length > 1 ? "Los amuletos" : "El amuleto", value: joinNames(names(amu)), sub: `${pct(amu[0].w, amu[0].pj)}% de victorias` });
+  if (racha.length) tiles.push({ emoji: "🔥", label: racha.length > 1 ? "Las rachas" : "La racha", value: joinNames(names(racha)), sub: `${racha[0].best} victorias seguidas` });
   if (d.biggest && d.biggest.diff >= 3) tiles.push({ emoji: "💥", label: "La mayor goleada", value: `${d.biggest.m.score.W} – ${d.biggest.m.score.D}`, sub: date(d.biggest.m) });
   add({ kind: "summary", emoji: "🧾", kicker: `Resumen ${year}`, title: groupName(), tiles });
 
