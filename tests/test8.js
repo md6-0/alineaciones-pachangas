@@ -48,7 +48,7 @@ const positions = page => page.locator('#board .mag').evaluateAll(els => Object.
   ok('historial sin casillas ni botones', (await page.locator('#hlist input:visible, #hlist select:visible, #hlist button:visible').count()) === 0);
   ok('marcador como texto', (await page.locator('#hlist .sval').allInnerTexts()).join('-') === '3-2');
   await tab(page, 'jug');
-  ok('Jugadores: la asistencia, sin editar', await page.isVisible('#attend .attrow') && await page.isHidden('#addform') && await page.isHidden('#attseg')
+  ok('Jugadores: la tabla de números, sin editar', await page.isVisible('#attend table.st') && await page.isHidden('#addform') && await page.isHidden('#attseg')
     && await page.isHidden('#p-jug .subseg') && !(await page.locator('#plist .plrow').count()));
   await tab(page, 'stats');
   ok('estadísticas', /Amigo 2/.test(await page.innerText('#stats')));

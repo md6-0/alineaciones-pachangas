@@ -1,5 +1,5 @@
 "use strict";
-/* Pestaña Jugadores, para quien organiza: dos listas, fijos y wildcards, con tabla editable (nombre y posiciones), añadir (en una ventana), quitar y pasar de una lista a otra. Quien solo ve tiene la asistencia (attendance.js).
+/* Pestaña Jugadores, para quien organiza: dos listas, fijos y wildcards, con tabla editable (nombre y posiciones), añadir (en una ventana), quitar y pasar de una lista a otra. Quien solo ve tiene una tabla con partidos, goles y G/E/P de cada uno (attendance.js).
    Cada cambio se guarda al salir de la casilla y llega a la pizarra con el aviso de db. */
 
 function playerRowHTML(p) {

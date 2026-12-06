@@ -21,11 +21,19 @@ const { ok, done } = checker();
   ok('puntos de los últimos partidos', (await page.locator('.attrow').first().locator('.attdots i.y').count()) === 3);
   await page.click('[data-att="10"]');
   ok('el rango de 10 se puede elegir', await page.evaluate(() => attRange === '10'));
-  // Quien solo ve la tiene con todos los partidos, sin elegir periodo
+  // Quien solo ve tiene una tabla: PJ, goles y G/E/P de cada uno, de más a menos partidos
+  await page.evaluate(async ([a, b, c]) => {
+    await db.doc('matches/2026-10-04').update({ score: { W: 2, D: 1 }, goals: { W: { [a]: 2 }, D: { [b]: 1 } } });
+    await db.doc('matches/2026-10-11').update({ score: { W: 0, D: 1 } });
+  }, await page.evaluate(() => P.slice(0, 3).map(p => p.id)));
+  await page.waitForTimeout(200);
   await page.evaluate(() => { db.cloud = true; db.user = null; renderAttendance(); });
-  ok('quien solo ve la ve, de todos los partidos y sin selector', (await page.locator('#attend .attrow').count()) > 0 && !(await page.locator('#attseg').count())
-    && await page.evaluate(() => /Quién ha venido/.test(document.querySelector('#attend .attbar').textContent))
-    && !(await page.locator('#attend .attname small').count()));
+  const heads = await page.locator('#attend table.st th').allInnerTexts();
+  ok('quien solo ve: tabla con PJ, goles y G/E/P, sin asistencia', heads.slice(2).join(' ') === 'PJ Goles G E P' && !(await page.locator('#attend .attrow, #attseg').count()), heads.join('|'));
+  const rows = await page.locator('#attend tbody tr').evaluateAll(trs => trs.map(tr => [...tr.cells].map(td => td.textContent.trim())));
+  ok('toda la plantilla', rows.length === await page.evaluate(() => P.length));
+  ok('primero quien más partidos lleva', rows[0][1] === names[0] && rows[0].slice(2).join(' ') === '2 2 1 0 1', rows[0].join('|'));
+  ok('luego por goles', rows[1][1] === names[1] && rows[1].slice(2).join(' ') === '1 1 0 0 1' && rows[2][1] === names[2] && rows[2].slice(2).join(' ') === '1 0 1 0 0', rows.slice(1, 3).join(' / '));
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close();
   done();
