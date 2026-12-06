@@ -59,7 +59,7 @@ Cada ajuste es una tarjeta plegable: cerrada se ve su nombre y su valor (el nomb
 
 #### 💶 Pagos
 
-Solo para quien organiza (ni se ve ni se descarga para los demás). Por cada partido del historial, la pista (20 € por defecto, se cambia en cada partido) se reparte entre todos los que jugaron, banquillo incluido, y tocas a cada uno cuando te paga (o **Han pagado todos**). Arriba sale lo que queda por cobrar, y **Quién falta** manda por WhatsApp (o copia) la lista de quién debe cada partido, con lo que le toca y el total de cada uno. Los partidos ya cobrados se quedan plegados.
+Solo para quien organiza (ni se ve ni se descarga para los demás). Por cada partido del historial, la pista (20 € por defecto, se cambia en cada partido) se reparte entre todos los que jugaron, banquillo incluido, y tocas a cada uno cuando te paga (o **Han pagado todos**). Arriba sale lo que queda por cobrar, y **Quién falta** manda por WhatsApp (o copia) «Pagos pendientes:», cómo pagar (lo pones en Ajustes → Mensaje de pagos, solo en tu dispositivo) y lo que debe cada uno sumando todos los partidos, de más a menos. Los partidos ya cobrados se quedan plegados.
 
 ### 🎬 Rewind del año
 

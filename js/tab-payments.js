@@ -31,18 +31,16 @@ function pendingList() {
   }).filter(x => x.who.length && x.share > 0);
 }
 
-/** Texto para WhatsApp: quién falta por pagar en cada partido y el total de cada uno. "" si no falta nadie. */
+/** Texto para WhatsApp: «Pagos pendientes:», cómo pagar (Ajustes → Mensaje de pagos) y lo que debe cada uno sumando
+    todos los partidos, de más a menos. "" si no falta nadie. */
 function pendingText() {
   const list = pendingList();
   if (!list.length) return "";
   const tot = {};
-  const blocks = list.map(({ m, share, who }) => {
-    who.forEach(p => { const t = tot[p.id] = tot[p.id] || { name: payName(p), v: 0, n: 0 }; t.v += share; t.n++; });
-    return `*${fmtDate(m.date || m.id)}* · ${euros(share)} cada uno\n${who.map(p => "- " + (payName(p))).join("\n")}`;
-  });
+  list.forEach(({ share, who }) => who.forEach(p => { const t = tot[p.id] = tot[p.id] || { name: payName(p), v: 0 }; t.v += share; }));
   const people = Object.values(tot).sort((a, b) => b.v - a.v || a.name.localeCompare(b.name, "es"));
-  return `💶 Falta por pagar la pista\n\n${blocks.join("\n\n")}`
-    + (list.length > 1 ? `\n\n*Total por persona*\n${people.map(p => `${p.name}: ${euros(p.v)}`).join("\n")}` : "");
+  const how = (st.payHow || "").trim();
+  return `Pagos pendientes:\n${how ? how + "\n" : ""}\n${people.map(p => `${p.name}: ${euros(p.v)}`).join("\n")}`;
 }
 
 /** Escucha los pagos solo mientras se puede editar (con servidor, al entrar; al salir se olvidan). */

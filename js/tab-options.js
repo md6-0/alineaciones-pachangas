@@ -134,3 +134,7 @@ wipeBtn.addEventListener("click", async () => {
   wipeBtn.disabled = false; disarm(wipeBtn, "Borrar todo");
 });
 
+/* Mensaje de pagos: cómo pagar, para el texto de Quién falta. Solo en este dispositivo (puede llevar un teléfono). */
+function paintPayHow() { const v = (st.payHow || "").trim(); $("#payhowval").textContent = v || "Sin poner"; if (document.activeElement !== $("#payhow")) $("#payhow").value = v; }
+$("#payhow").addEventListener("change", e => { st.payHow = e.target.value.trim(); save(); paintPayHow(); toast("Guardado en este dispositivo."); });
+paintPayHow();

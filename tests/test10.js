@@ -35,7 +35,9 @@ const matches = { '2026-11-01': match('2026-11-01', [0, 1], [2, 3]), '2026-11-08
   ok('quedan 4 por 20 €', /20,00 € por cobrar · 4 pagos pendientes/.test(await page.innerText('#paysum')), await page.innerText('#paysum'));
 
   const txt = await page.evaluate(() => pendingText());
-  ok('texto de quién falta', txt.startsWith('💶 Falta por pagar la pista') && /\*Domingo 8 nov 2026\* · 5,00 € cada uno\n- Bea\n- Carla\n- Dani\n- Edu/.test(txt) && !/Ana/.test(txt) && !/1 nov/.test(txt), txt);
+  ok('texto de quién falta', txt === 'Pagos pendientes:\n\nBea: 5,00 €\nCarla: 5,00 €\nDani: 5,00 €\nEdu: 5,00 €', txt);
+  await page.evaluate(() => { st.payHow = 'Bizum al 600 000 000 o efectivo 🤑'; });
+  ok('con cómo pagar debajo del título', (await page.evaluate(() => pendingText())).startsWith('Pagos pendientes:\nBizum al 600 000 000 o efectivo 🤑\n\nBea: 5,00 €'));
   await page.click('#paybtn');
   ok('menú con WhatsApp', /wa\.me\/\?text=/.test(await page.getAttribute('#paymenu .s-wa', 'href')));
 
@@ -45,7 +47,7 @@ const matches = { '2026-11-01': match('2026-11-01', [0, 1], [2, 3]), '2026-11-08
   ok('se despliega a mano', (await page.getAttribute('.pay >> nth=1', 'open')) !== null);
   await page.click('.pay >> nth=1 >> [data-pid="p2"]'); await page.waitForTimeout(100);
   const t2 = await page.evaluate(() => pendingText());
-  ok('total por persona', /\*Total por persona\*\nCarla: 10,00 €/.test(t2) && /Bea: 5,00 €/.test(t2), t2);
+  ok('suma los partidos y ordena de más a menos', /\n\nCarla: 10,00 €\nBea: 5,00 €\nDani: 5,00 €/.test(t2), t2);
 
   // Copia de seguridad con los pagos, y borrar el partido borra sus pagos
   ok('la copia lleva los pagos', await page.evaluate(() => !!buildBackup().payments['2026-11-08']));
