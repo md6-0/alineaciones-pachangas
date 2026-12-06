@@ -198,15 +198,17 @@ function rewindCards(year) {
 
 const RW_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
-/** Goles acumulados partido a partido: un cuadro por cada partido, con todos los que han marcado hasta ese momento. */
+/** Goles acumulados partido a partido: un cuadro por cada partido, con todos los que han marcado hasta ese momento.
+   Si el ajuste de Estadísticas lo pide, no entra quien solo vino a un partido ese año. */
 function rewindRace(d, P) {
-  const nm = {}; P.forEach(r => { nm[r.id] = r.name; });
+  const nm = {}, apps = {}; P.forEach(r => { nm[r.id] = r.name; apps[r.id] = r.apps; });
+  const counts = id => !statsSkipOnce() || (apps[id] || 0) > 1;
   const acc = {}, frames = [];
   d.ms.forEach((m, n) => {
     SIDES.forEach(t => { const g = (m.goals && m.goals[t]) || {}; Object.keys(g).forEach(id => { if (g[id] > 0) acc[id] = (acc[id] || 0) + g[id]; }); });
     const iso = String(m.date || m.id);
     frames.push({ label: `Partido ${n + 1} · ${+iso.slice(8, 10) || ""} ${RW_MESES[+iso.slice(5, 7) - 1].slice(0, 3).toLowerCase()}`.replace("  ", " "),
-      rows: Object.keys(acc).filter(id => acc[id] > 0).map(id => ({ id, name: nm[id] || nameOf(id), g: acc[id] }))
+      rows: Object.keys(acc).filter(id => acc[id] > 0 && counts(id)).map(id => ({ id, name: nm[id] || nameOf(id), g: acc[id] }))
         .sort((x, y) => y.g - x.g || x.name.localeCompare(y.name, "es")) });
   });
   return frames;

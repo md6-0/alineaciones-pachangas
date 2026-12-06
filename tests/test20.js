@@ -30,6 +30,14 @@ const matches = {
   ok('un cuadro por partido', race.frames.length === 5 && race.frames[0].label === 'Partido 1 · 5 ene' && race.frames[4].label === 'Partido 5 · 5 may', race.frames.map(f => f.label).join());
   ok('acumulado: Bea 8 goles al final, primera', race.frames[4].rows[0].name === 'Bea' && race.frames[4].rows[0].g === 8 && race.frames[4].rows.length === 4, JSON.stringify(race.frames[4].rows));
   ok('tras el primer partido: Bea 3 y Dani 1', race.frames[0].rows.map(r => r.name + r.g).join() === 'Bea3,Dani1', JSON.stringify(race.frames[0].rows));
+  // Fran solo vino a un partido: con el interruptor de Estadísticas no entra en la carrera aunque marque
+  const fran = await page.evaluate(() => {
+    const m = matches.find(x => x.id === '2025-05-05'), keep = m.goals; m.goals = { W: { p1: 2, p5: 1 }, D: { p3: 1 } };
+    const has = () => rewindCards('2025').find(c => c.kind === 'race').frames[4].rows.some(r => r.name === 'Fran');
+    const off = has(); settings.statsSkipOnce = true; const on = has(); settings.statsSkipOnce = false; m.goals = keep;
+    return [off, on];
+  });
+  ok('carrera: quien vino a un partido sale, salvo con el interruptor', fran[0] === true && fran[1] === false, JSON.stringify(fran));
   const sum = cards.find(c => c.kind === 'summary');
   ok('resumen con partidos, goles y jugadores', sum.tiles.slice(0, 3).map(t => t.value).join() === '5,15,6', JSON.stringify(sum.tiles.slice(0, 3)));
   ok('resumen con pichichi y goleada', sum.tiles.some(t => t.label === 'Pichichi' && t.value === 'Bea') && sum.tiles.some(t => t.label === 'La mayor goleada'));

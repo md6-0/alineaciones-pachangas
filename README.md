@@ -42,7 +42,7 @@ En el historial, cada partido sale plegado con la fecha y el resultado (el que a
 
 ### 🛡️ Admin
 
-La última pestaña junta **Ajustes** y **Pagos**, con un selector arriba. En Ajustes, **Estadísticas** tiene un interruptor para dejar fuera de Stats, de la tabla de Jugadores y de las imágenes a quien solo ha venido a un partido (se guarda con los datos del grupo, así que lo ve igual todo el mundo). Quien solo ve tiene ahí únicamente los ajustes (entrar y la versión).
+La última pestaña junta **Ajustes** y **Pagos**, con un selector arriba. En Ajustes, **Estadísticas** tiene un interruptor para dejar fuera de Stats, de la tabla de Jugadores de las imágenes y de la carrera del pichichi del Rewind a quien solo ha venido a un partido (se guarda con los datos del grupo, así que lo ve igual todo el mundo). Quien solo ve tiene ahí únicamente los ajustes (entrar y la versión).
 
 #### ⚙️ Ajustes
 
