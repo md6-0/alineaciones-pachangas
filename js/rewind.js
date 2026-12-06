@@ -151,7 +151,7 @@ function rewindCards(year) {
   const racha = best(P, r => r.best, 2);
   if (racha.length) add({ emoji: "🔥", kicker: racha.length > 1 ? "Las rachas" : "La racha", title: joinNames(names(racha)), big: `${racha[0].best} victorias seguidas` });
   const pareja = best(d.pairs.filter(p => p.n >= 3), p => p.w * 1000 + pct(p.w, p.n), 1000);
-  if (pareja.length) { const p = pareja[0]; add({ emoji: "🤝", kicker: "La pareja letal", title: `${BY[p.a.id] ? BY[p.a.id].n : p.a.name} y ${BY[p.b.id] ? BY[p.b.id].n : p.b.name}`, big: `${cnt(p.w, "victoria", "victorias")} juntos` }); }
+  if (pareja.length) { const p = pareja[0]; add({ emoji: "🤝", kicker: "Pareja letal", title: `${BY[p.a.id] ? BY[p.a.id].n : p.a.name} y ${BY[p.b.id] ? BY[p.b.id].n : p.b.name}`, big: `${cnt(p.w, "victoria", "victorias")} juntos` }); }
   const riv = best(d.rivals, r => r.n, 3);
   if (riv.length) { const r = riv[0]; add({ emoji: "⚔️", kicker: "Enemigos íntimos", title: `${BY[r.a.id] ? BY[r.a.id].n : r.a.name} contra ${BY[r.b.id] ? BY[r.b.id].n : r.b.name}`, big: `${r.n} veces frente a frente` }); }
   if (d.biggest && d.biggest.diff >= 3) { const m = d.biggest.m; add({ emoji: "💥", kicker: "La mayor goleada", title: `${m.score.W} – ${m.score.D}`, big: date(m) }); }

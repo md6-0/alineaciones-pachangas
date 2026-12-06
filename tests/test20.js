@@ -88,14 +88,16 @@ const matches = {
   await page.evaluate(i => { rw.i = i; paintRewind(); }, ri);
   await page.waitForTimeout(300);
   ok('salen todos los que han marcado (no solo 5)', await page.evaluate(() => { const c = rewindCards('2025').find(x => x.kind === 'race'); return c.frames[4].rows.length === 4 && document.querySelectorAll('#rwcard .rrow').length === 4; }));
-  ok('la carrera arranca en el primer partido', /partido 1/i.test(await page.innerText('#rwcard .racemonth')));
+  ok('la carrera arranca en el primer partido', /partido 1/i.test(await page.innerText('#rwcard .racenow')));
   ok('empieza con la lista vacía', await page.evaluate(() => [...document.querySelectorAll('#rwcard .rrow')].every(r => r.classList.contains('out'))));
   await page.waitForTimeout(6000);   // 3 s por partido (tras 1,5 s vacía): a mitad del tercero solo han sumado los que ya estaban
-  const mid = await page.evaluate(() => ({ label: document.querySelector('#rwcard .racemonth').textContent,
+  const mid = await page.evaluate(() => ({ label: document.querySelector('#rwcard .racenow').textContent,
     rows: [...document.querySelectorAll('#rwcard .rrow')].map(r => r.querySelector('b').textContent + ':' + r.querySelector('em').textContent + (r.classList.contains('out') ? ':fuera' : '')) }));
   ok('primero suman los que estaban; los nuevos entran después', /partido 3/i.test(mid.label) && mid.rows.some(x => /^carla:\d+:fuera$/i.test(x)) && mid.rows.some(x => /^bea:6$/i.test(x)), JSON.stringify(mid));
   await page.waitForTimeout(7600);
-  ok('y acaba en el último con Bea líder y 8', /partido 5/i.test(await page.innerText('#rwcard .racemonth')) && await page.evaluate(() => { const r = document.querySelector('#rwcard .rrow.lead'); return r && r.dataset.id === 'p1' && r.querySelector('em').textContent === '8'; }));
+  ok('y acaba en el último con Bea líder y 8', /partido 5/i.test(await page.innerText('#rwcard .racenow')) && await page.evaluate(() => { const r = document.querySelector('#rwcard .rrow.lead'); return r && r.dataset.id === 'p1' && r.querySelector('em').textContent === '8'; }));
+  ok('el líder, en dorado, y el partido en una tarjeta junto al título', await page.evaluate(() => getComputedStyle(document.querySelector('#rwcard .rrow.lead em')).color === 'rgb(242, 199, 92)'
+    && document.querySelector('#rwcard .racehead .rwk + .racenow') !== null));
   ok('los cromos van rectos', !(await page.evaluate(() => { const i = rw.cards.findIndex(c => c.kind === 'squad'); rw.i = i; paintRewind(); return [...document.querySelectorAll('.cromo')].some(e => getComputedStyle(e).transform !== 'none'); })));
   await page.keyboard.press('Escape');
   // con «reducir movimiento» no avanza solo

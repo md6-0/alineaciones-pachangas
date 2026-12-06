@@ -106,10 +106,12 @@ function raceRender(k, instant, partial) {
     el.style.setProperty("--rank", rank < 0 ? $$("#rwcard .rrow").length : rank);
     el.classList.remove("up"); if (!instant && row && row.g > was) { void el.offsetWidth; el.classList.add("up"); scored = true; }   // se ilumina el que acaba de marcar
     el.dataset.g = row ? row.g : 0; el.style.setProperty("--w", row ? Math.round(row.g / max * 100) + "%" : "0%");
-    el.classList.toggle("out", rank < 0); el.classList.toggle("lead", rank === 0);
+    el.classList.toggle("out", rank < 0); el.classList.toggle("lead", !!row && row.g === f.rows[0].g);   // el pichichi de ese momento (o los empatados), en dorado
     el.querySelector("em").textContent = row ? row.g : 0;
   });
-  const m = $("#rwcard .racemonth"); if (m) m.textContent = f.label;
+  // El partido en el que va la carrera, en una tarjeta junto al título que se ilumina al cambiar
+  const now = $("#rwcard .racenow");
+  if (now && now.textContent !== f.label) { now.textContent = f.label; if (!instant) { now.classList.remove("flash"); void now.offsetWidth; now.classList.add("flash"); } }
   if (scored) rwSound.goal();
 }
 function raceRun() {
@@ -156,7 +158,7 @@ function cardHTML(c) {
     const ids = [...new Set(c.frames.flatMap(f => f.rows.map(r => r.id)))], name = {};
     c.frames.forEach(f => f.rows.forEach(r => { name[r.id] = r.name; }));
     const rh = Math.max(26, Math.min(44, Math.floor(520 / ids.length)));   // con muchos goleadores, filas más bajas
-    return `<p class="rwk">${esc(c.kicker)}</p><div class="race" style="--n:${ids.length};--rh:${rh}px;--fs:${Math.max(.7, Math.min(1, rh / 44)).toFixed(2)}rem;--rt:${Math.round(raceMs() / 2 * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div><p class="racemonth"></p>`;
+    return `<div class="racehead"><p class="rwk">${esc(c.kicker)}</p><span class="racenow"></span></div><div class="race" style="--n:${ids.length};--rh:${rh}px;--fs:${Math.max(.7, Math.min(1, rh / 44)).toFixed(2)}rem;--rt:${Math.round(raceMs() / 2 * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div>`;
   }
   if (c.kind === "summary") return `<p class="rwk">${esc(c.kicker)}</p><h2 class="rwt sum kin">${kin(c.title)}</h2><div class="rwtiles">${c.tiles.map(t =>
     `<div class="tile"><span class="te">${t.emoji}</span><small>${esc(t.label)}</small><b>${esc(t.value)}</b>${t.sub ? `<em>${esc(t.sub)}</em>` : ""}</div>`).join("")}</div>`;

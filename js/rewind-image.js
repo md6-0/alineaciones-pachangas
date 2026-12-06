@@ -115,7 +115,7 @@ function drawRewindCard(card, i) {
     last.rows.forEach((r, k) => {
       c.textAlign = "left"; c.fillStyle = fg; rwFont(c, `800 ${fz}px`, true); c.fillText(fitText(c, r.name.toUpperCase(), 270), 100, y + rh / 2 + fz * .35);
       c.fillStyle = al(.12); c.fillRect(bx, y + (rh - bh) / 2, bwMax, bh);
-      c.fillStyle = k === 0 ? acc : al(.85); c.fillRect(bx, y + (rh - bh) / 2, Math.max(40, bwMax * r.g / max), bh);
+      c.fillStyle = r.g === last.rows[0].g ? "#f2c75c" : al(.85); c.fillRect(bx, y + (rh - bh) / 2, Math.max(40, bwMax * r.g / max), bh);
       c.fillStyle = fg; c.textAlign = "right"; rwFont(c, `800 ${Math.round(fz * 1.15)}px`, true); c.fillText(String(r.g), W - 100, y + rh / 2 + fz * .4);
       y += rh;
     });
