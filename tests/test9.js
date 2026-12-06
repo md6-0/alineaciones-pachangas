@@ -53,13 +53,14 @@ const matches = {
   ok('con 12 empatados salen los 12 nombres, sin «y N más»', !/más/.test(many.joined) && many.joined.split(',').length === 11 && many.joined.endsWith('y Jugador 12'), many.joined);
   ok('la imagen de estadísticas con muchos empatados se dibuja', many.size === '1080x1920');
   ok('mayor goleada', by('La mayor goleada').title === '4 – 0');
-  const MOTES_TXT = await page.evaluate(() => MOTES.map(m => m[0]));
   const squad = cards.filter(c => c.kind === 'squad').flatMap(c => c.cromos);
   ok('un cromo para cada uno con 4 o más partidos', squad.map(k => k.name).sort().join() === 'Ana,Bea,Carla,Dani,Edu', squad.map(k => k.name).join());
   ok('cada cromo con dos motes y números', squad.every(k => k.nicks.length === 2 && k.nicks.every(n => n.nick) && /^\d+ partidos · \d+ gol(es)?/.test(k.stats)), JSON.stringify(squad));
-  const allNicks = squad.flatMap(k => k.nicks.map(n => n.nick));
-  ok('ningún mote se repite', new Set(allNicks).size === allNicks.length, allNicks.join(' | '));
-  ok('los motes generales no llevan porqué raro', !JSON.stringify(squad).includes('ya tenían dueño') && squad.every(k => k.nicks.every(n => n.why || !MOTES_TXT.includes(n.nick))));
+  const fam = await page.evaluate(() => Object.fromEntries(MOTES.map(m => [m[0], m[1]])));
+  ok('todos los motes salen de sus números, con su porqué', squad.every(k => k.nicks.every(n => fam[n.nick] && n.why)), JSON.stringify(squad));
+  ok('uno de goles y otro de lo demás', squad.every(k => k.nicks.filter(n => fam[n.nick] === 'gol').length === 1));
+  const other = squad.map(k => k.nicks.find(n => fam[n.nick] !== 'gol').nick);
+  ok('los que no son de goles no se repiten', new Set(other).size === other.length, other.join(' | '));
   const big = await page.evaluate(() => {
     const sq = Array.from({ length: 40 }, (_, i) => ({ id: 'x' + i, name: 'X' + i, pos: i % 4 ? [['POR', 'DEF', 'MED', 'ATQ'][i % 4]] : [], apps: 4 + i % 7, pj: 4 + i % 7, w: i % 5, d: i % 3, l: i % 4, g: i % 6, hat: i % 9 === 0 ? 1 : 0, cur: 0, best: i % 5 }));
     const n = assignNicks(sq, { ms: Array(12) }); return Object.values(n);

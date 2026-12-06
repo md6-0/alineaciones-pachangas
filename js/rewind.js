@@ -75,64 +75,54 @@ function joinNames(l) {
 }
 const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
 
-/** Motes con su encaje y su porqué: encaje devuelve 0 si no le va a ese jugador y, si le va, un número mayor cuanto mejor le queda;
-    porqué es la frase corta que sale en el cromo. c: sus proporciones (asistencia, victorias, empates, derrotas y goles por partido) y n, los partidos del año. */
 const goles = n => cnt(n, "gol", "goles"), parts = n => cnt(n, "partido", "partidos");
-const MOTES = [
-  ["Delantero centro de los de antes", (r, c) => c.gpm >= 1 ? 4 + c.gpm : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
-  ["Hat-trick en el bolsillo", r => r.hat ? 3.5 + r.hat / 10 : 0, r => r.hat > 1 ? `${r.hat} hat-tricks este año` : "Un hat-trick este año"],
-  ["Olfato de gol", (r, c) => c.gpm >= .5 ? 3 + c.gpm : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
-  ["Talismán: si viene, se gana", (r, c) => r.pj >= 3 && c.wr >= .65 ? 3 + c.wr : 0, (r, c) => `Gana el ${pct(r.w, r.pj)} % de sus partidos`],
-  ["No falla ni con fiebre", (r, c) => c.share >= .85 ? 3 + c.share : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
-  ["Rey del empate", (r, c) => r.pj >= 3 && c.draw >= .3 ? 3 + c.draw : 0, r => `Empata el ${pct(r.d, r.pj)} % de sus partidos`],
-  ["Imparable mientras duró", r => r.best >= 3 ? 2.5 + r.best / 10 : 0, r => `${r.best} victorias seguidas`],
-  ["Defensa con alma de delantero", r => r.pos.includes("DEF") && r.g >= 2 ? 3.5 : 0, r => `Defensa y aun así, ${goles(r.g)}`],
-  ["Corazón de equipo, aunque el marcador no acompañe", (r, c) => r.pj >= 3 && c.wr <= .3 ? 2 + (.3 - c.wr) : 0, r => r.w ? `Gana el ${pct(r.w, r.pj)} %, pero no falta` : "Aún sin ganar, pero no falta"],
-  ["De los de siempre", (r, c) => c.share >= .7 ? 2 + c.share : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
-  ["Manos seguras", r => r.pos.includes("POR") ? 4.2 : 0, () => "Portero de la plantilla"],
-  ["Muro: lo suyo es que no pase nadie", r => r.pos.includes("DEF") && !r.g ? 3.2 : 0, () => "Defensa, sin goles: lo suyo es otra cosa"],
-  ["Nunca da un balón por perdido", (r, c) => r.pj >= 3 && c.loss >= .5 ? 1.8 : 0, r => `Pierde el ${pct(r.l, r.pj)} % y vuelve cada semana`],
-  ["Sabe lo que es ganar", (r, c) => r.pj >= 3 && c.wr >= .5 ? 1.6 : 0, r => `Gana el ${pct(r.w, r.pj)} % de sus partidos`],
-  ["Va y viene, pero siempre suma", (r, c) => c.share <= .45 ? 1.6 : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
-  ["Nueve de área", r => r.pos.includes("ATQ") ? 1.5 : 0, () => "Delantero de la plantilla"],
-  ["Gol de vez en cuando, pero qué gol", (r, c) => r.g >= 1 && c.gpm < .3 ? 1.4 : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
-  ["Generoso: los goles, para los demás", r => r.g ? 0 : 1.3, r => `Ningún gol en ${parts(r.apps)}`],
-  ["El que piensa por todos desde el medio", r => r.pos.includes("MED") ? 1.2 : 0, () => "Centrocampista de la plantilla"]
-];
-/** Motes para cualquiera, por si ya no queda uno que le vaya mejor. */
-const MOTES_GENERALES = ["Pieza clave del vestuario", "El alma del tercer tiempo", "Siempre llega justo", "Compañero de los buenos", "Cumple y no se queja",
-  "Corre por dos", "Pone la tranquilidad", "Se entrega hasta el final", "Siempre suma, aunque no lo parezca", "El que trae el buen rollo",
-  "Trabajador incansable", "Fiel escudero del equipo", "Más listo de lo que parece", "Una apuesta segura", "Discreto pero imprescindible",
-  "Siempre dispuesto", "Pierna fuerte, corazón mayor", "Entra y cambia el ritmo", "Capitán sin brazalete", "El que ordena el desorden",
-  "Veterano del barro", "Aparece y se nota", "Vestuario feliz", "El que nunca se queja del césped", "Sin él no es lo mismo"];
-/** Motes que dicen lo mismo con otras palabras (goles, victorias, asistencia, derrotas, posición): nadie se lleva dos de la misma familia. */
-const MOTE_FAMILIA = { 0: "gol", 2: "gol", 16: "gol", 3: "gana", 13: "gana", 4: "viene", 9: "viene", 14: "viene", 8: "pierde", 12: "pierde", 10: "pos", 15: "pos", 18: "pos" };
-const NICKS_PER_CROMO = 2;
 
-/** Dos motes distintos para cada cromo, con su porqué. Se reparten por rondas (primero uno para cada uno, luego el segundo),
-    de mayor a menor encaje, sin repetir mote entre cromos ni familia en el mismo cromo. Si ya no queda uno que le vaya,
-    recibe un mote general, que no lleva porqué (no sale de sus números). Devuelve { id: [{ nick, why }] }. */
+/* Motes de la plantilla: [mote, familia, encaje(r, c), porqué(r, c)]. Todos salen de sus números. El encaje es 0 si no le va
+   y, si le va, mayor cuanto mejor le queda; c son sus proporciones (asistencia, victorias, empates, derrotas, goles por partido) y n, los partidos del año.
+   Los de goles se pueden repetir entre cromos y siempre hay uno que encaja (cubren de 0 goles a más de 1 por partido);
+   los demás no se repiten, y «Viene más que falta» y compañía cubren a cualquiera por su asistencia. */
+const MOTES = [
+  ["Delantero centro de los de antes", "gol", (r, c) => c.gpm >= 1 ? 4 + c.gpm : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
+  ["Hat-trick en el bolsillo", "gol", r => r.hat ? 3.5 + r.hat / 10 : 0, r => r.hat > 1 ? `${r.hat} hat-tricks este año` : "Un hat-trick este año"],
+  ["Defensa con alma de delantero", "gol", r => r.pos.includes("DEF") && r.g >= 2 ? 3.6 : 0, r => `Defensa y aun así, ${goles(r.g)}`],
+  ["Olfato de gol", "gol", (r, c) => c.gpm >= .5 ? 3 + c.gpm : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
+  ["Siempre ronda el gol", "gol", (r, c) => c.gpm >= .3 && c.gpm < .5 ? 2 : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
+  ["Gol de vez en cuando, pero qué gol", "gol", (r, c) => r.g >= 1 && c.gpm < .3 ? 1.4 : 0, r => `${goles(r.g)} en ${parts(r.apps)}`],
+  ["Generoso: los goles, para los demás", "gol", r => r.g ? 0 : 1.3, r => `Ningún gol en ${parts(r.apps)}`],
+  ["Talismán: si viene, se gana", "gana", (r, c) => r.pj >= 3 && c.wr >= .65 ? 3 + c.wr : 0, r => `Gana el ${pct(r.w, r.pj)} % de sus partidos`],
+  ["Sabe lo que es ganar", "gana", (r, c) => r.pj >= 3 && c.wr >= .5 ? 1.6 : 0, r => `Gana el ${pct(r.w, r.pj)} % de sus partidos`],
+  ["Imparable mientras duró", "racha", r => r.best >= 3 ? 2.5 + r.best / 10 : 0, r => `${r.best} victorias seguidas`],
+  ["Rey del empate", "empata", (r, c) => r.pj >= 3 && c.draw >= .3 ? 3 + c.draw : 0, r => `Empata el ${pct(r.d, r.pj)} % de sus partidos`],
+  ["Ni frío ni calor: gana y pierde por igual", "igual", (r, c) => r.pj >= 3 && Math.abs(c.wr - c.loss) <= .15 ? 1.7 : 0, r => `${cnt(r.w, "victoria", "victorias")} y ${cnt(r.l, "derrota", "derrotas")}`],
+  ["Corazón de equipo, aunque el marcador no acompañe", "pierde", (r, c) => r.pj >= 3 && c.wr <= .3 ? 2 + (.3 - c.wr) : 0, r => r.w ? `Gana el ${pct(r.w, r.pj)} %, pero no falta` : "Aún sin ganar, pero no falta"],
+  ["Nunca da un balón por perdido", "pierde", (r, c) => r.pj >= 3 && c.loss >= .5 ? 1.8 : 0, r => `Pierde el ${pct(r.l, r.pj)} % y vuelve cada semana`],
+  ["No falla ni con fiebre", "viene", (r, c) => c.share >= .85 ? 3 + c.share : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
+  ["De los de siempre", "viene", (r, c) => c.share >= .7 ? 2 + c.share : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
+  ["Viene más que falta", "viene", (r, c) => c.share > .45 && c.share < .7 ? 1 : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
+  ["Va y viene, pero siempre suma", "viene", (r, c) => c.share <= .45 ? 1.6 : 0, (r, c) => `Ha venido a ${r.apps} de ${parts(c.n)}`],
+  ["Manos seguras", "pos", r => r.pos.includes("POR") ? 4.2 : 0, () => "Portero de la plantilla"],
+  ["Muro: lo suyo es que no pase nadie", "pos", r => r.pos.includes("DEF") && !r.g ? 3.2 : 0, () => "Defensa, sin goles: lo suyo es otra cosa"],
+  ["Nueve de área", "pos", r => r.pos.includes("ATQ") ? 1.5 : 0, () => "Delantero de la plantilla"],
+  ["El que piensa por todos desde el medio", "pos", r => r.pos.includes("MED") ? 1.2 : 0, () => "Centrocampista de la plantilla"]
+];
+
+/** Dos motes para cada cromo, los dos sacados de sus números: uno de goles (se pueden repetir entre cromos) y otro de lo demás
+    (victorias, asistencia, posición…), que no se repite mientras quede alguno que le encaje; si ya no queda, se repite el que mejor le vaya.
+    Salen ordenados de mayor a menor encaje. Devuelve { id: [{ nick, why }] }. */
 function assignNicks(squad, d) {
-  const texts = [...MOTES.map(m => m[0]), ...MOTES_GENERALES], jitter = str => { let h = 0; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) | 0; return (Math.abs(h) % 1000) / 25000; };
-  const pairs = [], props = {};
-  squad.forEach((r, i) => {
+  const props = {}, fits = {};
+  squad.forEach(r => {
     const c = props[r.id] = { n: d.ms.length, share: r.apps / d.ms.length, wr: r.pj ? r.w / r.pj : 0, draw: r.pj ? r.d / r.pj : 0, loss: r.pj ? r.l / r.pj : 0, gpm: r.g / Math.max(r.apps, 1) };
-    MOTES.forEach(([, fit], k) => { const f = fit(r, c); if (f > 0) pairs.push([f, i, k]); });
-    MOTES_GENERALES.forEach((t, k) => pairs.push([.05 + jitter(r.id + t), i, MOTES.length + k]));   // el repartido «al azar» siempre sale igual
+    fits[r.id] = MOTES.map(([, , fit], k) => [fit(r, c), k]).filter(([f]) => f > 0).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
   });
-  pairs.sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2]);
-  const mine = Object.fromEntries(squad.map(r => [r.id, []])), fams = Object.fromEntries(squad.map(r => [r.id, new Set()])), used = new Set();
-  const why = (r, k) => k < MOTES.length ? MOTES[k][2](r, props[r.id]) : "";
-  for (let round = 1; round <= NICKS_PER_CROMO; round++) {
-    pairs.forEach(([, i, k]) => {
-      const r = squad[i], fam = MOTE_FAMILIA[k];
-      if (mine[r.id].length >= round || used.has(k) || (fam && fams[r.id].has(fam))) return;
-      mine[r.id].push({ nick: texts[k], why: why(r, k) }); used.add(k); if (fam) fams[r.id].add(fam);
-    });
-    // Más cromos que motes: se repite un general que ese no tenga
-    squad.forEach(r => { if (mine[r.id].length < round) mine[r.id].push({ nick: MOTES_GENERALES.find(t => !mine[r.id].some(x => x.nick === t)), why: "" }); });
-  }
-  return mine;
+  const pick = {}, used = new Set(), isGoal = k => MOTES[k][1] === "gol";
+  squad.forEach(r => { pick[r.id] = [fits[r.id].find(([, k]) => isGoal(k))]; });   // de goles siempre hay uno
+  // El otro: reparto de mayor a menor encaje entre toda la plantilla, sin repetir
+  squad.flatMap((r, i) => fits[r.id].filter(([, k]) => !isGoal(k)).map(([f, k]) => [f, i, k])).sort((a, b) => b[0] - a[0] || a[1] - b[1] || a[2] - b[2])
+    .forEach(([f, i, k]) => { const id = squad[i].id; if (pick[id].length < 2 && !used.has(k)) { pick[id].push([f, k]); used.add(k); } });
+  squad.forEach(r => { if (pick[r.id].length < 2) { const alt = fits[r.id].find(([, k]) => !isGoal(k)); if (alt) pick[r.id].push(alt); } });
+  return Object.fromEntries(squad.map(r => [r.id, pick[r.id].filter(Boolean).sort((a, b) => b[0] - a[0])
+    .map(([, k]) => ({ nick: MOTES[k][0], why: MOTES[k][3](r, props[r.id]) }))]));
 }
 
 /** Historias del Rewind de un año: [{ kind, emoji, kicker, title, big, sub, lines }]. null si no hay partidos. */
