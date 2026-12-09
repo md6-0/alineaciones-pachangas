@@ -129,12 +129,12 @@ function closeness(m) {
   return `<span class="simtag${diff >= 4 ? " bad" : diff <= 1 ? " good" : ""}">${tag}</span>`;
 }
 function simHTML(x, now) {
-  const m = x.m, side = t => (m[t] || []).map(p => `<span${now.has(p.id) ? "" : ' class="gone"'}>${esc(nameOfId(p.id) || p.name)}</span>`).join(", ");
+  const m = x.m, side = t => (m[t] || []).map(p => `<span class="${now.has(p.id) ? "here" : "gone"}">${esc(nameOfId(p.id) || p.name)}</span>`).join("");
   return `<article class="simm">
     <header><b>${esc(fmtDate(m.date || m.id))}</b><span>${x.both} de ${now.size} coinciden</span></header>
     <p class="simres">Blanco ${m.score.W} – ${m.score.D} Oscuro ${closeness(m)}</p>
-    <p class="simteam"><span class="sw W"></span><span>${side("W")}</span></p>
-    <p class="simteam"><span class="sw D"></span><span>${side("D")}</span></p>
+    <p class="simteam"><span class="sw W"></span><span class="simnames">${side("W")}</span></p>
+    <p class="simteam"><span class="sw D"></span><span class="simnames">${side("D")}</span></p>
     ${x.missing.length ? `<p class="hint">No jugaron ese día (se reparten donde haga falta): ${esc(x.missing.map(nameOfId).join(", "))}</p>` : ""}
     <button type="button" class="btn" data-simuse="${esc(m.id)}">Hacer equipos así</button>
   </article>`;
@@ -142,7 +142,7 @@ function simHTML(x, now) {
 function openSimilar() {
   const ids = signupIds(), now = new Set(ids), list = similarMatches(ids);
   $("#simintro").textContent = ids.length < 4 ? "Apunta al menos a 4 personas para comparar."
-    : list.length ? "Con esta gente, los partidos más parecidos fueron estos. En recuadro gris, quien jugó entonces pero no está apuntado ahora."
+    : list.length ? "Con esta gente, los partidos más parecidos fueron estos. En verde, quien está apuntado ahora; el resto jugó aquel día pero ahora no viene."
     : "No hay partidos con resultado en los que coincida al menos la mitad de esta lista.";
   $("#simlist").innerHTML = ids.length < 4 ? "" : list.map(x => simHTML(x, now)).join("");
   $("#simdlg").showModal();

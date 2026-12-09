@@ -20,7 +20,7 @@ const r = (a, b) => [...Array(b - a + 1).keys()].map(i => a + i);
   const items = page.locator('#simlist .simm');
   ok('dos partidos parecidos, del más al menos', (await items.count()) === 2 && /4 oct/.test(await items.nth(0).innerText()) && /8 nov/.test(await items.nth(1).innerText()));
   ok('cuántos coinciden y el resultado', /12 de 12 coinciden/.test(await items.nth(0).innerText()) && /Empate/.test(await items.nth(0).innerText()) && /Desequilibrado/.test(await items.nth(1).innerText()));
-  ok('en gris quien no está apuntado ahora', (await items.nth(0).locator('.gone').count()) === 2);
+  ok('en verde quien está apuntado; el resto, apagado', (await items.nth(0).locator('.here').count()) === 12 && (await items.nth(0).locator('.gone').count()) === 2);
   await items.nth(0).locator('[data-simuse]').click(); await page.waitForTimeout(300);
   const t = await page.evaluate(() => ({ W: idsOf('W'), D: idsOf('D'), saved: !!savedLayout, open: document.querySelector('#simdlg').open }));
   ok('equipos 6 y 6, guardados como retocados', t.W.length === 6 && t.D.length === 6 && t.saved && !t.open, JSON.stringify(t));
