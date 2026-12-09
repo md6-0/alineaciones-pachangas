@@ -45,6 +45,9 @@
 .simnames{display:flex;flex-wrap:wrap;gap:6px}
 .simnames span{padding:2px 8px;border-radius:6px;line-height:1.45}
 .simnames .here{background:rgba(154,214,176,.2);color:var(--fg);box-shadow:0 0 0 1px rgba(154,214,176,.35) inset}
+.simmiss{grid-template-columns:1fr}
+.simlbl{font-size:.78rem;color:var(--muted)}
+.simnames .miss{background:rgba(245,178,107,.2);color:#ffd9b0;box-shadow:0 0 0 1px rgba(245,178,107,.45) inset}
 .simnames .gone{color:var(--faint);opacity:.85}
 .simm .btn{margin-top:4px}
 
