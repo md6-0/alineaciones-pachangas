@@ -127,7 +127,7 @@
               <button type="button" data-what="lineup" aria-pressed="true">Alineación</button><button type="button" data-what="teams" aria-pressed="false">Equipos</button>
             </div></div>
             <a class="s-wa" id="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small class="wtxt">Alineación en texto</small></a>
-            <button type="button" class="s-share" id="shareimg">Compartir imagen<small>WhatsApp, Telegram…</small></button>
+            <button type="button" class="s-share" id="shareimg">Compartir imagen</button>
           </div>
         </div>
       </div>
@@ -146,12 +146,12 @@
         <div class="share">
           <button class="btn" id="paybtn" type="button" aria-haspopup="true" aria-expanded="false">Quién falta ▾</button>
           <div class="smenu" id="paymenu" hidden>
-            <a class="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small>Quién falta por pagar</small></a>
-            <button type="button" class="s-copy">Copiar<small>Para pegarlo donde quieras</small></button>
+            <a class="s-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            <button type="button" class="s-copy">Copiar</button>
           </div>
         </div>
       </div>
-      <p class="hint">Solo lo ves tú. Toca a cada uno cuando te pague. La pista se reparte entre todos los que jugaron, banquillo incluido.</p>
+      <p class="hint">Toca a cada uno cuando te pague.</p>
       <div class="paylist" id="paylist"></div>
     </div>
     <div id="p-opc" data-subsec="opc">
@@ -172,21 +172,20 @@
         <details class="optrow edit-only" id="migrate" hidden>
           <summary class="osum"><span class="otitle">Datos de este dispositivo</span></summary>
           <div class="obody">
-            <p class="hint">Este móvil tiene jugadores e historial guardados de antes de usar el servidor. Súbelos para que los vea todo el mundo: sustituyen a los del servidor.</p>
+            <p class="hint">Este móvil tiene datos de antes del servidor. Al subirlos, sustituyen a los del servidor.</p>
             <button class="btn" id="migbtn" type="button">Subir los datos de este dispositivo</button>
           </div>
         </details>
         <details class="optrow edit-only">
           <summary class="osum"><span class="otitle">Nombre del grupo</span><span class="oval" id="grpval"></span></summary>
           <div class="obody">
-            <p class="hint">Sale encima del título y en la imagen.</p>
             <input type="text" id="groupname" class="textopt" maxlength="40" aria-label="Nombre del grupo">
           </div>
         </details>
         <details class="optrow edit-only">
           <summary class="osum"><span class="otitle">Formato</span><span class="oval" id="modeval"></span></summary>
           <div class="obody">
-            <p class="hint">Al cambiarlo, la alineación vuelve a salir sola.</p>
+            <p class="hint">Deshace los retoques de la alineación.</p>
             <div class="seg" id="modeseg" role="group" aria-label="Formato">
               <button type="button" id="m7" data-mode="7">7 vs 7</button>
               <button type="button" id="m8" data-mode="8">8 vs 8</button>
@@ -198,20 +197,19 @@
           <summary class="osum"><span class="otitle">Estadísticas</span><span class="oval" id="statsval"></span></summary>
           <div class="obody">
             <label class="switch"><input type="checkbox" role="switch" id="statsonce"><span class="sw-track" aria-hidden="true"></span><span>Dejar fuera a quien solo ha venido a un partido</span></label>
-            <p class="hint">Afecta a Stats, a la tabla de Jugadores, a las imágenes y fichas y a la carrera, las estadísticas del año y los hat-tricks del Rewind. Lo ve igual todo el mundo.</p>
+            <p class="hint">Se aplica para todos: Stats, Jugadores y Rewind.</p>
           </div>
         </details>
         <details class="optrow edit-only">
           <summary class="osum"><span class="otitle">Mensaje de pagos</span><span class="oval" id="payhowval"></span></summary>
           <div class="obody">
-            <p class="hint">Cómo os pueden pagar. Sale debajo de «Pagos pendientes:» en el mensaje de Quién falta. Se guarda solo en este dispositivo.</p>
+            <p class="hint">Sale en el mensaje de Quién falta. Solo en este dispositivo.</p>
             <input type="text" id="payhow" class="textopt" maxlength="80" placeholder="Bizum al 600 000 000 o efectivo 🤑" aria-label="Cómo pagar">
           </div>
         </details>
         <details class="optrow backup edit-only">
           <summary class="osum"><span class="otitle">Copia de seguridad</span></summary>
           <div class="obody">
-            <p class="hint">Jugadores e historial en un archivo, para restaurarlos aquí o en otro dispositivo.</p>
             <div class="btns">
               <button class="btn ghost" id="bk-down" type="button">Descargar copia</button>
               <button class="btn ghost" id="bk-up" type="button">Restaurar copia</button>
@@ -223,12 +221,12 @@
         <details class="optrow edit-only">
           <summary class="osum"><span class="otitle">Borrar todos los datos</span></summary>
           <div class="obody">
-            <p class="hint" id="wipehint">Elimina jugadores, historial y ajustes de este dispositivo. No se puede deshacer: descarga antes una copia.</p>
+            <p class="hint" id="wipehint">No se puede deshacer.</p>
             <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
           </div>
         </details>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.57.4</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga · versión 2.58.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 
@@ -253,7 +251,6 @@
   <dialog id="fichadlg" aria-labelledby="fichatitle">
     <form method="dialog" id="fichaform">
       <h2 id="fichatitle">Fichas de jugador</h2>
-      <p class="hint">Marca a quien quieras y se crea una imagen con sus estadísticas para cada uno.</p>
       <div class="fichatools"><button type="button" class="btn ghost" id="fichaall">Marcar todos</button><button type="button" class="btn ghost" id="fichanone">Ninguno</button></div>
       <div class="fichalist" id="fichalist"></div>
       <div class="fichaact"><button type="button" class="btn ghost" id="fichacancel">Cancelar</button><button type="button" class="btn" id="fichago" disabled>Crear fichas</button></div>
@@ -270,7 +267,7 @@
           <button type="button" data-swhat="scorers" aria-pressed="true">Goleadores</button><button type="button" data-swhat="all" aria-pressed="false">Las 3 tablas</button>
         </div></div>
         <a class="s-wa" href="#" target="_blank" rel="noopener">WhatsApp<small class="swtxt">Goleadores en texto</small></a>
-        <button type="button" class="s-share">Compartir imagen<small>WhatsApp, Telegram…</small></button>
+        <button type="button" class="s-share">Compartir imagen</button>
       </div>
     </div></div>
     <div id="stats" data-subsec="goles pj gep"></div>
@@ -289,7 +286,6 @@
       <div class="ptools edit-only" data-subsec="fijos wild"><button class="btn" id="addopen" type="button">Añadir jugador</button></div>
       <div class="plistwrap" id="plist" data-subsec="fijos wild"></div>
       <div class="attend" id="attend" data-subsec="asis"></div>
-      <p class="hint edit-only" id="phint" data-subsec="fijos wild">Los cambios se guardan al salir de cada casilla. Marca varias posiciones si alguien es polivalente. Fijos son los de siempre; wildcards, quienes se apuntan alguna vez y aún no se sabe si serán fijos (pásalos de una lista a otra con el botón de cada fila). En cada equipo va a la portería quien tenga la posición POR.</p>
     </div>
   </section>
 </div>

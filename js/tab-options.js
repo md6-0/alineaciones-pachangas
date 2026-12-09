@@ -8,15 +8,12 @@ const UPLOADED_KEY = "pach-subido";   // ya se subieron al servidor los datos de
 /** Con servidor: entrar o salir, y la opción de subir los datos que hubiera en el dispositivo. */
 function paintAccount() {
   $("#account").hidden = !db.cloud;
-  $("#wipehint").textContent = db.cloud
-    ? "Elimina jugadores, historial y ajustes del servidor, para todo el mundo. No se puede deshacer: descarga antes una copia."
-    : "Elimina jugadores, historial y ajustes de este dispositivo. No se puede deshacer: descarga antes una copia.";
+  $("#wipehint").textContent = db.cloud ? "Borra los datos del servidor, para todo el mundo. No se puede deshacer." : "No se puede deshacer.";
   if (!db.cloud) return;
   const u = db.user;
   $("#loginform").hidden = !!u; $("#logged").hidden = !u;
-  $("#acchint").textContent = u ? `Has entrado como ${u.email}: puedes cambiar los datos. Los demás solo los ven.`
-    : "Solo quien organiza cambia los datos. Los demás ven la app sin poder tocar nada.";
-  $("#accuid").hidden = !u; $("#accuid").textContent = u ? `Tu UID (para añadirlo a las reglas de Firebase): ${u.uid}` : "";
+  $("#acchint").textContent = u ? `Has entrado como ${u.email}.` : "Solo para quien organiza.";
+  $("#accuid").hidden = !u; $("#accuid").textContent = u ? `UID: ${u.uid}` : "";
   $("#accval").textContent = u ? "Has entrado" : "Sin entrar";
   if (!u && !$("#account").dataset.shown) { $("#account").open = true; $("#account").dataset.shown = "1"; }   // para entrar, abierto la primera vez
   let uploaded = false; try { uploaded = !!localStorage.getItem(UPLOADED_KEY); } catch {}

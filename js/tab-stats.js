@@ -25,5 +25,5 @@ function renderStats() {
     ${statCard("Partidos jugados", played, r => r.pj, [["PJ", "big", r => r.pj]], noResult, "pj")}
     ${statCard("Ganados, empatados y perdidos", record, r => r.w + "/" + r.l + "/" + r.d, [["G", "win", r => r.w], ["E", "", r => r.d], ["P", "", r => r.l]], noResult, "gep")}
   </div>
-  <p class="hint stats-note" data-subsec="pj gep">Partidos jugados y G/E/P cuentan solo los partidos con el resultado de los dos equipos apuntado (${withResult} de ${matches.length}); los suplentes de ese día cuentan como jugadores. Los goles cuentan siempre.${statsSkipOnce() ? " Quien solo ha venido a un partido no sale." : ""}</p>`;
+  <p class="hint stats-note" data-subsec="pj gep">PJ y G/E/P: partidos con resultado (${withResult} de ${matches.length}).</p>`;
 }

@@ -35,7 +35,7 @@ function renderRewindBox() {
     <div class="btns"><select id="rwyear" aria-label="Año">${years.map(y => `<option${y === sel ? " selected" : ""}>${y}</option>`).join("")}</select>
       <button class="btn ghost" type="button" data-rw="${sel}">Ver</button>
       ${pub === sel ? `<button class="btn ghost" type="button" id="rwpub" data-pub="">Retirar</button>` : `<button class="btn" type="button" id="rwpub" data-pub="${sel}">Publicar para todos</button>`}</div>
-    <p class="hint">${pub ? `Publicado: el de ${pub}. Todos lo ven en Estadísticas.` : "Sin publicar: solo lo ves tú. Revísalo y publícalo cuando quieras."}</p></section>`;
+    <p class="hint">${pub ? `Publicado el de ${pub}.` : "Sin publicar: solo lo ves tú."}</p></section>`;
 }
 let rwBoxYear = null;
 

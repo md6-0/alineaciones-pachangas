@@ -26,6 +26,11 @@ const r = (a, b) => [...Array(b - a + 1).keys()].map(i => a + i);
   const t = await page.evaluate(() => ({ W: idsOf('W'), D: idsOf('D'), saved: !!savedLayout, open: document.querySelector('#simdlg').open }));
   ok('equipos 6 y 6, guardados como retocados', t.W.length === 6 && t.D.length === 6 && t.saved && !t.open, JSON.stringify(t));
   ok('cada uno donde jugó aquel día (salvo uno que pasa para igualar)', t.D.filter(id => +id.split('-')[1] >= 8).length === 5 && t.W.every(id => +id.split('-')[1] <= 7));
+  // Quien no jugó aquel día empieza en el banquillo
+  await page.click('#simteams'); await page.waitForTimeout(150);
+  const use2 = page.locator('#simlist .simm').nth(1).locator('[data-simuse]'); await use2.click(); await use2.click(); await page.waitForTimeout(300);
+  const b = await page.evaluate(() => ({ bench: Object.keys(layout).filter(id => layout[id].zone === 'bench').sort(), n: Object.keys(layout).length }));
+  ok('quien no jugó aquel día, al banquillo', b.n === 12 && b.bench.join() === ['jugador-11', 'jugador-12', 'jugador-7', 'jugador-8', 'jugador-9', 'jugador-10'].sort().join(), JSON.stringify(b));
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close(); done();
 })();

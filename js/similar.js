@@ -38,11 +38,15 @@ function teamsLike(m, list) {
   return { A, B };
 }
 
-/** Coloca en la pizarra los equipos parecidos a los de un partido y los guarda como alineación retocada. */
+/** Coloca en la pizarra los equipos parecidos a los de un partido (quien no jugó aquel día, en el banquillo) y los guarda como alineación retocada. */
 function useTeamsLike(m) {
   const res = teamsLike(m, P.filter(p => isSignedUp(p.id)));
+  // Quien no jugó aquel día empieza en el banquillo del equipo que le toca, para moverlo a mano al equilibrar
+  const was = new Set(["W", "D"].flatMap(t => (m[t] || []).map(p => p.id))), played = p => was.has(p.id);
   layout = {};
-  place("W", res.A); place("D", res.B);
+  place("W", res.A.filter(played)); place("D", res.B.filter(played));
+  res.A.filter(p => !played(p)).forEach(p => { layout[p.id] = { team: "W", zone: "bench" }; });
+  res.B.filter(p => !played(p)).forEach(p => { layout[p.id] = { team: "D", zone: "bench" }; });
   shuffleSeed = 0;
   return keepBoard();
 }

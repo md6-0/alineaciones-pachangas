@@ -51,8 +51,8 @@ const slotsHTML = team => freeSlots(team).map(s => `<div class="slot" style="lef
 /** Arriba de los equipos (solo quien organiza): cómo se han hecho y, si están retocados a mano o mezclados, rehacerlos. */
 function teamToolsHTML() {
   if (!canEdit()) return "";
-  const note = savedLayout ? "Alineación retocada a mano" : shuffleSeed ? "Equipos mezclados, equilibrados por posiciones" : "Equipos equilibrados por posiciones";
-  return `<div class="ttools edit-only"><span>${note}</span><span class="tbtns"><button type="button" class="btn ghost" id="shuffleteams">🔀 Mezclar equipos</button>`
+  const note = savedLayout ? "Retocada a mano" : shuffleSeed ? "Mezclados" : "";
+  return `<div class="ttools edit-only">${note ? `<span>${note}</span>` : ""}<span class="tbtns"><button type="button" class="btn ghost" id="shuffleteams">🔀 Mezclar equipos</button>`
     + `${savedLayout || shuffleSeed ? '<button type="button" class="btn ghost" id="autoteams">Rehacer equipos</button>' : ""}</span>`
     + `<button type="button" class="btn ghost" id="simteams">🔎 Comparar con partidos jugados</button></div>`;
 }
@@ -135,14 +135,14 @@ function simHTML(x, now) {
     <p class="simres">Blanco ${m.score.W} – ${m.score.D} Oscuro ${closeness(m)}</p>
     <p class="simteam"><span class="sw W"></span><span class="simnames">${side("W")}</span></p>
     <p class="simteam"><span class="sw D"></span><span class="simnames">${side("D")}</span></p>
-    ${x.missing.length ? `<p class="simteam simmiss"><span class="simlbl">Apuntados que no jugaron ese día (se reparten donde haga falta)</span><span class="simnames">${x.missing.map(id => `<span class="miss">${esc(nameOfId(id))}</span>`).join("")}</span></p>` : ""}
+    ${x.missing.length ? `<p class="simteam simmiss"><span class="simlbl">Apuntados que no jugaron ese día (empiezan en el banquillo)</span><span class="simnames">${x.missing.map(id => `<span class="miss">${esc(nameOfId(id))}</span>`).join("")}</span></p>` : ""}
     <button type="button" class="btn" data-simuse="${esc(m.id)}">Hacer equipos así</button>
   </article>`;
 }
 function openSimilar() {
   const ids = signupIds(), now = new Set(ids), list = similarMatches(ids);
   $("#simintro").textContent = ids.length < 4 ? "Apunta al menos a 4 personas para comparar."
-    : list.length ? "Con esta gente, los partidos más parecidos fueron estos. En verde, quien coincide; sin recuadro, quien jugó pero ahora no viene; en naranja, apuntados que no jugaron ese día."
+    : list.length ? "Verde: están apuntados · Naranja: apuntados que no jugaron ese día."
     : "No hay partidos con resultado en los que coincida al menos la mitad de esta lista.";
   $("#simlist").innerHTML = ids.length < 4 ? "" : list.map(x => simHTML(x, now)).join("");
   $("#simdlg").showModal();
