@@ -64,7 +64,7 @@ function teamHTML(team) {
       <div class="tname"><span class="sw ${team}"></span>${TEAMS[team]}</div>
     </div>
     <p class="tsub">${pitchIds(team).length} en el campo</p>
-    <div class="bench" data-team="${team}">${bench.length ? bench.map(magHTML).join("") : `<span class="empty">Banquillo vacío${canEdit() ? " · suelta aquí un imán" : ""}</span>`}</div>
+    <div class="bench" data-team="${team}">${bench.length ? bench.map(magHTML).join("") : `<span class="empty">Banquillo vacío</span>`}</div>
   </section>`;
 }
 
