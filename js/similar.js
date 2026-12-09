@@ -10,7 +10,7 @@ function similarMatches(ids, limit = 3) {
     .map(m => {
       const W = (m.W || []).map(p => p.id), D = (m.D || []).map(p => p.id), all = new Set([...W, ...D]);
       const both = ids.filter(id => all.has(id)).length;
-      return { m, both, sim: both / new Set([...ids, ...all]).size, missing: ids.filter(id => !all.has(id)) };
+      return { m, both, total: all.size, sim: both / new Set([...ids, ...all]).size, missing: ids.filter(id => !all.has(id)) };
     })
     .filter(x => x.both >= 2 && x.both * 2 >= ids.length)
     .sort((a, b) => b.sim - a.sim || String(b.m.date || b.m.id).localeCompare(String(a.m.date || a.m.id)))

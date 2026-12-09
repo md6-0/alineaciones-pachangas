@@ -19,7 +19,7 @@ const r = (a, b) => [...Array(b - a + 1).keys()].map(i => a + i);
   await page.click('#simteams'); await page.waitForTimeout(150);
   const items = page.locator('#simlist .simm');
   ok('dos partidos parecidos, del más al menos', (await items.count()) === 2 && /4 oct/.test(await items.nth(0).innerText()) && /8 nov/.test(await items.nth(1).innerText()));
-  ok('cuántos coinciden y el resultado', /12 de 12 coinciden/.test(await items.nth(0).innerText()) && /Empate/.test(await items.nth(0).innerText()) && /Desequilibrado/.test(await items.nth(1).innerText()));
+  ok('cuántos coinciden y el resultado', /12 de 14 están apuntados/.test(await items.nth(0).innerText()) && /Empate/.test(await items.nth(0).innerText()) && /Desequilibrado/.test(await items.nth(1).innerText()));
   ok('en verde quien está apuntado; el resto, apagado y detrás', (await items.nth(0).locator('.here').count()) === 12 && (await items.nth(0).locator('.gone').count()) === 2 && await items.nth(0).locator('.simteam').first().evaluate(p => !p.querySelector('.gone + .here')));
   ok('apuntados que no jugaron, en naranja', (await items.nth(1).locator('.miss').count()) === 6);
   await items.nth(0).locator('[data-simuse]').click(); await page.waitForTimeout(300);

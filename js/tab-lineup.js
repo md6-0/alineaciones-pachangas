@@ -131,7 +131,7 @@ function closeness(m) {
 function simHTML(x, now) {
   const m = x.m, side = t => (m[t] || []).slice().sort((a, b) => now.has(b.id) - now.has(a.id)).map(p => `<span class="${now.has(p.id) ? "here" : "gone"}">${esc(nameOfId(p.id) || p.name)}</span>`).join("");
   return `<article class="simm">
-    <header><b>${esc(fmtDate(m.date || m.id))}</b><span>${x.both} de ${now.size} coinciden</span></header>
+    <header><b>${esc(fmtDate(m.date || m.id))}</b><span>${x.both} de ${x.total} están apuntados</span></header>
     <p class="simres">Blanco ${m.score.W} – ${m.score.D} Oscuro ${closeness(m)}</p>
     <p class="simteam"><span class="sw W"></span><span class="simnames">${side("W")}</span></p>
     <p class="simteam"><span class="sw D"></span><span class="simnames">${side("D")}</span></p>
