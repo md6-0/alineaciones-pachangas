@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0f2017">
 <meta name="description" content="La pachanga del grupo: lista para apuntarse, equipos equilibrados, historial y estadísticas.">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/intro.css">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Mi pachanga</title>
@@ -23,6 +24,7 @@
 
 <!-- Scripts clásicos en orden de dependencia (ver README → Cómo está organizado el código). -->
 <!-- La base -->
+<script defer src="js/intro.js"></script>
 <script defer src="js/util.js"></script>
 <script defer src="js/sample-squad.js"></script>
 <script defer src="js/firebase-config.js"></script>
@@ -69,6 +71,13 @@
 <script defer src="js/main.js"></script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="in-roll"><svg class="in-ico" viewBox="-315 -315 630 630">
+<defs><clipPath id="in-clip"><circle r="240"/></clipPath></defs>
+<circle class="in-ring" r="315" fill="#284e39"/><circle r="240" fill="#9ad6b0"/>
+<g class="in-pitch" fill="none" stroke="#0f2017" stroke-width="26"><rect x="-118" y="-141" width="236" height="282" rx="30"/><line x1="-118" y1="0" x2="118" y2="0"/><circle r="38"/></g>
+<g class="in-ball" clip-path="url(#in-clip)" fill="#0f2017" stroke="#0f2017" stroke-width="12" stroke-linejoin="round"><polygon points="0.0,-64.0 60.9,-19.8 37.6,51.8 -37.6,51.8 -60.9,-19.8"/><line x1="0.0" y1="-64.0" x2="0.0" y2="-190.0"/><polygon points="0.0,-186.0 -68.5,-235.8 -42.3,-316.2 42.3,-316.2 68.5,-235.8"/><line x1="60.9" y1="-19.8" x2="180.7" y2="-58.7"/><polygon points="176.9,-57.5 203.1,-138.0 287.7,-138.0 313.8,-57.5 245.4,-7.7"/><line x1="37.6" y1="51.8" x2="111.7" y2="153.7"/><polygon points="109.3,150.5 194.0,150.5 220.1,231.0 151.6,280.7 83.2,231.0"/><line x1="-37.6" y1="51.8" x2="-111.7" y2="153.7"/><polygon points="-109.3,150.5 -83.2,231.0 -151.6,280.7 -220.1,231.0 -194.0,150.5"/><line x1="-60.9" y1="-19.8" x2="-180.7" y2="-58.7"/><polygon points="-176.9,-57.5 -245.4,-7.7 -313.8,-57.5 -287.7,-138.0 -203.1,-138.0"/></g>
+</svg></div></div>
+<script>try{if(sessionStorage.getItem("introShown")||!matchMedia("(display-mode: standalone)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("intro").remove();else sessionStorage.setItem("introShown","1")}catch(e){document.getElementById("intro").remove()}</script>
 <div class="wrap">
   <header>
     <div>
@@ -226,7 +235,7 @@
           </div>
         </details>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.58.1</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga · versión 2.59.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 

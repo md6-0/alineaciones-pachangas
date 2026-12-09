@@ -71,6 +71,8 @@ En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias
 2. Instálala: en Android, menú del navegador → *Añadir a pantalla de inicio*; en iPhone, botón *Compartir* → *Añadir a pantalla de inicio*.
 3. Con el servidor ya configurado (como la versión publicada), la app abre con los datos del grupo. Sin servidor, la primera vez la app trae una plantilla de ejemplo de 24 jugadores (Jugador 1, Jugador 2…), suficientes para cualquier formato, con los primeros apuntados y ya colocados en la pizarra, para que pruebes sin preparar nada. Cámbiales el nombre y las posiciones en **Jugadores**, o restaura tu copia en **Admin → Ajustes** si ya tenías datos: la copia sustituye a la plantilla de ejemplo.
 
+Al abrir la app instalada, el icono se convierte en un balón que sale rodando (unos 2 segundos, una vez por sesión; un toque la salta, y no sale en el navegador ni con «reducir movimiento» activado).
+
 Cuando hay una versión nueva, la app la busca sola al volver a ella y cada media hora, y te avisa arriba con un botón **Actualizar**: tú decides cuándo, para que no se recargue mientras escribes.
 
 Sin servidor, los datos se guardan en el navegador de cada dispositivo y, si borras los datos del navegador, se pierden: descarga una copia de vez en cuando, mejor después de cada partido. Con servidor, los datos están en Firebase y el móvil guarda una copia para funcionar sin conexión.
@@ -131,6 +133,7 @@ Si has añadido o renombrado algún archivo, inclúyelo también en la lista `SH
 index.html             estructura de la app y de sus pestañas
 sw.js                  funcionamiento sin conexión y versión
 manifest.webmanifest   datos para instalarla (nombre, iconos, colores)
+css/intro.css, js/intro.js  entrada de la app instalada: el icono se convierte en balón
 icon.svg               el icono (círculo menta con el campo); icon-192.png, icon-512.png e icon-512-maskable.png salen de él
 fonts/                 la tipografía Archivo (woff2) y su licencia (OFL)
 audio/                 sonidos del Rewind: grada.mp3 (ambiente de estadio generado con ElevenLabs, en bucle) , gol-morse.mp3 (freesound_community, Pixabay) y gol-grito.mp3 (El Baúl de los sonidos)

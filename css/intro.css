@@ -1,0 +1,15 @@
+/* Pantalla de entrada al abrir la app instalada: el icono del splash se convierte en balón y sale rodando (js/intro.js) */
+#intro{position:fixed;inset:0;z-index:100;background:#0f2017;display:grid;place-items:center;overflow:hidden;animation:inOut .3s ease-in 2.1s forwards}
+.in-roll{width:240px;height:240px;animation:inRoll 1.4s linear .8s forwards}
+.in-ico{width:100%;height:100%;display:block;overflow:visible;animation:inSpin 1.4s linear .8s forwards}
+.in-ico *{transform-box:fill-box;transform-origin:center}
+.in-ring{animation:inRing .45s ease-in .35s forwards}
+.in-pitch{animation:inPitch .4s ease-in .35s forwards}
+.in-ball{opacity:0;animation:inBall .4s ease-out .55s forwards}
+@keyframes inRing{to{transform:scale(.76);opacity:0}}
+@keyframes inPitch{to{transform:scale(.6) rotate(90deg);opacity:0}}
+@keyframes inBall{from{opacity:0;transform:scale(.8) rotate(-40deg)}to{opacity:1;transform:none}}
+/* Encoge a tamaño de balón, coge carrerilla hacia atrás y sale rodando por la derecha */
+@keyframes inRoll{0%{transform:none;animation-timing-function:ease-in-out}30%{transform:translateX(-24px) scale(.45);animation-timing-function:cubic-bezier(.45,0,.9,.9)}100%{transform:translateX(calc(50vw + 160px)) scale(.45)}}
+@keyframes inSpin{0%{transform:none;animation-timing-function:ease-in-out}30%{transform:rotate(-40deg);animation-timing-function:cubic-bezier(.45,0,.9,.9)}100%{transform:rotate(600deg)}}
+@keyframes inOut{to{opacity:0;visibility:hidden}}
