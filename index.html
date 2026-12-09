@@ -37,6 +37,7 @@
 <script defer src="js/players.js"></script>
 <script defer src="js/teams.js"></script>
 <script defer src="js/formation.js"></script>
+<script defer src="js/similar.js"></script>
 <script defer src="js/matches.js"></script>
 <script defer src="js/next-match.js"></script>
 <script defer src="js/stats.js"></script>
@@ -227,7 +228,7 @@
           </div>
         </details>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.56.2</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga · versión 2.57.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 
@@ -237,6 +238,15 @@
       <input id="newname" type="text" placeholder="Nombre del jugador" aria-label="Nombre del nuevo jugador" maxlength="25">
       <select id="newkind" aria-label="Lista del nuevo jugador"><option value="fijo">Fijo</option><option value="wild">Wildcard</option></select>
       <div class="dlgbtns"><button type="button" class="btn ghost" id="addcancel">Cancelar</button><button class="btn" type="submit">Añadir</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="simdlg" aria-labelledby="simtitle">
+    <form method="dialog">
+      <h2 id="simtitle">Partidos parecidos</h2>
+      <p class="hint" id="simintro"></p>
+      <div class="simlist" id="simlist"></div>
+      <button class="btn ghost" value="close">Cerrar</button>
     </form>
   </dialog>
 

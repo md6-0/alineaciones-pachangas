@@ -24,6 +24,25 @@
 .ttools > span:first-child{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .tbtns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 .tbtns .btn{width:100%}
+#simteams{width:100%}
+#simdlg{border:1px solid var(--line);border-radius:14px;background:var(--folder);color:var(--fg);padding:20px;width:min(92vw,460px);max-height:86vh;box-sizing:border-box}
+#simdlg::backdrop{background:rgba(10,18,14,.65)}
+#simdlg form{display:grid;gap:12px}
+#simdlg h2{margin:0;font-size:1.25rem;font-weight:800;font-stretch:78%;text-transform:uppercase;letter-spacing:.02em}
+#simdlg .hint{margin:0}
+.simlist{display:grid;gap:10px}
+.simm{display:grid;gap:6px;padding:14px;border-radius:12px;background:var(--surface)}
+.simm header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.simm header span{font-size:.8rem;color:var(--muted)}
+.simm p{margin:0}
+.simres{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.simtag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted)}
+.simtag.good{background:var(--accent);color:var(--bg)}
+.simtag.bad{color:#f3a59b}
+.simteam{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:.88rem;line-height:1.35}
+.simteam .sw{margin-top:4px}
+.simteam .gone{color:var(--faint);text-decoration:line-through}
+.simm .btn{margin-top:4px}
 
 /* Cada equipo es una carpeta: el nombre sale por arriba como pestaña del color de su equipación */
 .sec.team{position:relative;border-radius:0 12px 12px 12px;gap:10px}

@@ -53,7 +53,8 @@ function teamToolsHTML() {
   if (!canEdit()) return "";
   const note = savedLayout ? "Alineación retocada a mano" : shuffleSeed ? "Equipos mezclados, equilibrados por posiciones" : "Equipos equilibrados por posiciones";
   return `<div class="ttools edit-only"><span>${note}</span><span class="tbtns"><button type="button" class="btn ghost" id="shuffleteams">🔀 Mezclar equipos</button>`
-    + `${savedLayout || shuffleSeed ? '<button type="button" class="btn ghost" id="autoteams">Rehacer equipos</button>' : ""}</span></div>`;
+    + `${savedLayout || shuffleSeed ? '<button type="button" class="btn ghost" id="autoteams">Rehacer equipos</button>' : ""}</span>`
+    + `<button type="button" class="btn ghost" id="simteams">🔎 Comparar con partidos jugados</button></div>`;
 }
 
 function teamHTML(team) {
@@ -117,6 +118,42 @@ $("#teams").addEventListener("click", e => {
   if (savedLayout && !confirmFirst(b, "¿Perder los retoques?", 3000)) return;
   autoTeams().then(() => toast("Equipos rehechos por posiciones."), () => toast("No se pudieron guardar los equipos."));
   render();
+});
+
+/* ---------- Partidos parecidos (similar.js): con esta gente, qué partidos se parecen más, cómo acabaron y equipos como los de uno ---------- */
+
+const nameOfId = id => (BY[id] && BY[id].n) || id;
+function closeness(m) {
+  const w = m.score.W, d = m.score.D, diff = Math.abs(w - d);
+  const tag = diff === 0 ? "Empate" : diff === 1 ? "Ajustado" : diff <= 3 ? `Por ${diff}` : `Desequilibrado: por ${diff}`;
+  return `<span class="simtag${diff >= 4 ? " bad" : diff <= 1 ? " good" : ""}">${tag}</span>`;
+}
+function simHTML(x, now) {
+  const m = x.m, side = t => (m[t] || []).map(p => `<span${now.has(p.id) ? "" : ' class="gone"'}>${esc(nameOfId(p.id) || p.name)}</span>`).join(", ");
+  return `<article class="simm">
+    <header><b>${esc(fmtDate(m.date || m.id))}</b><span>${x.both} de ${now.size} coinciden</span></header>
+    <p class="simres">Blanco ${m.score.W} – ${m.score.D} Oscuro ${closeness(m)}</p>
+    <p class="simteam"><span class="sw W"></span><span>${side("W")}</span></p>
+    <p class="simteam"><span class="sw D"></span><span>${side("D")}</span></p>
+    ${x.missing.length ? `<p class="hint">No jugaron ese día (se reparten donde haga falta): ${esc(x.missing.map(nameOfId).join(", "))}</p>` : ""}
+    <button type="button" class="btn" data-simuse="${esc(m.id)}">Hacer equipos así</button>
+  </article>`;
+}
+function openSimilar() {
+  const ids = signupIds(), now = new Set(ids), list = similarMatches(ids);
+  $("#simintro").textContent = ids.length < 4 ? "Apunta al menos a 4 personas para comparar."
+    : list.length ? "Con esta gente, los partidos más parecidos fueron estos. En gris, quien jugó entonces pero no está apuntado ahora."
+    : "No hay partidos con resultado en los que coincida al menos la mitad de esta lista.";
+  $("#simlist").innerHTML = ids.length < 4 ? "" : list.map(x => simHTML(x, now)).join("");
+  $("#simdlg").showModal();
+}
+$("#teams").addEventListener("click", e => { if (e.target.closest("#simteams")) openSimilar(); });
+$("#simlist").addEventListener("click", e => {
+  const b = e.target.closest("[data-simuse]"); if (!b) return;
+  if (savedLayout && !confirmFirst(b, "¿Perder los retoques?", 3000)) return;
+  const m = matchById(b.dataset.simuse); if (!m) return;
+  useTeamsLike(m).then(() => toast(`Equipos como los del ${fmtDateShort(m.date || m.id)}.`), () => toast("No se pudieron guardar los equipos."));
+  $("#simdlg").close(); render();
 });
 
 // Partido jugado: guarda la alineación en el historial, vacía la lista y lleva al historial para apuntar el resultado.
