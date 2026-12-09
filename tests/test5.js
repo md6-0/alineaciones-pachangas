@@ -13,7 +13,7 @@ const { ok, done } = checker();
   await page.fill('#groupname', '  Los del jueves  '); await page.press('#groupname', 'Tab');
   ok('nombre del grupo', (await page.textContent('#eyebrow')) === 'Los del jueves');
   await page.fill('#groupname', ''); await page.press('#groupname', 'Tab');
-  ok('vacío vuelve al de por defecto', (await page.textContent('#eyebrow')) === 'Mi pachanga ⚽');
+  ok('vacío vuelve al de por defecto', (await page.textContent('#eyebrow')) === 'Mi pachanga');
   await page.fill('#groupname', 'Los del jueves'); await page.press('#groupname', 'Tab');
 
   // Fecha (arriba en Partido; ya no está en Opciones)
@@ -47,7 +47,7 @@ const { ok, done } = checker();
   ok('borrar pide confirmación', (await page.innerText('#wipe')) === 'Sí, borrar todo');
   await page.click('#wipe'); await page.waitForTimeout(200);
   ok('datos borrados', (await toastText(page)) === 'Datos borrados.');
-  ok('grupo por defecto', (await page.textContent('#eyebrow')) === 'Mi pachanga ⚽');
+  ok('grupo por defecto', (await page.textContent('#eyebrow')) === 'Mi pachanga');
   await tab(page, 'alin');
   ok('pizarra vacía', (await page.locator('#board .mag').count()) === 0 && /Todavía no hay jugadores/.test(await page.innerText('#teams')));
   await tab(page, 'hist');

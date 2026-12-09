@@ -25,7 +25,7 @@ function renderSignups() {
   $("#slist").innerHTML = ids.map((id, i) => {
     const p = BY[id];   // sin las posiciones: ya salen en los imanes, y así caben los nombres en el móvil
     return `<li class="${i >= need ? "extra" : ""}"><span class="sn">${i + 1}.</span><span class="sname">${esc(p.n)}</span>`
-      + `${canEdit() ? `<button type="button" class="sdel" data-sdel="${esc(id)}" aria-label="Quitar a ${esc(p.n)} de la lista">✕</button>` : ""}</li>`;
+      + `${canEdit() ? `<button type="button" class="sdel" data-sdel="${esc(id)}" aria-label="Quitar a ${esc(p.n)} de la lista">${ico("close")}</button>` : ""}</li>`;
   }).join("") || `<li class="sempty">${!signupsLoaded ? "Cargando la lista…" : "Todavía no se ha apuntado nadie."}</li>`;
   if (canEdit()) {
     const free = [...P].filter(p => !isSignedUp(p.id)).sort(byName);
@@ -52,9 +52,9 @@ const slotsHTML = team => freeSlots(team).map(s => `<div class="slot" style="lef
 function teamToolsHTML() {
   if (!canEdit()) return "";
   const note = savedLayout ? "Retocada a mano" : shuffleSeed ? "Mezclados" : "";
-  return `<div class="ttools edit-only">${note ? `<span>${note}</span>` : ""}<span class="tbtns"><button type="button" class="btn ghost" id="shuffleteams">🔀 Mezclar equipos</button>`
+  return `<div class="ttools edit-only">${note ? `<span>${note}</span>` : ""}<span class="tbtns"><button type="button" class="btn ghost" id="shuffleteams">${ico("shuffle")} Mezclar equipos</button>`
     + `${savedLayout || shuffleSeed ? '<button type="button" class="btn ghost" id="autoteams">Rehacer equipos</button>' : ""}</span>`
-    + `<button type="button" class="btn ghost" id="simteams">🔎 Comparar con partidos jugados</button></div>`;
+    + `<button type="button" class="btn ghost" id="simteams">${ico("search")} Comparar con partidos jugados</button></div>`;
 }
 
 function teamHTML(team) {

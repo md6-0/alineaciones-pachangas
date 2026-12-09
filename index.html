@@ -25,6 +25,7 @@
 <!-- Scripts clásicos en orden de dependencia (ver README → Cómo está organizado el código). -->
 <!-- La base -->
 <script defer src="js/intro.js"></script>
+<script defer src="js/icons.js"></script>
 <script defer src="js/util.js"></script>
 <script defer src="js/sample-squad.js"></script>
 <script defer src="js/firebase-config.js"></script>
@@ -81,12 +82,12 @@
 <div class="wrap">
   <header>
     <div>
-      <p class="eyebrow" id="eyebrow">Mi pachanga ⚽</p>
+      <p class="eyebrow" id="eyebrow">Mi pachanga</p>
       <h1 id="h1">Alineación</h1>
     </div>
   </header>
 
-  <div class="upd" id="upd" role="status" aria-live="polite" hidden><span>Hay una versión nueva</span><button type="button" class="btn" id="updGo">Actualizar</button><button type="button" class="updx" id="updX" aria-label="Cerrar aviso">✕</button></div>
+  <div class="upd" id="upd" role="status" aria-live="polite" hidden><span>Hay una versión nueva</span><button type="button" class="btn" id="updGo">Actualizar</button><button type="button" class="updx" id="updX" aria-label="Cerrar aviso"><span data-ico="close"></span></button></div>
   <p class="toast" id="toast" role="status" hidden></p>
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button class="tab" role="tab" id="t-hist" data-tab="hist" type="button"><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="tl">Historial</span></button>
@@ -101,12 +102,12 @@
     <div class="rwfx" id="rwfx" aria-hidden="true"></div>
     <div class="rwbars" id="rwbars"></div>
     <button class="rwsound" id="rwsound" type="button" aria-label="Silenciar" aria-pressed="false"></button>
-    <button class="rwclose" id="rwclose" type="button" aria-label="Cerrar">✕</button>
+    <button class="rwclose" id="rwclose" type="button" aria-label="Cerrar"><span data-ico="close"></span></button>
     <div class="rwcard" id="rwcard"></div>
     <button class="rwtap prev" id="rwprev" type="button" aria-label="Anterior"></button>
     <button class="rwtap next" id="rwnext" type="button" aria-label="Siguiente"></button>
     <button class="btn rwshare" id="rwshare" type="button">Compartir esta</button>
-    <div class="rwhint" id="rwhint" aria-hidden="true">Desliza ↑</div>
+    <div class="rwhint" id="rwhint" aria-hidden="true">Desliza <span data-ico="arrowUp"></span></div>
   </div>
 
   <section id="p-alin" class="folder" role="tabpanel" aria-labelledby="t-alin">
@@ -114,7 +115,7 @@
     <section class="signbox" id="signbox" data-subsec="apunt" aria-label="Apuntados al próximo partido">
       <div class="datepick when edit-only">
         <label>Día y hora <input type="datetime-local" id="matchwhen" aria-label="Día y hora del partido"></label>
-        <a class="btn ghost reserve" id="reserve" href="https://deportesua.deporsite.net/reserva-pistas?IdDeporte=528" target="_blank" rel="noopener">Reservar el campo ↗</a>
+        <a class="btn ghost reserve" id="reserve" href="https://deportesua.deporsite.net/reserva-pistas?IdDeporte=528" target="_blank" rel="noopener">Reservar el campo <span data-ico="external"></span></a>
       </div>
       <div class="row"><h2>Apuntados</h2><span class="count" id="count"></span></div>
       <ol class="slist" id="slist"></ol>
@@ -130,7 +131,7 @@
       <div class="hctl edit-only" id="hctl" data-subsec="ali">
         <button class="btn ghost edit-only" id="fix" type="button">Partido jugado</button>
         <div class="share">
-          <button class="btn" id="sharebtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
+          <button class="btn" id="sharebtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir <span data-ico="chevron"></span></button>
           <div class="smenu" id="smenu" hidden>
             <div class="swhat"><span>Qué compartes</span><div class="seg" id="whatseg" role="group" aria-label="Qué compartes">
               <button type="button" data-what="lineup" aria-pressed="true">Alineación</button><button type="button" data-what="teams" aria-pressed="false">Equipos</button>
@@ -153,7 +154,7 @@
       <div class="paybar">
         <p class="paysum" id="paysum"></p>
         <div class="share">
-          <button class="btn" id="paybtn" type="button" aria-haspopup="true" aria-expanded="false">Quién falta ▾</button>
+          <button class="btn" id="paybtn" type="button" aria-haspopup="true" aria-expanded="false">Quién falta <span data-ico="chevron"></span></button>
           <div class="smenu" id="paymenu" hidden>
             <a class="s-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
             <button type="button" class="s-copy">Copiar</button>
@@ -213,7 +214,7 @@
           <summary class="osum"><span class="otitle">Mensaje de pagos</span><span class="oval" id="payhowval"></span></summary>
           <div class="obody">
             <p class="hint">Sale en el mensaje de Quién falta. Solo en este dispositivo.</p>
-            <input type="text" id="payhow" class="textopt" maxlength="80" placeholder="Bizum al 600 000 000 o efectivo 🤑" aria-label="Cómo pagar">
+            <input type="text" id="payhow" class="textopt" maxlength="80" placeholder="Bizum al 600 000 000 o efectivo" aria-label="Cómo pagar">
           </div>
         </details>
         <details class="optrow backup edit-only">
@@ -235,7 +236,7 @@
           </div>
         </details>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.61.1</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga · versión 2.62.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 
@@ -269,8 +270,8 @@
   <section id="p-stats" class="folder" role="tabpanel" aria-labelledby="t-stats" hidden>
     <div class="seg subseg" role="group" aria-label="Qué tabla"><button type="button" data-sub="goles">Goles</button><button type="button" data-sub="pj">Partidos</button><button type="button" data-sub="gep">G/E/P</button><button type="button" class="edit-only" data-sub="rw">Rewind</button></div>
     <div id="rwbox"></div>
-    <div class="sbar edit-only" data-subsec="goles pj gep"><button class="btn ghost" id="fichabtn" type="button">Fichas ▾</button><div class="share">
-      <button class="btn" id="scbtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir ▾</button>
+    <div class="sbar edit-only" data-subsec="goles pj gep"><button class="btn ghost" id="fichabtn" type="button">Fichas <span data-ico="chevron"></span></button><div class="share">
+      <button class="btn" id="scbtn" type="button" aria-haspopup="true" aria-expanded="false">Compartir <span data-ico="chevron"></span></button>
       <div class="smenu" id="scmenu" hidden>
         <div class="swhat"><span>Qué compartes</span><div class="seg" id="swhatseg" role="group" aria-label="Qué compartes">
           <button type="button" data-swhat="scorers" aria-pressed="true">Goleadores</button><button type="button" data-swhat="all" aria-pressed="false">Las 3 tablas</button>

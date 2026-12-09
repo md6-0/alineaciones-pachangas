@@ -27,7 +27,7 @@ const matches = { '2026-11-01': match('2026-11-01', [0, 1], [2, 3]), '2026-11-08
   ok('Ana pagada', await page.evaluate(() => payments['2026-11-08'].paid.p0 === true && payments['2026-11-08'].court === 20));
   ok('falta lo de 4 en ese partido', /Faltan 16,00 €/.test(await page.innerText('.pay >> nth=0 >> summary')) && /han pagado 1 de 5/.test(await page.innerText('.pay >> nth=0')));
   await page.click('.pay >> nth=1 >> [data-all]'); await page.waitForTimeout(100);
-  ok('partido del 1 cobrado y plegado', /Pagado ✓/.test(await page.innerText('.pay >> nth=1 >> summary')) && !(await page.getAttribute('.pay >> nth=1', 'open') !== null));
+  ok('partido del 1 cobrado y plegado', /Pagado/.test(await page.innerText('.pay >> nth=1 >> summary')) && !(await page.getAttribute('.pay >> nth=1', 'open') !== null));
 
   // Cambiar el precio de la pista
   await page.fill('.pay >> nth=0 >> [data-court]', '25'); await page.locator('.pay >> nth=0 >> [data-court]').blur(); await page.waitForTimeout(150);

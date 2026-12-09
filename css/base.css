@@ -159,3 +159,10 @@ details[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
 #p-adm .subseg button{flex:1 1 0;min-width:0;font-weight:700;font-stretch:85%}
 #p-adm[data-sub=pag] [data-subsec]:not([data-subsec~=pag]),#p-adm[data-sub=opc] [data-subsec]:not([data-subsec~=opc]){display:none}
 .viewer #p-adm .subseg,.viewer #p-jug .subseg{display:none}
+
+/* Iconos SVG (js/icons.js): del color del texto y a su tamaño */
+.ico{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-ico]{display:inline-flex;vertical-align:middle}
+.btn .ico{margin-right:2px}
+.medal{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;font-weight:800;font-size:.85em;color:#16221b;font-variant-numeric:tabular-nums}
+.medal.m1{background:#c9a24a}.medal.m2{background:#b9c0c4}.medal.m3{background:#b0774a}

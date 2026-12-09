@@ -42,7 +42,7 @@ function renderAttendance() {
   const seg = `<div class="seg" id="attseg" role="group" aria-label="Periodo de la asistencia">
     <button type="button" data-att="all" aria-pressed="${attRange === "all"}">Todo</button><button type="button" data-att="10" aria-pressed="${attRange === "10"}">Últimos 10</button></div>`;
   box.innerHTML = `<section class="plgroup ftab"><h2>Asistencia · ${cnt(total, "partido", "partidos")}</h2>
-    <div class="attbar">${seg}<span class="hint">Últimos ${Math.min(ATT_DOTS, total)} partidos →</span></div>
+    <div class="attbar">${seg}<span class="hint">Últimos ${Math.min(ATT_DOTS, total)} partidos ${ico("arrowRight")}</span></div>
     <div class="attrows">${rows.map(r => `<div class="attrow">
       <span class="attname">${esc(r.name)}${r.wild ? '<small>wildcard</small>' : ""}</span>
       <span class="attmeter" aria-hidden="true"><i style="width:${Math.round(r.pct * 100)}%"></i></span>

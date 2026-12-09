@@ -20,4 +20,4 @@ const LINES = {
   4: [["DEF", 15], ["MED", 24.5], ["MED", 34.5], ["ATQ", 44.5]]
 };
 
-const DEFAULT_GROUP = "Mi pachanga ⚽";
+const DEFAULT_GROUP = "Mi pachanga";

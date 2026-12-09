@@ -13,7 +13,7 @@ const { ok, done } = checker();
   await page.evaluate(() => { const i = document.getElementById('matchwhen'); i.value = '2099-12-30T12:00'; i.dispatchEvent(new Event('change')); });
   ok('el título más largo cabe en una línea', await page.evaluate(() => { const h = document.getElementById('h1'); return h.textContent === 'Miércoles 30 dic · 12:00' && h.scrollWidth <= h.clientWidth && h.getBoundingClientRect().height < 40 && document.documentElement.scrollWidth <= innerWidth; }));
   await page.fill('#matchwhen', ''); await page.dispatchEvent('#matchwhen', 'change');
-  ok('grupo por defecto', (await page.textContent('#eyebrow')) === 'Mi pachanga ⚽');
+  ok('grupo por defecto', (await page.textContent('#eyebrow')) === 'Mi pachanga');
   ok('primera vez: 14 apuntados (los que pide el formato)', (await page.locator('#slist li').count()) === 14);
   ok('por orden de llegada', (await page.locator('#slist li .sname').first().innerText()) === 'Jugador 1');
   ok('14 imanes en el campo', (await mags('#board')) === 14, await mags('#board'));

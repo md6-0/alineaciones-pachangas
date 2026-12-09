@@ -134,6 +134,7 @@ index.html             estructura de la app y de sus pestañas
 sw.js                  funcionamiento sin conexión y versión
 manifest.webmanifest   datos para instalarla (nombre, iconos, colores)
 css/intro.css, js/intro.js  entrada de la app instalada: el icono se convierte en balón
+js/icons.js            iconos SVG de la app (HTML y canvas) y medallas
 icon.svg               el icono (círculo menta con el campo); icon-192.png, icon-512.png e icon-512-maskable.png salen de él
 fonts/                 la tipografía Archivo (woff2) y su licencia (OFL)
 audio/                 sonidos del Rewind: grada.mp3 (ambiente de estadio generado con ElevenLabs, en bucle) , gol-morse.mp3 (freesound_community, Pixabay) y gol-grito.mp3 (El Baúl de los sonidos)

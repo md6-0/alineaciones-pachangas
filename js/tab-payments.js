@@ -62,11 +62,11 @@ function payHTML(m) {
   const ps = payers(m), paid = payOf(m.id).paid || {}, k = ps.filter(p => paid[p.id]).length, full = k === ps.length;
   const open = m.id in payOpen ? payOpen[m.id] : !full;
   return `<details class="pay${full ? " full" : ""}" data-id="${esc(m.id)}"${open ? " open" : ""}>
-      <summary><span class="pdate" title="${esc(fmtDate(m.date || m.id))}">${esc(fmtDateShort(m.date || m.id))}</span><span class="pk">${full ? "Pagado ✓" : `Faltan ${euros(shareOf(m) * (ps.length - k))}`}</span></summary>
+      <summary><span class="pdate" title="${esc(fmtDate(m.date || m.id))}">${esc(fmtDateShort(m.date || m.id))}</span><span class="pk">${full ? `Pagado ${ico("check")}` : `Faltan ${euros(shareOf(m) * (ps.length - k))}`}</span></summary>
       <div class="pbody">
         <div class="prow"><label>Pista <input type="number" inputmode="decimal" min="0" max="999" step="0.5" data-court value="${courtOf(m.id)}" aria-label="Precio de la pista"> €</label>
           <span class="pper"><b>${euros(shareOf(m))}</b> cada uno · han pagado ${k} de ${ps.length}</span></div>
-        <div class="pchips">${ps.map(p => `<button type="button" class="pchip${paid[p.id] ? " on" : ""}" data-pid="${esc(p.id)}" aria-pressed="${!!paid[p.id]}">${paid[p.id] ? "✓ " : ""}${esc(payName(p))}</button>`).join("")}</div>
+        <div class="pchips">${ps.map(p => `<button type="button" class="pchip${paid[p.id] ? " on" : ""}" data-pid="${esc(p.id)}" aria-pressed="${!!paid[p.id]}">${paid[p.id] ? ico("check") + " " : ""}${esc(payName(p))}</button>`).join("")}</div>
         <div class="pfoot"><button type="button" class="btn ghost" data-all="${full ? "" : "1"}">${full ? "Desmarcar a todos" : "Han pagado todos"}</button></div>
       </div>
     </details>`;
@@ -83,7 +83,7 @@ function renderPayments() {
   const ms = matches.filter(m => payers(m).length);
   if (!ms.length) { sum.innerHTML = ""; box.innerHTML = emptyHTML('Aún no hay partidos. Cuando guardes uno con "Partido jugado", aquí podrás apuntar quién te ha pagado.', "alin", "Ir a Partido"); return; }
   const pend = pendingList(), n = pend.reduce((s, x) => s + x.who.length, 0), owed = pend.reduce((s, x) => s + x.share * x.who.length, 0);
-  sum.innerHTML = n ? `<b>${euros(owed)}</b> por cobrar · ${n} ${n === 1 ? "pago pendiente" : "pagos pendientes"}` : "<b>Todo cobrado</b> ✓";
+  sum.innerHTML = n ? `<b>${euros(owed)}</b> por cobrar · ${n} ${n === 1 ? "pago pendiente" : "pagos pendientes"}` : `<b>Todo cobrado</b> ${ico("check")}`;
   box.innerHTML = ms.map(payHTML).join("");
 }
 

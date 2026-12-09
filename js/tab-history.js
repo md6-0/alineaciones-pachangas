@@ -11,7 +11,7 @@ function goalsHTML(m, team, list) {
   const scorers = Object.keys(g).filter(k => g[k] > 0).sort((a, b) => g[b] - g[a]);
   const nm = id => { const pl = list.find(p => p.id === id); return pl ? pl.name : nameOf(id); };
   const ed = canEdit();
-  const chips = scorers.map(id => `<span class="gchip">⚽ ${esc(nm(id))}${g[id] > 1 ? ` <b>×${g[id]}</b>` : ""}${ed ? `<button type="button" data-gdel="${esc(id)}" aria-label="Quitar un gol de ${esc(nm(id))}">−</button><button type="button" data-ginc="${esc(id)}" aria-label="Otro gol de ${esc(nm(id))}">+</button>` : ""}</span>`).join("");
+  const chips = scorers.map(id => `<span class="gchip">${ico("ball")} ${esc(nm(id))}${g[id] > 1 ? ` <b>×${g[id]}</b>` : ""}${ed ? `<button type="button" data-gdel="${esc(id)}" aria-label="Quitar un gol de ${esc(nm(id))}">−</button><button type="button" data-ginc="${esc(id)}" aria-label="Otro gol de ${esc(nm(id))}">+</button>` : ""}</span>`).join("");
   if (!ed && !scorers.length) return "";
   return `<div class="goals" data-team="${team}"><span class="gl">GOLES</span>
     ${scorers.length ? `<div class="gchips">${chips}</div>` : ""}
@@ -117,7 +117,7 @@ function dayTipHTML(day) {
     return `<div class="tip"><b>${esc(fmtDate(matchDate(m)))}</b>`
       + `<span>${typeof sc.W === "number" && typeof sc.D === "number" ? `Blanco ${sc.W} – ${sc.D} Oscuro` : "Sin resultado"}${res ? ` · ${res === "draw" ? "Empate" : (res === "W" ? "Gana Blanco" : "Gana Oscuro")}` : ""}</span>`
       + `<span>${mode} vs ${mode} · ${all.length} jugadores</span>`
-      + (scorers.length ? `<span>⚽ ${scorers.join(", ")}</span>` : "")
+      + (scorers.length ? `<span>${ico("ball")} ${scorers.join(", ")}</span>` : "")
       + `</div>`;
   }).join("");
 }
