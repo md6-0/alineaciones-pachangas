@@ -41,7 +41,7 @@
 .simtag.bad{color:#f3a59b}
 .simteam{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;font-size:.88rem;line-height:1.35}
 .simteam .sw{margin-top:4px}
-.simteam .gone{color:var(--faint);text-decoration:line-through}
+.simteam .gone{display:inline-block;padding:0 6px;border-radius:5px;background:rgba(255,255,255,.1);color:var(--faint);line-height:1.5}
 .simm .btn{margin-top:4px}
 
 /* Cada equipo es una carpeta: el nombre sale por arriba como pestaña del color de su equipación */

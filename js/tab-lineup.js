@@ -142,7 +142,7 @@ function simHTML(x, now) {
 function openSimilar() {
   const ids = signupIds(), now = new Set(ids), list = similarMatches(ids);
   $("#simintro").textContent = ids.length < 4 ? "Apunta al menos a 4 personas para comparar."
-    : list.length ? "Con esta gente, los partidos más parecidos fueron estos. En gris, quien jugó entonces pero no está apuntado ahora."
+    : list.length ? "Con esta gente, los partidos más parecidos fueron estos. En recuadro gris, quien jugó entonces pero no está apuntado ahora."
     : "No hay partidos con resultado en los que coincida al menos la mitad de esta lista.";
   $("#simlist").innerHTML = ids.length < 4 ? "" : list.map(x => simHTML(x, now)).join("");
   $("#simdlg").showModal();
