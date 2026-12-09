@@ -71,7 +71,7 @@ En **Estadísticas**, quien organiza tiene el **Rewind** de cada año: historias
 2. Instálala: en Android, menú del navegador → *Añadir a pantalla de inicio*; en iPhone, botón *Compartir* → *Añadir a pantalla de inicio*.
 3. Con el servidor ya configurado (como la versión publicada), la app abre con los datos del grupo. Sin servidor, la primera vez la app trae una plantilla de ejemplo de 24 jugadores (Jugador 1, Jugador 2…), suficientes para cualquier formato, con los primeros apuntados y ya colocados en la pizarra, para que pruebes sin preparar nada. Cámbiales el nombre y las posiciones en **Jugadores**, o restaura tu copia en **Admin → Ajustes** si ya tenías datos: la copia sustituye a la plantilla de ejemplo.
 
-Al abrir la app instalada, el icono se convierte en un balón que sale rodando (unos 2 segundos, una vez por sesión; un toque la salta, y no sale en el navegador ni con «reducir movimiento» activado).
+Al abrir la app instalada, el icono se convierte en un balón que sale rodando (unos 3,5 segundos, una vez por sesión; no sale en el navegador ni con «reducir movimiento» activado).
 
 Cuando hay una versión nueva, la app la busca sola al volver a ella y cada media hora, y te avisa arriba con un botón **Actualizar**: tú decides cuándo, para que no se recargue mientras escribes.
 
