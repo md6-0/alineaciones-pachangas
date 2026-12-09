@@ -1,7 +1,7 @@
 "use strict";
 /* Iconos de la app en SVG (en lugar de emojis), dibujados en una rejilla de 24 con trazo de 2. Cada icono es una lista de trazados;
-   los que empiezan por «F:» van rellenos. ico() los pinta en HTML; drawIco() en un canvas (imágenes del Rewind). En el HTML fijo,
-   <span data-ico="nombre"></span> se rellena al cargar. Los mensajes de texto (WhatsApp) siguen con emojis: ahí no hay SVG. */
+   los que empiezan por «F:» van rellenos. ico() los pinta en HTML. En el HTML fijo,
+   <span data-ico="nombre"></span> se rellena al cargar. El Rewind y los mensajes de texto (WhatsApp) siguen con emojis. */
 
 const ICONS = {
   ball: ["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z", "F:M12 8.4l3.4 2.5-1.3 4h-4.2l-1.3-4z", "M12 8.4V3.4M15.4 10.9l4.6-1.5M14.1 14.9l2.9 4M9.9 14.9l-2.9 4M8.6 10.9L4 9.4"],
@@ -39,15 +39,6 @@ function ico(name, cls = "") {
     ? `<path d="${d.slice(2)}" fill="currentColor" stroke="none"/>` : `<path d="${d}"/>`).join("")}</svg>`;
 }
 
-/** El icono en un canvas, centrado en (x, y) y de size px de lado. */
-function drawIco(c, name, x, y, size, color) {
-  c.save(); c.translate(x - size / 2, y - size / 2); c.scale(size / 24, size / 24);
-  c.strokeStyle = c.fillStyle = color; c.lineWidth = 2; c.lineCap = "round"; c.lineJoin = "round";
-  (ICONS[name] || []).forEach(d => { if (d.startsWith("F:")) c.fill(new Path2D(d.slice(2))); else c.stroke(new Path2D(d)); });
-  c.restore();
-}
 
-/** Medalla de los tres primeros puestos (círculo de oro, plata o bronce con el número), en HTML; en canvas, con MEDAL_COLORS (share-scorers.js). */
-const medalHTML = n => `<span class="medal m${n}" aria-label="Puesto ${n}">${n}</span>`;
 
 document.querySelectorAll("[data-ico]").forEach(el => { el.innerHTML = ico(el.dataset.ico); });

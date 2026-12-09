@@ -15,7 +15,7 @@ const RW_STYLES = [
   { bg: "#1d3327", fg: [238, 243, 239], acc: "#9ad6b0", on: "#16221b" }];
 const rwStyle = i => RW_STYLES[i % RW_STYLES.length];
 const rwAl = (st, a) => `rgba(${st.fg[0]},${st.fg[1]},${st.fg[2]},${a})`;
-const rwFiesta = c => c.kind === "intro" || c.kind === "outro" || c.kind === "summary" || c.kicker === "Pichichi";
+const rwFiesta = c => c.kind === "intro" || c.kind === "outro" || c.kind === "summary" || c.emoji === "🥇";
 let rw = null;   // { year, cards, i }
 
 /* ---------- Recuadro en Estadísticas ---------- */
@@ -26,12 +26,12 @@ function renderRewindBox() {
   if (canEdit()) box.dataset.subsec = "rw"; else box.removeAttribute("data-subsec");
   paintSubs();
   if (!canEdit()) {
-    box.innerHTML = pub && years.includes(pub) ? `<button class="rwopen" type="button" data-rw="${pub}"><span>${ico("film")}</span><b>Pachanga Rewind ${pub}</b><small>El año de la pachanga, en historias</small></button>` : "";
+    box.innerHTML = pub && years.includes(pub) ? `<button class="rwopen" type="button" data-rw="${pub}"><span>🎬</span><b>Pachanga Rewind ${pub}</b><small>El año de la pachanga, en historias</small></button>` : "";
     return;
   }
   if (!years.length) { box.innerHTML = histLoaded ? emptyHTML("El Rewind sale cuando haya partidos en el historial.", "alin", "Ir a Partido") : ""; return; }
   const sel = years.includes(rwBoxYear) ? rwBoxYear : years[0];
-  box.innerHTML = `<section class="rwadmin"><h2>${ico("film")} Rewind del año</h2>
+  box.innerHTML = `<section class="rwadmin"><h2>🎬 Rewind del año</h2>
     <div class="btns"><select id="rwyear" aria-label="Año">${years.map(y => `<option${y === sel ? " selected" : ""}>${y}</option>`).join("")}</select>
       <button class="btn ghost" type="button" data-rw="${sel}">Ver</button>
       ${pub === sel ? `<button class="btn ghost" type="button" id="rwpub" data-pub="">Retirar</button>` : `<button class="btn" type="button" id="rwpub" data-pub="${sel}">Publicar para todos</button>`}</div>
@@ -151,7 +151,7 @@ const countHTML = text => { const m = /^(\D*)(\d+)([\s\S]*)$/.exec(String(text))
 
 function cardHTML(c) {
   if (c.kind === "stats") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwstats">${c.blocks.map(b =>
-    `<section class="rwblock"><h3>${esc(b.title)}</h3><ol>${b.rows.map(r => `<li>${medalHTML(r.medal)}<b>${esc(r.name)}</b><em>${esc(r.v)}</em></li>`).join("")}</ol></section>`).join("")}</div>`;
+    `<section class="rwblock"><h3>${esc(b.title)}</h3><ol>${b.rows.map(r => `<li><span>${r.medal}</span><b>${esc(r.name)}</b><em>${esc(r.v)}</em></li>`).join("")}</ol></section>`).join("")}</div>`;
   if (c.kind === "squad") return `<p class="rwk">${esc(c.kicker)}</p><div class="rwsquad">${c.cromos.map(k =>
     `<div class="cromo"><i aria-hidden="true">${esc([...k.name][0] || "?").toUpperCase()}</i><div><b>${esc(k.name)}</b>${k.nicks.map(n => `<span class="nick">${esc(n.nick)}</span>${n.why ? `<span class="why">${esc(n.why)}</span>` : ""}`).join("")}<small>${esc(k.stats)}</small></div></div>`).join("")}</div>`;
   if (c.kind === "race") {
@@ -161,8 +161,8 @@ function cardHTML(c) {
     return `<div class="racehead"><p class="rwk">${esc(c.kicker)}</p><span class="racenow"></span></div><div class="race" style="--n:${ids.length};--rh:${rh}px;--fs:${Math.max(.7, Math.min(1, rh / 44)).toFixed(2)}rem;--rt:${Math.round(raceMs() / 2 * .9)}ms">${ids.map(id => `<div class="rrow out" data-id="${esc(id)}"><b>${esc(name[id])}</b><span class="rbar"><i></i></span><em>0</em></div>`).join("")}</div>`;
   }
   if (c.kind === "summary") return `<p class="rwk">${esc(c.kicker)}</p><h2 class="rwt sum kin">${kin(c.title)}</h2><div class="rwtiles">${c.tiles.map(t =>
-    `<div class="tile"><span class="te">${ico(t.icon)}</span><small>${esc(t.label)}</small><b>${esc(t.value)}</b>${t.sub ? `<em>${esc(t.sub)}</em>` : ""}</div>`).join("")}</div>`;
-  return `<div class="rwe"><span>${ico(c.icon)}</span></div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}${c.kind === "numbers" ? "" : " kin"}">${c.kind === "numbers" ? countHTML(c.title) : kin(c.title)}</h2>`
+    `<div class="tile"><span class="te">${t.emoji}</span><small>${esc(t.label)}</small><b>${esc(t.value)}</b>${t.sub ? `<em>${esc(t.sub)}</em>` : ""}</div>`).join("")}</div>`;
+  return `<div class="rwe"><span>${c.emoji}</span></div><p class="rwk">${esc(c.kicker)}</p><h2 class="rwt${c.title.length > 28 ? " long" : ""}${c.kind === "numbers" ? "" : " kin"}">${c.kind === "numbers" ? countHTML(c.title) : kin(c.title)}</h2>`
     + (c.big ? `<p class="rwb">${/^\d/.test(c.big) ? countHTML(c.big) : esc(c.big)}</p>` : "")
     + (c.lines.length ? `<ul class="rwl">${c.lines.map(l => `<li>${c.kind === "numbers" ? countHTML(l) : esc(l)}</li>`).join("")}</ul>` : "");
 }

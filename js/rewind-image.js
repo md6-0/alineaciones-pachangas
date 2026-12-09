@@ -99,7 +99,7 @@ function drawRewindCard(card, i) {
       rows.forEach(({ r, lines, h }, ri) => {
         panel(X, y, W - 180, h, 8, ri === 0);
         c.textBaseline = "middle"; const mid = y + h / 2;
-        c.save(); c.fillStyle = MEDAL_COLORS[r.medal - 1]; c.beginPath(); c.arc(140, mid, 30, 0, Math.PI * 2); c.fill(); c.fillStyle = "#16221b"; c.textAlign = "center"; rwFont(c, "800 34px", true); c.fillText(String(r.medal), 140, mid + 2); c.restore(); c.textAlign = "left";
+        c.textAlign = "left"; rwFont(c, "400 44px", false); c.fillText(r.medal, 120, mid + 2);
         rwFont(c, `700 ${fs}px`, false); lines.forEach((l, k) => c.fillText(l, 200, mid + 2 + (k - (lines.length - 1) / 2) * p.lh));
         c.textAlign = "right"; rwFont(c, "500 38px", false); c.fillText(r.v, W - 120, mid + 2);
         c.textBaseline = "alphabetic"; y += h + 12;
@@ -141,19 +141,19 @@ function drawRewindCard(card, i) {
     card.tiles.forEach((t, k) => {
       const wide = n % 2 && k === n - 1, w = wide ? W - 180 : tw, x = X + (wide ? 0 : (k % 2) * (tw + gap)), ty = 500 + Math.floor(k / 2) * (th + gap);
       panel(x, ty, w, th);
-      c.textAlign = "left"; drawIco(c, t.icon, x + 26 + 24, ty + 50, 48, fg); const lx = x + 26 + 48 + 16;
+      c.textAlign = "left"; c.fillStyle = fg; rwFont(c, "50px", false); c.fillText(t.emoji, x + 26, ty + 66); const lx = x + 26 + c.measureText(t.emoji).width + 16;
       c.fillStyle = al(.8); rwFit(c, t.label.toUpperCase(), 800, 27, 18, x + w - lx - 20, true); c.fillText(fitText(c, t.label.toUpperCase(), x + w - lx - 20), lx, ty + 60);
       c.fillStyle = k < 3 ? fg : acc; rwFont(c, "800 78px", true);
       if (c.measureText(t.value.toUpperCase()).width <= w - 52) { c.fillText(t.value.toUpperCase(), x + 26, ty + 148); if (t.sub) { c.fillStyle = al(.8); rwFont(c, "500 30px", false); c.fillText(fitText(c, t.sub, w - 52), x + 26, ty + 196); c.fillStyle = fg; } }
       else { rwFont(c, "800 48px", true); wrapLines(c, t.value.toUpperCase(), w - 52).slice(0, 3).forEach((l, q) => c.fillText(l, x + 26, ty + 126 + q * 48)); }
     });
   } else {
-    // Historia de premio: pegatina con el icono, rótulo, título gigante y el dato en una caja de color
+    // Historia de premio: pegatina con el emoji, rótulo, título gigante y el dato en una caja de color
     const cy = 640;
     c.save(); c.translate(X + 120, cy);
     c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.arc(0, 0, 130, 0, Math.PI * 2); c.fill();
     c.strokeStyle = acc; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 130, 0, Math.PI * 2); c.stroke();
-    drawIco(c, card.icon, 0, 0, 150, fg); c.restore();
+    c.textAlign = "center"; c.fillStyle = fg; rwFont(c, "150px", false); c.fillText(card.emoji, 0, 52); c.restore();
     c.textAlign = "left"; rwTag(c, st, card.kicker, X, 920);
     const len = card.title.length; let ts = len <= 10 ? 300 : len <= 18 ? 220 : len <= 28 ? 160 : len <= 56 ? 118 : 90;
     const words = card.title.toUpperCase().split(" ");   // que la palabra más larga quepa en una línea

@@ -32,7 +32,7 @@ const matches = {
 
   const cards = await page.evaluate(() => rewindCards('2025'));
   const by = k => cards.find(c => c.kicker === k) || {};
-  ok('números del año', by('El año en números').title === '5 partidos' && by('El año en números').lines[0].startsWith('15 goles'), JSON.stringify(by('El año en números')));
+  ok('números del año', by('El año en números').title === '5 partidos' && by('El año en números').lines[0].startsWith('⚽ 15 goles'), JSON.stringify(by('El año en números')));
   ok('Blanco contra Oscuro', by('Blanco contra Oscuro').title === '4 – 0');
   ok('pichichi', by('Pichichi').title === 'Bea' && by('Pichichi').big === '8 goles');
   ok('los fijos, en plural si son varios', by('Los fijos').title === 'Ana, Bea, Carla y Dani' && by('Los fijos').big === '5 de 5 partidos' && !by('El fijo').title);
@@ -41,12 +41,12 @@ const matches = {
   const fin = cards.find(c => c.kind === 'stats');
   const rowsOf = t => fin.blocks.find(b => b.title === t).rows.map(r => r.name + ' ' + r.v).join(', ');
   ok('historia final de estadísticas, antes del cierre', fin && cards.indexOf(fin) === cards.length - 3 && cards[cards.length - 2].kind === 'summary' && cards[cards.length - 1].kind === 'outro');
-  ok('más partidos: los empatados, juntos en el mismo puesto', fin.blocks[0].title === 'Más partidos' && rowsOf('Más partidos') === 'Ana, Bea, Carla y Dani 5 partidos, Edu 4 partidos, Fran 1 partido' && fin.blocks[0].rows.map(r => r.medal).join('') === '123', rowsOf('Más partidos'));
+  ok('más partidos: los empatados, juntos en el mismo puesto', fin.blocks[0].title === 'Más partidos' && rowsOf('Más partidos') === 'Ana, Bea, Carla y Dani 5 partidos, Edu 4 partidos, Fran 1 partido' && fin.blocks[0].rows.map(r => r.medal).join('') === '🥇🥈🥉', rowsOf('Más partidos'));
   ok('más goles y más victorias', rowsOf('Más goles') === 'Bea 8 goles, Carla 4 goles, Dani 2 goles' && rowsOf('Más victorias').startsWith('Ana y Bea 4 victorias, Carla 2 victorias'), [rowsOf('Más goles'), rowsOf('Más victorias')].join(' / '));
   const many = await page.evaluate(() => {
     const nm = Array.from({ length: 12 }, (_, i) => 'Jugador ' + (i + 1));
     const sq = nm.map((n, i) => ({ id: 'z' + i, name: n }));
-    const card = { kind: 'stats', icon: 'trend', kicker: 'Las estadísticas del año', title: '', blocks: ['Más partidos', 'Más goles', 'Más victorias'].map(t => ({ title: t, rows: [{ medal: 1, name: joinNames(nm), v: '9 partidos' }, { medal: 2, name: joinNames(nm.slice(0, 5)), v: '8' }, { medal: 3, name: 'Ana', v: '7' }] })) };
+    const card = { kind: 'stats', emoji: '📈', kicker: 'Las estadísticas del año', title: '', blocks: ['Más partidos', 'Más goles', 'Más victorias'].map(t => ({ title: t, rows: [{ medal: '🥇', name: joinNames(nm), v: '9 partidos' }, { medal: '🥈', name: joinNames(nm.slice(0, 5)), v: '8' }, { medal: '🥉', name: 'Ana', v: '7' }] })) };
     const c = drawRewindCard(card, 3);
     return { joined: joinNames(nm), size: c.width + 'x' + c.height };
   });

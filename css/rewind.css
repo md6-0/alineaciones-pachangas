@@ -63,7 +63,7 @@ body.rw-on{overflow:hidden}
 @keyframes rwBob{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.rwcard>*,.rwopen::after,.rwe span,.kin .l,.rwhint{animation:none}.kin .l{transform:none}.rwwipe{display:none}.rwfx{display:none}.rwbars i.now::after{animation:none}.rrow,.rbar i{transition:none!important}.racenow.flash{animation:none}.rrow.up .rbar i,.rrow.up em{animation:none}}
 /* La pegatina con el emoji */
-.rwe{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:3.1rem;line-height:1;color:var(--rfg);background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 3px var(--racc)}
+.rwe{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:3.1rem;line-height:1;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 3px var(--racc)}
 .rwe span{display:inline-block;animation:rwBob 2.4s ease-in-out infinite alternate}
 .rwk{margin:6px 0 0;padding:6px 14px;background:var(--racc);color:var(--ron);border-radius:10px;
   font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
@@ -128,7 +128,3 @@ body.rw-on{overflow:hidden}
 .tile b{grid-column:1/-1;font-size:1.35rem;font-weight:800;font-stretch:70%;text-transform:uppercase;line-height:1.05;margin-top:4px;overflow-wrap:anywhere;color:var(--racc)}
 .tile:nth-child(-n+3) b{color:var(--rfg)}
 .tile em{grid-column:1/-1;font-style:normal;font-size:.8rem;opacity:.85}
-.rwe .ico{width:50px;height:50px;display:block}
-.tile .te .ico{width:1.5rem;height:1.5rem}
-.rwblock li .medal{font-size:1rem}
-.rwadmin h2 .ico{color:var(--accent)}
