@@ -71,12 +71,12 @@
 <script defer src="js/main.js"></script>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="in-roll"><svg class="in-ico" viewBox="-315 -315 630 630">
+<div id="intro" aria-hidden="true"><div class="in-roll"><i class="in-shadow"></i><i class="in-lines"><b></b><b></b><b></b></i><div class="in-hop"><div class="in-squash"><svg class="in-ico" viewBox="-315 -315 630 630">
 <defs><clipPath id="in-clip"><circle r="240"/></clipPath></defs>
-<circle class="in-ring" r="315" fill="#284e39"/><circle r="240" fill="#9ad6b0"/>
+<circle class="in-pf" r="30" style="--a:0deg" fill="#9ad6b0"/><circle class="in-pf" r="30" style="--a:45deg" fill="#9ad6b0"/><circle class="in-pf" r="30" style="--a:90deg" fill="#9ad6b0"/><circle class="in-pf" r="30" style="--a:135deg" fill="#9ad6b0"/><circle class="in-pf" r="30" style="--a:180deg" fill="#9ad6b0"/><circle class="in-pf" r="30" style="--a:225deg" fill="#9ad6b0"/><circle class="in-pf" r="30" style="--a:270deg" fill="#9ad6b0"/><circle class="in-pf" r="30" style="--a:315deg" fill="#9ad6b0"/><circle class="in-ring" r="315" fill="#284e39"/><circle r="240" fill="#9ad6b0"/>
 <g class="in-pitch" fill="none" stroke="#0f2017" stroke-width="26"><rect x="-105" y="-128" width="210" height="256" rx="22"/><line x1="-105" y1="0" x2="105" y2="0"/><circle r="37"/></g>
-<g class="in-ball" clip-path="url(#in-clip)" fill="#0f2017" stroke="#0f2017" stroke-width="12" stroke-linejoin="round"><polygon points="0.0,-64.0 60.9,-19.8 37.6,51.8 -37.6,51.8 -60.9,-19.8"/><line x1="0.0" y1="-64.0" x2="0.0" y2="-190.0"/><polygon points="0.0,-186.0 -68.5,-235.8 -42.3,-316.2 42.3,-316.2 68.5,-235.8"/><line x1="60.9" y1="-19.8" x2="180.7" y2="-58.7"/><polygon points="176.9,-57.5 203.1,-138.0 287.7,-138.0 313.8,-57.5 245.4,-7.7"/><line x1="37.6" y1="51.8" x2="111.7" y2="153.7"/><polygon points="109.3,150.5 194.0,150.5 220.1,231.0 151.6,280.7 83.2,231.0"/><line x1="-37.6" y1="51.8" x2="-111.7" y2="153.7"/><polygon points="-109.3,150.5 -83.2,231.0 -151.6,280.7 -220.1,231.0 -194.0,150.5"/><line x1="-60.9" y1="-19.8" x2="-180.7" y2="-58.7"/><polygon points="-176.9,-57.5 -245.4,-7.7 -313.8,-57.5 -287.7,-138.0 -203.1,-138.0"/></g>
-</svg></div></div>
+<g class="in-ball" clip-path="url(#in-clip)" fill="#0f2017" stroke="#0f2017" stroke-width="12" stroke-linejoin="round"><polygon points="0.0,-62.0 59.0,-19.2 36.4,50.2 -36.4,50.2 -59.0,-19.2"/><line x1="0.0" y1="-62.0" x2="0.0" y2="-150.0"/><polygon points="0.0,-147.0 -55.2,-187.1 -34.1,-251.9 34.1,-251.9 55.2,-187.1"/><line x1="59.0" y1="-19.2" x2="142.7" y2="-46.4"/><polygon points="139.8,-45.4 160.9,-110.3 229.1,-110.3 250.1,-45.4 195.0,-5.3"/><line x1="36.4" y1="50.2" x2="88.2" y2="121.4"/><polygon points="86.4,118.9 154.6,118.9 175.7,183.8 120.5,223.8 65.3,183.8"/><line x1="-36.4" y1="50.2" x2="-88.2" y2="121.4"/><polygon points="-86.4,118.9 -65.3,183.8 -120.5,223.8 -175.7,183.8 -154.6,118.9"/><line x1="-59.0" y1="-19.2" x2="-142.7" y2="-46.4"/><polygon points="-139.8,-45.4 -195.0,-5.3 -250.1,-45.4 -229.1,-110.3 -160.9,-110.3"/></g>
+</svg></div></div></div></div>
 <script>try{if(sessionStorage.getItem("introShown")||!matchMedia("(display-mode: standalone)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("intro").remove();else{sessionStorage.setItem("introShown","1");var d=screen.height-innerHeight;if(d>0&&d<160)document.getElementById("intro").style.setProperty("--in-up",(d*.225).toFixed(1)+"px")}}catch(e){document.getElementById("intro").remove()}</script>
 <div class="wrap">
   <header>
@@ -235,7 +235,7 @@
           </div>
         </details>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.59.3</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga · versión 2.60.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 
