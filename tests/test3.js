@@ -1,5 +1,5 @@
 /* Arrastrar imanes: al banquillo, de vuelta al campo (salta al hueco libre), intercambio y cambio de equipo. */
-const { open, checker } = require('./helpers');
+const { open, checker, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
@@ -56,6 +56,18 @@ const { ok, done } = checker();
   ok('un nuevo apuntado no mueve a los demás', Object.keys(retouched).every(k => after[k] === retouched[k]));
   ok('y entra en la alineación', (await page.locator('.mag[data-n="jugador-24"]').count()) === 1);
 
+  // Con el imán cerca del borde de arriba, la página sube sola (para llegar al otro equipo en el móvil)
+  await page.setViewportSize({ width: 412, height: 700 }); await showAllPartido(page); await page.waitForTimeout(200);
+  const mm = page.locator('#teams .mag').last(); await mm.scrollIntoViewIfNeeded(); await page.evaluate(() => scrollBy(0, 300)); await page.waitForTimeout(100);
+  const y0 = await page.evaluate(() => scrollY), a2 = await center(mm.locator('.disc'));
+  await page.mouse.move(a2.x, a2.y); await page.mouse.down(); await page.mouse.move(a2.x + 10, a2.y - 10, { steps: 3 });
+  await page.mouse.move(a2.x, 20, { steps: 6 }); await page.waitForTimeout(700);
+  const y1 = await page.evaluate(() => scrollY);
+  await page.mouse.move(a2.x, 350, { steps: 3 }); await page.waitForTimeout(300);
+  const y2 = await page.evaluate(() => scrollY);
+  await page.mouse.up(); await page.waitForTimeout(100);
+  ok('arrastrando arriba, la página sube sola', y0 > 300 && y1 < y0 - 200, `${y0} → ${y1}`);
+  ok('y se para al apartarse del borde', y2 === y1 || Math.abs(y2 - y1) < 20, `${y1} → ${y2}`);
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close(); done();
 })().catch(e => { console.log('CRASH ' + e.stack); process.exit(1); });
