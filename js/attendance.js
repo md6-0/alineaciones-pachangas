@@ -23,11 +23,11 @@ function computeAttendance(list, range) {
 /** Quien solo ve: la plantilla con partidos jugados, goles y G/E/P, de quien más partidos lleva a quien menos
    (a igualdad, más goles; luego el nombre). Las mismas cuentas que la pestaña Stats. */
 function squadStatsHTML() {
-  const { all, withResult } = computeStats(matches), by = Object.fromEntries(all.map(r => [r.id, r]));
+  const ms = statsMatches(), { all, withResult } = computeStats(ms), by = Object.fromEntries(all.map(r => [r.id, r]));
   const rows = P.filter(p => !statsSkipOnce() || by[p.id]).map(p => Object.assign({ g: 0, pj: 0, w: 0, d: 0, l: 0 }, by[p.id], { name: p.n }))
     .sort((a, b) => b.pj - a.pj || b.g - a.g || a.name.localeCompare(b.name, "es"));
-  return statCard(`Plantilla · ${cnt(matches.length, "partido", "partidos")}`, rows, r => r.pj, [["PJ", "big c", r => r.pj], ["Goles", "c", r => r.g], ["G", "win c", r => r.w], ["E", "c", r => r.d], ["P", "c", r => r.l]], "", "asis")
-    + `<p class="hint stats-note">PJ y G/E/P: partidos con resultado (${withResult} de ${matches.length}).</p>`;
+  return statCard(`Plantilla ${statsPeriod()} · ${cnt(ms.length, "partido", "partidos")}`, rows, r => r.pj, [["PJ", "big c", r => r.pj], ["Goles", "c", r => r.g], ["G", "win c", r => r.w], ["E", "c", r => r.d], ["P", "c", r => r.l]], "", "asis")
+    + `<p class="hint stats-note">PJ y G/E/P: partidos con resultado (${withResult} de ${ms.length}).</p>`;
 }
 
 function renderAttendance() {
@@ -36,7 +36,7 @@ function renderAttendance() {
   if (!loaded || !histLoaded || !P.length) { box.innerHTML = ""; return; }
   if (!matches.length) { box.innerHTML = canEdit() ? emptyHTML("La asistencia sale cuando haya partidos en el historial.", "alin", "Ir a Partido") : emptyHTML("La asistencia sale cuando haya partidos en el historial."); return; }
   const admin = canEdit();
-  if (!admin) { box.innerHTML = squadStatsHTML(); return; }
+  if (!admin) { box.innerHTML = seasonSelectHTML() + squadStatsHTML(); return; }
   const range = attRange;
   const { total, rows } = computeAttendance(matches, range);
   const seg = `<div class="seg" id="attseg" role="group" aria-label="Periodo de la asistencia">

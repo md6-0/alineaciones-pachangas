@@ -51,3 +51,7 @@ table.st{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
   #rwbox[data-subsec]{order:2;margin-top:28px}
   #rwbox .rwadmin{max-width:560px}
 }
+
+/* Selector de temporada (si hay partidos de más de un año) */
+.season{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.season select{flex:1;text-transform:none;letter-spacing:0}

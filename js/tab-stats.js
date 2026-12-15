@@ -18,12 +18,12 @@ function renderStats() {
   if (failed) { box.innerHTML = `<p class="hint">${LOAD_ERROR}</p>`; return; }
   if (!histLoaded) { box.innerHTML = '<p class="hint">Cargando estadísticas…</p>'; return; }
   if (!matches.length) { box.innerHTML = emptyHTML('Aún no hay partidos. Guarda una alineación en el historial y apunta el resultado en Historial para ver las estadísticas.', "hist", "Ir a Historial"); return; }
-  const { scorers, played, record, withResult } = computeStats(matches);
+  const ms = statsMatches(), { scorers, played, record, withResult } = computeStats(ms);
   const noResult = "Todavía no hay partidos con resultado.";
-  box.innerHTML = `<div class="sgrid">
+  box.innerHTML = `${seasonSelectHTML()}<div class="sgrid">
     ${statCard("Goleadores", scorers, r => r.g + "/" + r.pj, [["Goles", "big c", r => r.g], ["PJ", "soft c", r => r.pj]], "Todavía no hay goles apuntados.", "goles")}
     ${statCard("Partidos jugados", played, r => r.pj, [["PJ", "big", r => r.pj]], noResult, "pj")}
     ${statCard("Ganados, empatados y perdidos", record, r => r.w + "/" + r.l + "/" + r.d, [["G", "win", r => r.w], ["E", "", r => r.d], ["P", "", r => r.l]], noResult, "gep")}
   </div>
-  <p class="hint stats-note" data-subsec="pj gep">PJ y G/E/P: partidos con resultado (${withResult} de ${matches.length}).</p>`;
+  <p class="hint stats-note" data-subsec="pj gep">PJ y G/E/P: partidos con resultado (${withResult} de ${ms.length}).</p>`;
 }

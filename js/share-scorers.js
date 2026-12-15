@@ -5,9 +5,9 @@
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 const MEDAL_COLORS = ["#c9a24a", "#b9c0c4", "#b0774a"];
-const scorers = () => computeStats(matches).scorers;
+const scorers = () => computeStats(statsMatches()).scorers;
 /** Subtítulo: el grupo y cuántos partidos hay en el historial. */
-const scorersSub = () => `${groupName()} · ${cnt(matches.length, "partido", "partidos")}`;
+const scorersSub = () => `${groupName()} · ${statsPeriod()} · ${cnt(statsMatches().length, "partido", "partidos")}`;
 
 /** Goleadores en texto: puesto (medalla para los tres primeros puestos), goles y partidos jugados. */
 function scorersText() {
@@ -28,7 +28,7 @@ async function drawScorersImage() {
   posterHead(c, "GOLEADORES", 84, false);
 
   // Carpeta verde; en la pestaña, los partidos del historial
-  const label = cnt(matches.length, "partido", "partidos").toUpperCase();
+  const label = `${statsPeriod()} · ${cnt(statsMatches().length, "partido", "partidos")}`.toUpperCase();
   font("700 28px", true); c.letterSpacing = "2px";
   const tw = c.measureText(label).width + 56;
   folder(c, M, body, W - 2 * M, bodyH, { top: [tw, tabH, POSTER_ACC] });
@@ -69,7 +69,7 @@ const medal = n => n <= 3 ? MEDALS[n - 1] : n + ".";
 
 /** Las tres clasificaciones, con lo necesario para pintarlas: título, filas, puesto, y las columnas de números. */
 function rankings() {
-  const { scorers: sc, played, record } = computeStats(matches);
+  const { scorers: sc, played, record } = computeStats(statsMatches());
   return [
     { title: "Goleadores", rows: sc, rank: scoreRanks(sc), cols: [["GOLES", r => r.g, "big"], ["PJ", r => r.pj, "soft"]], text: r => `${cnt(r.g, "gol", "goles")} (${r.pj} PJ)` },
     { title: "Partidos jugados", rows: played, rank: ranksBy(played, r => r.pj), cols: [["PJ", r => r.pj, "big"]], text: r => cnt(r.pj, "partido", "partidos") },

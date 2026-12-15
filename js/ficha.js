@@ -5,9 +5,9 @@
 
 /** Lo que cuenta la ficha de un jugador: partidos, goles, G/E/P (de los partidos con resultado), puesto de goleador, hat-tricks. */
 function playerSheet(id) {
-  const { all, scorers: sc } = computeStats(matches), r = all.find(x => x.id === id) || { g: 0, pj: 0, w: 0, d: 0, l: 0 };
+  const ms = statsMatches(), { all, scorers: sc } = computeStats(ms), r = all.find(x => x.id === id) || { g: 0, pj: 0, w: 0, d: 0, l: 0 };
   let apps = 0, hat = 0;
-  matches.forEach(m => {
+  ms.forEach(m => {
     if (SIDES.some(t => (Array.isArray(m[t]) ? m[t] : []).some(p => p.id === id))) apps++;
     if (SIDES.some(t => ((m.goals && m.goals[t]) || {})[id] >= 3)) hat++;
   });
@@ -42,7 +42,7 @@ async function drawPlayerSheet(id) {
   c.letterSpacing = "0px";
 
   // Carpeta con las cifras
-  const label = "FICHA DE JUGADOR";
+  const label = `FICHA ${statsPeriod().toUpperCase()}`;
   font("700 28px", true); c.letterSpacing = "2px";
   folder(c, M, bodyY, W - 2 * M, bodyH, { top: [c.measureText(label).width + 56, tabH, POSTER_ACC] });
   c.fillStyle = "#16221b"; c.textBaseline = "middle"; c.fillText(label, M + 28, top + tabH / 2 + 2); c.letterSpacing = "0px";
