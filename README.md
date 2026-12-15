@@ -63,7 +63,7 @@ Solo para quien organiza (ni se ve ni se descarga para los demás). Por cada par
 
 ### 📊 Estadísticas por temporada
 
-Las estadísticas (Stats, la tabla de Jugadores, las imágenes y textos para compartir y las fichas) van por año natural. Por defecto se ve el año del último partido, así que al cambiar de año siguen las del anterior hasta que se juega el primero del nuevo. Cuando hay partidos de más de un año, un selector de **Temporada** deja ver cualquier año o todos juntos.
+Las estadísticas (Stats, la tabla de Jugadores, las imágenes y textos para compartir y las fichas) van por año natural. Por defecto se ve el año del último partido, así que al cambiar de año siguen las del anterior hasta que se juega el primero del nuevo. Cuando hay partidos de más de un año, un selector de **Temporada** deja ver cualquier año o todos juntos. Al tocar el nombre de alguien en las tablas se abre su **detalle**: goles y G/E/P de la temporada y cada partido que ha jugado, con su equipo, el resultado y sus goles.
 
 ### 🎬 Rewind del año
 
@@ -173,6 +173,7 @@ js/similar.js          partidos parecidos a la lista de apuntados y equipos como
 js/matches.js          historial: guardar la alineación, resultado y goles
 js/next-match.js       próximo partido: apuntados, día, hora, formato y la alineación (automática o retocada)
 js/stats.js            cálculo de las estadísticas
+js/player-detail.js    detalle de un jugador: sus partidos de la temporada
 js/rewind.js           Rewind del año: números, premios, cromos y publicarlo
 js/rewind-sound.js     Sonido del Rewind: grada en bucle y morse de gol (audio/)
 js/backup.js           copia de seguridad, subir datos al servidor y borrar todo

@@ -25,11 +25,11 @@
 .tbtns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
 .tbtns .btn{width:100%}
 #simteams{width:100%}
-#simdlg{border:1px solid var(--line);border-radius:14px;background:var(--folder);color:var(--fg);padding:20px;width:min(92vw,460px);max-height:86vh;box-sizing:border-box}
-#simdlg::backdrop{background:rgba(10,18,14,.65)}
-#simdlg form{display:grid;gap:12px}
-#simdlg h2{margin:0;font-size:1.25rem;font-weight:800;font-stretch:78%;text-transform:uppercase;letter-spacing:.02em}
-#simdlg .hint{margin:0}
+#simdlg,#pddlg{border:1px solid var(--line);border-radius:14px;background:var(--folder);color:var(--fg);padding:20px;width:min(92vw,460px);max-height:86vh;box-sizing:border-box}
+#simdlg::backdrop,#pddlg::backdrop{background:rgba(10,18,14,.65)}
+#simdlg form,#pddlg form{display:grid;gap:12px}
+#simdlg h2,#pddlg h2{margin:0;font-size:1.25rem;font-weight:800;font-stretch:78%;text-transform:uppercase;letter-spacing:.02em}
+#simdlg .hint,#pddlg .hint{margin:0}
 .simlist{display:grid;gap:10px}
 .simm{display:grid;gap:6px;padding:14px;border-radius:12px;background:var(--surface)}
 .simm header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}

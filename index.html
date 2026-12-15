@@ -62,6 +62,7 @@
 <script defer src="js/tab-history.js"></script>
 <script defer src="js/tab-payments.js"></script>
 <script defer src="js/tab-stats.js"></script>
+<script defer src="js/player-detail.js"></script>
 <script defer src="js/share-scorers.js"></script>
 <script defer src="js/ficha.js"></script>
 <script defer src="js/rewind-sound.js"></script>
@@ -236,7 +237,7 @@
           </div>
         </details>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.63.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga · versión 2.64.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 
@@ -246,6 +247,15 @@
       <input id="newname" type="text" placeholder="Nombre del jugador" aria-label="Nombre del nuevo jugador" maxlength="25">
       <select id="newkind" aria-label="Lista del nuevo jugador"><option value="fijo">Fijo</option><option value="wild">Wildcard</option></select>
       <div class="dlgbtns"><button type="button" class="btn ghost" id="addcancel">Cancelar</button><button class="btn" type="submit">Añadir</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="pddlg" aria-labelledby="pdtitle">
+    <form method="dialog">
+      <div><h2 id="pdtitle"></h2><p class="hint" id="pdsub"></p></div>
+      <div class="pdnums" id="pdnums"></div>
+      <ol class="pdlist" id="pdlist"></ol>
+      <button class="btn ghost" value="close">Cerrar</button>
     </form>
   </dialog>
 

@@ -24,7 +24,7 @@ function computeAttendance(list, range) {
    (a igualdad, más goles; luego el nombre). Las mismas cuentas que la pestaña Stats. */
 function squadStatsHTML() {
   const ms = statsMatches(), { all, withResult } = computeStats(ms), by = Object.fromEntries(all.map(r => [r.id, r]));
-  const rows = P.filter(p => !statsSkipOnce() || by[p.id]).map(p => Object.assign({ g: 0, pj: 0, w: 0, d: 0, l: 0 }, by[p.id], { name: p.n }))
+  const rows = P.filter(p => !statsSkipOnce() || by[p.id]).map(p => Object.assign({ id: p.id, g: 0, pj: 0, w: 0, d: 0, l: 0 }, by[p.id], { name: p.n }))
     .sort((a, b) => b.pj - a.pj || b.g - a.g || a.name.localeCompare(b.name, "es"));
   return statCard(`Plantilla ${statsPeriod()} · ${cnt(ms.length, "partido", "partidos")}`, rows, r => r.pj, [["PJ", "big c", r => r.pj], ["Goles", "c", r => r.g], ["G", "win c", r => r.w], ["E", "c", r => r.d], ["P", "c", r => r.l]], "", "asis")
     + `<p class="hint stats-note">PJ y G/E/P: partidos con resultado (${withResult} de ${ms.length}).</p>`;
