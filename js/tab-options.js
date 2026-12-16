@@ -13,6 +13,7 @@ function paintAccount() {
   const u = db.user;
   $("#loginform").hidden = !!u; $("#logged").hidden = !u;
   $("#acchint").textContent = u ? `Has entrado como ${u.email}.` : "Solo para quien organiza.";
+  $("#accbtn").textContent = u ? "Cuenta" : "Entrar";
   $("#accuid").hidden = !u; $("#accuid").textContent = u ? `UID: ${u.uid}` : "";
   $("#accval").textContent = u ? "Has entrado" : "Sin entrar";
   if (!u && !$("#account").dataset.shown) { $("#account").open = true; $("#account").dataset.shown = "1"; }   // para entrar, abierto la primera vez

@@ -30,7 +30,8 @@ const positions = page => page.locator('#board .mag').evaluateAll(els => Object.
   ok('lista de apuntados', (await page.locator('#slist .sname').count()) === 14 && (await page.innerText('#count')) === '14 de 16');
   ok('alineación de los apuntados', (await page.locator('#board .mag').count()) === 14);
   ok('sin quitar, apuntar a otros, retocar ni guardar', (await page.locator('#slist .sdel').count()) === 0 && await page.isHidden('#saddform')
-    && await page.isHidden('#fix') && await page.isVisible('#t-jug'));
+    && await page.isHidden('#fix'));
+  ok('menú: solo Partido, Historial y Estadísticas, y «Entrar» arriba', await page.isHidden('#t-jug') && await page.isHidden('#t-adm') && await page.isVisible('#t-hist') && await page.isVisible('#t-stats') && await page.isVisible('#accbtn'));
   ok('no ve el enlace para reservar el campo', await page.isHidden('#reserve'));
   ok('no ve Partido jugado ni Compartir', !(await page.isVisible('#sharebtn')) && !(await page.isVisible('#fix')));
   const mag = page.locator('#board .mag.W').nth(3), before = await mag.getAttribute('style'), box = await mag.boundingBox();
@@ -47,13 +48,11 @@ const positions = page => page.locator('#board .mag').evaluateAll(els => Object.
   await tab(page, 'hist');
   ok('historial sin casillas ni botones', (await page.locator('#hlist input:visible, #hlist select:visible, #hlist button:visible').count()) === 0);
   ok('marcador como texto', (await page.locator('#hlist .sval').allInnerTexts()).join('-') === '3-2');
-  await tab(page, 'jug');
-  ok('Jugadores: la tabla de números, sin editar', await page.isVisible('#attend table.st') && await page.isHidden('#addform') && await page.isHidden('#attseg')
-    && await page.isHidden('#p-jug .subseg') && !(await page.locator('#plist .plrow').count()));
+  ok('a Jugadores no se llega', await page.evaluate(() => { st.tab = 'jug'; showTab(); return st.tab === 'alin'; }));
   await tab(page, 'stats');
   ok('estadísticas', /Amigo 2/.test(await page.innerText('#stats')));
   ok('sin Fichas, Compartir ni subsección Rewind', !(await page.isVisible('#fichabtn')) && !(await page.isVisible('#scbtn')) && !(await page.isVisible('#p-stats [data-sub=rw]')));
-  await tab(page, 'opc');
+  await page.click('#accbtn'); await page.waitForTimeout(150); await page.evaluate(() => document.querySelectorAll('#p-opc details').forEach(d => d.open = true));
   ok('Opciones: solo entrar y versión', await page.isVisible('#loginform') && await page.isHidden('#groupname') && await page.isHidden('#wipe') && await page.isVisible('#chk'));
 
   // ---------- Quien organiza (en otra pestaña) ----------

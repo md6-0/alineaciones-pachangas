@@ -76,7 +76,7 @@ function checker() {
 async function tab(page, id) {
   // Pagos y Opciones son subsecciones de Admin
   if (id === 'pag' || id === 'opc') {   // en Ajustes, además, se despliegan todas las tarjetas
-    await page.click('#t-adm'); await page.evaluate(s => { setSub('adm', s); document.querySelectorAll('#p-opc details').forEach(d => { d.open = true; }); }, id); return;
+    await page.click((await page.isVisible('#t-adm')) ? '#t-adm' : '#accbtn'); await page.evaluate(s => { setSub('adm', s); document.querySelectorAll('#p-opc details').forEach(d => { d.open = true; }); }, id); return;
   }
   await page.click('#t-' + id);
   if (id === 'hist') await page.evaluate(() => document.querySelectorAll('#hlist details.match').forEach(d => { histOpen[d.dataset.id] = d.open = true; }));

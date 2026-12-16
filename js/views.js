@@ -8,7 +8,8 @@ const TITLES = { jug: "Jugadores", hist: "Historial", stats: "Estadísticas", ad
 
 /** Muestra la pestaña de st.tab y pone su título. */
 function showTab() {
-  if (!TABS.includes(st.tab)) st.tab = "alin";   // todas las pestañas se ven; lo que solo es de quien organiza va dentro
+  // Quien solo ve tiene Partido, Historial y Estadísticas; a Admin (para entrar con su cuenta) llega con «Entrar», arriba
+  if (!TABS.includes(st.tab) || (st.tab === "jug" && !canEdit())) st.tab = "alin";
   TABS.forEach(t => {
     $("#t-" + t).setAttribute("aria-selected", st.tab === t);
     $("#p-" + t).hidden = st.tab !== t;
@@ -25,6 +26,7 @@ function render() { paintOptions(); paintTitle(); renderLineup(); }
 function renderAll() { render(); renderPlayers(); renderHistory(); renderStats(); renderPayments(); }
 
 const RENDER_TAB = { jug: () => renderPlayers(), hist: () => renderHistory(), stats: () => renderStats(), adm: () => renderPayments() };
+$("#accbtn").addEventListener("click", () => { st.tab = "adm"; st.sub = Object.assign({}, st.sub, { adm: "opc" }); save(); showTab(); });
 $(".tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
   st.tab = b.dataset.tab; save(); showTab();

@@ -38,6 +38,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 /* Con servidor, quien no ha entrado solo ve: fuera todo lo que cambia datos */
 .viewer .edit-only{display:none!important}
+/* Quien solo ve: Partido, Historial y Estadísticas en el menú; Admin (para entrar) desde el botón «Entrar» de arriba */
+.viewer #t-jug,.viewer #t-adm{display:none}
+.viewer-only{display:none!important}
+.viewer .viewer-only{display:inline-flex!important}
+.accbtn{align-self:center;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+.accbtn:hover{color:var(--fg);border-color:var(--accent)}
 .signup{display:block;margin-top:8px;text-align:center;text-decoration:none}
 /* Todos los botones con la misma forma y altura */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;box-sizing:border-box;padding:0 16px;
@@ -134,6 +140,8 @@ details[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
   #t-alin[aria-selected="true"] .tico svg{transform:none}
   .tico{display:block}
   #t-alin{order:0}
+  .viewer .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .viewer #t-stats{order:1}   /* Historial · Partido · Stats: Partido sigue en el centro */
   .tico svg{display:block;width:22px;height:22px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
   .tab[aria-selected="true"] .tico svg{stroke-width:2.2;transform:translateY(-1px)}
   #t-stats .tl{display:none}#t-stats .ts{display:inline}

@@ -60,7 +60,7 @@ const matches = { '2026-11-01': match('2026-11-01', [0, 1], [2, 3]), '2026-11-08
   const cloud = { players, matches, payments: { '2026-11-08': { court: 20, paid: { p0: true } } } };
   const v = await open({ cloud, waitFor: '#board' });
   await v.page.waitForTimeout(300);
-  await v.page.click('#t-adm');
+  await v.page.click('#accbtn');
   ok('en Admin, sin Pagos', !(await v.page.isVisible('#p-adm [data-sub=pag]')) && !(await v.page.isVisible('#paylist')) && await v.page.isVisible('#account'));
   await v.page.evaluate(() => setSub('adm', 'pag'));
   ok('no se puede abrir Pagos', !(await v.page.isVisible('#paylist')));
