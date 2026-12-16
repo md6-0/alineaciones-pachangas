@@ -34,7 +34,10 @@ h1{font-weight:700;font-stretch:72%;font-size:clamp(1.2rem,6vw,2.3rem);letter-sp
 
 /* Botones */
 button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Sin el recuadro azul que pinta el móvil al tocar; con teclado, el foco se sigue viendo (en menta) */
+html{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 /* Con servidor, quien no ha entrado solo ve: fuera todo lo que cambia datos */
 .viewer .edit-only{display:none!important}
