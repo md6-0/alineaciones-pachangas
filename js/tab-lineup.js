@@ -3,20 +3,16 @@
    Todos la ven; solo quien organiza elige día y hora, apunta y quita jugadores, vacía la lista, retoca la alineación
    y, después de jugar, pulsa «Partido jugado». El arrastre está en drag.js y Compartir en share.js. */
 
-/** «Alexis (Amigo Mati)» → «Alexis». */
-const sinParentesis = name => name.replace(/\s*\([^)]*\)?\s*$/, "").trim() || name.trim();
-/** Nombre para el campo, donde hay poco sitio: sin el paréntesis. Si hay otro apuntado que se llama igual, con su última palabra:
-    «Charly (Amigo Brau)» → «Charly (Brau)». */
-function nombreCorto(id) {
-  const n = nameOf(id), s = sinParentesis(n), par = n.match(/\(([^)]*)\)?\s*$/);
-  if (s === n.trim() || !par || !Object.keys(layout).some(x => x !== id && sinParentesis(nameOf(x)) === s)) return s;
-  return `${s} (${par[1].trim().split(/\s+/).pop()})`;
+/** «Alexis (Amigo Mati)» → ["Alexis", "(Amigo Mati)"]: en el campo, el paréntesis va en otra línea. Sin paréntesis, ["Mario", ""]. */
+function partesNombre(name) {
+  const m = name.trim().match(/^(.*\S)\s*(\([^)]*\))$/);
+  return m ? [m[1], m[2]] : [name.trim(), ""];
 }
 
 /** Lo que lleva el imán: el número si el nombre acaba en uno («Jugador 12» → 12), las iniciales de las dos
     primeras palabras («Juan Pérez» → JP) o las dos primeras letras («Mario» → MA). */
 function initials(name) {
-  const w = sinParentesis(name).split(/\s+/).filter(Boolean);
+  const w = partesNombre(name)[0].split(/\s+/).filter(Boolean);
   if (!w.length) return "?";
   if (w.length > 1 && /^\d{1,2}$/.test(w[w.length - 1])) return w[w.length - 1];
   return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
@@ -49,11 +45,11 @@ function renderSignups() {
 /* ---------- Pizarra y equipos ---------- */
 
 function magHTML(id) {
-  const L = layout[id], p = BY[id];
+  const L = layout[id], p = BY[id], [n, sub] = partesNombre(p.n);
   const style = L.zone === "pitch" ? ` style="left:${L.x}%;top:${L.y}%"` : "";
   const tags = posTags(p);
   const tagHTML = tags.length ? `<span class="ptags">${tags.map(r => `<i class="pt-${r}" title="${r}">${r[0]}</i>`).join("")}</span>` : "";
-  return `<div class="mag ${L.team}" data-n="${esc(id)}"${style}><span class="disc">${esc(initials(p.n))}${L.zone === "pitch" ? tagHTML : ""}</span><span class="lab" title="${esc(p.n)}">${esc(nombreCorto(id))}</span>${L.zone === "pitch" ? "" : tagHTML}</div>`;
+  return `<div class="mag ${L.team}" data-n="${esc(id)}"${style}><span class="disc">${esc(initials(p.n))}${L.zone === "pitch" ? tagHTML : ""}</span><span class="lab">${esc(n)}${sub ? ` <small>${esc(sub)}</small>` : ""}</span>${L.zone === "pitch" ? "" : tagHTML}</div>`;
 }
 
 const slotsHTML = team => freeSlots(team).map(s => `<div class="slot" style="left:${s.x}%;top:${s.y}%">${s.role === "GK" ? "POR" : s.role}</div>`).join("");

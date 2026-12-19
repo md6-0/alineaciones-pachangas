@@ -67,6 +67,7 @@
 .bench .mag{position:static;transform:none;flex-direction:row;gap:6px;background:var(--folder);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px}
 .bench .disc{width:28px;height:28px;font-size:.78rem;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .bench .mag.W .disc{box-shadow:0 0 0 1px #d4d3cb inset}
+.bench .lab small{font-size:1em}
 .bench .lab{background:none;color:var(--fg);padding:0;font-size:.8rem}
 .bench .empty{flex:1;text-align:center;font-size:.8rem;color:var(--faint);padding:0 6px}
 

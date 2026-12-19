@@ -15,19 +15,19 @@ const LINES7=`<svg class="lines" viewBox="0 0 44 64" preserveAspectRatio="none" 
 </g>
 <g fill="none" stroke="var(--chalk)" stroke-width=".2" stroke-dasharray=".9 .7"><line x1="2" y1="15" x2="42" y2="15"/><line x1="2" y1="49" x2="42" y2="49"/></g>
 <g fill="var(--chalk)"><circle cx="22" cy="32" r=".35"/><circle cx="22" cy="11" r=".3"/><circle cx="22" cy="53" r=".3"/></g></svg>`;
-// Campo de fútbol 11 con sus medidas reales (105 × 68 m), dibujado en metros con 2 m de margen
-const LINES11=`<svg class="lines" viewBox="0 0 72 109" preserveAspectRatio="none" aria-hidden="true">
+// Campo de fútbol 11 con las áreas a su medida y algo más largo de lo normal (116 × 68 m), para que quepan los nombres, dibujado en metros con 2 m de margen
+const LINES11=`<svg class="lines" viewBox="0 0 72 120" preserveAspectRatio="none" aria-hidden="true">
 <g fill="none" stroke="var(--chalk)" stroke-width=".25" stroke-linecap="round">
-<rect x="2" y="2" width="68" height="105"/>
-<line x1="2" y1="54.5" x2="70" y2="54.5"/>
-<circle cx="36" cy="54.5" r="9.15"/>
+<rect x="2" y="2" width="68" height="116"/>
+<line x1="2" y1="60" x2="70" y2="60"/>
+<circle cx="36" cy="60" r="9.15"/>
 <rect x="15.84" y="2" width="40.32" height="16.5"/><rect x="26.84" y="2" width="18.32" height="5.5"/>
-<rect x="15.84" y="90.5" width="40.32" height="16.5"/><rect x="26.84" y="101.5" width="18.32" height="5.5"/>
-<path d="M30.51 18.5 A9.15 9.15 0 0 0 41.49 18.5"/><path d="M30.51 90.5 A9.15 9.15 0 0 1 41.49 90.5"/>
-<rect x="32.34" y=".6" width="7.32" height="1.4"/><rect x="32.34" y="107" width="7.32" height="1.4"/>
-<path d="M2 3 A1 1 0 0 0 3 2 M69 2 A1 1 0 0 0 70 3 M2 106 A1 1 0 0 1 3 107 M69 107 A1 1 0 0 1 70 106"/>
+<rect x="15.84" y="101.5" width="40.32" height="16.5"/><rect x="26.84" y="112.5" width="18.32" height="5.5"/>
+<path d="M30.51 18.5 A9.15 9.15 0 0 0 41.49 18.5"/><path d="M30.51 101.5 A9.15 9.15 0 0 1 41.49 101.5"/>
+<rect x="32.34" y=".6" width="7.32" height="1.4"/><rect x="32.34" y="118" width="7.32" height="1.4"/>
+<path d="M2 3 A1 1 0 0 0 3 2 M69 2 A1 1 0 0 0 70 3 M2 117 A1 1 0 0 1 3 118 M69 118 A1 1 0 0 1 70 117"/>
 </g>
-<g fill="var(--chalk)"><circle cx="36" cy="54.5" r=".45"/><circle cx="36" cy="13" r=".4"/><circle cx="36" cy="96" r=".4"/></g></svg>`;
-const PITCH = { "7": { w: 44, h: 64, svg: LINES7 }, "11": { w: 72, h: 109, svg: LINES11 } };
+<g fill="var(--chalk)"><circle cx="36" cy="60" r=".45"/><circle cx="36" cy="13" r=".4"/><circle cx="36" cy="107" r=".4"/></g></svg>`;
+const PITCH = { "7": { w: 44, h: 64, svg: LINES7 }, "11": { w: 72, h: 120, svg: LINES11 } };
 /** Campo del formato actual. */
 const pitch = () => PITCH[st.mode === "11" ? "11" : "7"];

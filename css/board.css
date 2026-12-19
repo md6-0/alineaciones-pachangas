@@ -28,7 +28,8 @@
 /* En el campo, cada imán se ancla por el disco para que todos los de una línea queden a la misma altura */
 .board .mag{transform:translate(-50%,-20px)}
 .board .mag.dragging{transform:translate(-50%,-20px) scale(1.1)}
-.board .lab{background:#15211a}
+.board .lab{background:#15211a;display:block;text-align:center}
+.board .lab small{display:block;font-size:.8em;font-weight:500;margin-top:1px}
 
 /* Hueco libre de la formación */
 .slot{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:1px dashed var(--chalk-soft);
@@ -37,7 +38,9 @@
 /* Imanes más pequeños en el móvil */
 @media (max-width:520px){
   .board .disc{width:28px;height:28px;font-size:.76rem}
-  .board .lab{font-size:.56rem;padding:2px 4px;max-width:74px;overflow:hidden;text-overflow:ellipsis;display:block}
+  .board .lab{font-size:.56rem;padding:2px 4px;max-width:94px;white-space:normal;text-wrap:balance}
+  .board .lab small{white-space:nowrap}
+  .board .mag{gap:3px}
   .board .ptags i{font-size:.42rem;padding:1px 2px;min-width:7px}
   .slot{width:26px;height:26px;font-size:.45rem}
   .board .mag{transform:translate(-50%,-14px)}
@@ -49,14 +52,20 @@
   .board.f11 .mag{gap:2px;transform:translate(-50%,-13px)}
   .board.f11 .mag.dragging{transform:translate(-50%,-13px) scale(1.1)}
   .board.f11 .disc{width:26px;height:26px;font-size:.72rem}
-  .board.f11 .lab{padding:1px 4px;line-height:1.1}
+  .board.f11 .lab{padding:1px 3px;line-height:1.1;max-width:74px}
+  .board.f11 .lab small{margin-top:0;line-height:1}
   .board.f11 .ptags i{font-size:.4rem;padding:.5px 2px}
 }
 @media (max-width:345px){
+  .board .mag{gap:1px;transform:translate(-50%,-12px)}
+  .board .mag.dragging{transform:translate(-50%,-12px) scale(1.1)}
+  .board .disc{width:24px;height:24px;font-size:.66rem}
+  .board .lab{font-size:.52rem;padding:1px 3px;max-width:82px}
+  .board .ptags i{font-size:.36rem;padding:.5px 2px}
   .board.f11 .mag{gap:1px;transform:translate(-50%,-11px)}
   .board.f11 .mag.dragging{transform:translate(-50%,-11px) scale(1.1)}
   .board.f11 .disc{width:22px;height:22px;font-size:.62rem}
-  .board.f11 .lab{font-size:.5rem;max-width:62px}
+  .board.f11 .lab{font-size:.5rem;max-width:64px;letter-spacing:-.01em}
 }
 
 /* En pantalla ancha el campo va más pequeño (460 px), y los imanes y nombres, a juego */
