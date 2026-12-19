@@ -1,7 +1,7 @@
 /* Servidor (Firebase simulado): quien abre el enlace ve el próximo partido, el historial y las estadísticas sin poder
    cambiar nada; quien organiza entra y edita todo; los cambios llegan en directo a los demás;
    los datos antiguos del dispositivo se suben sin las medias. */
-const { open, checker, tab, toastText, showAllPartido } = require('./helpers');
+const { confirma, open, checker, tab, toastText, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 
 // Servidor: 17 jugadores (con notas antiguas, que no deben verse), 14 apuntados, el próximo partido y uno jugado
@@ -117,8 +117,8 @@ const positions = page => page.locator('#board .mag').evaluateAll(els => Object.
   await tab(p2, 'opc');
   ok('ofrece subir los datos del dispositivo', await p2.isVisible('#migrate'));
   await p2.click('#migbtn');
-  ok('pide confirmación', (await p2.innerText('#migbtn')) === 'Sí, subir y sustituir los del servidor');
-  await p2.click('#migbtn'); await p2.waitForFunction(() => document.getElementById('migrate').hidden);
+  ok('pide confirmación', /subir los datos.*servidor/i.test(await confirma(p2)));
+  await p2.waitForFunction(() => document.getElementById('migrate').hidden);
   ok('aviso de subida', (await toastText(p2)) === 'Subidos 1 jugador y 1 partido.', await toastText(p2));
   const up = await stored(p2);
   ok('sustituye a los del servidor', Object.keys(up.players).join() === 'viejo' && Object.keys(up.matches).join() === '2026-01-04');

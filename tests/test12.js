@@ -1,5 +1,5 @@
 /* Cargar un partido del historial en la pizarra (lista, colocación y formato) y rehacer los equipos. */
-const { open, checker, tab, toastText } = require('./helpers');
+const { confirma, open, checker, tab, toastText } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
@@ -16,8 +16,8 @@ const { ok, done } = checker();
   });
   await tab(page, 'hist'); await page.waitForTimeout(150);
   const btn = page.locator('.match[data-id="2026-10-04"] [data-mload]');
-  await btn.click(); ok('pide confirmación', /seguro/.test(await btn.innerText()));
-  await btn.click(); await page.waitForTimeout(400);
+  await btn.click(); ok('pide confirmación', /cargar esta alineación.*sustituye la lista/i.test(await confirma(page)));
+  await page.waitForTimeout(400);
   ok('vuelve a Partido', await page.evaluate(() => st.tab === 'alin'));
   ok('aviso con el jugador que ya no está', /1 jugador ya no está/.test(await toastText(page)), await toastText(page));
   const r = await page.evaluate(ids => ({
@@ -30,7 +30,7 @@ const { ok, done } = checker();
   ok('queda como alineación retocada', r.saved && await page.isVisible('#autoteams'));
 
   // Rehacer los equipos
-  await page.click('#autoteams'); await page.click('#autoteams'); await page.waitForTimeout(200);
+  await page.click('#autoteams'); await confirma(page); await page.waitForTimeout(200);
   ok('rehecha: sin retoques', await page.evaluate(() => !savedLayout) && !(await page.isVisible('#autoteams')));
   ok('sin media por equipo', (await page.locator('#teams .tavg').count()) === 0);
   ok('sin errores', !app.errors.length, app.errors.join(' | '));

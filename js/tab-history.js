@@ -180,7 +180,7 @@ $("#cal").addEventListener("click", e => {
   card.scrollIntoView({ behavior: "smooth", block: "start" });
   card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
 });
-hlist.addEventListener("click", e => {
+hlist.addEventListener("click", async e => {
   const sm = e.target.closest("summary.msum");
   if (sm) { const d = sm.parentElement; histOpen[d.dataset.id] = !d.open; return; }   // recordar lo que se abre o cierra a mano
   const ga = e.target.closest("[data-gadd]"), gd = e.target.closest("[data-gdel]"), gi = e.target.closest("[data-ginc]");
@@ -198,9 +198,9 @@ hlist.addEventListener("click", e => {
   }
   const rem = e.target.closest("[data-mrem]");
   if (rem) {
-    if (!confirmFirst(rem, "¿Quitar?", 3000)) return;
-    const mt = rem.closest(".mteam"), pid = rem.dataset.mrem, name = rem.parentElement.firstChild.textContent;
-    removeFromMatch(mt.closest(".match").dataset.id, mt.dataset.team, pid).then(() => toast(`${name} quitado de este partido.`), () => toast("No se pudo quitar."));
+    const mt = rem.closest(".mteam"), mid = mt.closest(".match").dataset.id, team = mt.dataset.team, pid = rem.dataset.mrem, name = rem.parentElement.firstChild.textContent;
+    if (!await confirmar(`¿Quitar a ${name}?`, "Se quitan también sus goles en este partido.", "Quitar", true)) return;
+    removeFromMatch(mid, team, pid).then(() => toast(`${name} quitado de este partido.`), () => toast("No se pudo quitar."));
     return;
   }
   const ma = e.target.closest("[data-madd]");
@@ -212,8 +212,8 @@ hlist.addEventListener("click", e => {
   }
   const ld = e.target.closest("[data-mload]");
   if (ld) {
-    if (!confirmFirst(ld, "Sustituye la lista: ¿seguro?", 3000)) return;
     const m = matchById(ld.closest(".match").dataset.id); if (!m) return;
+    if (!await confirmar("¿Cargar esta alineación?", "Sustituye la lista de apuntados y los equipos de ahora.", "Cargar")) return;
     loadMatch(m).then(gone => {
       st.tab = "alin"; save(); showTab(); render();
       toast(`Alineación del ${fmtDate(m.date || m.id)} en la pizarra.` + (gone ? ` ${cnt(gone, "jugador ya no está", "jugadores ya no están")} en la plantilla.` : ""));
@@ -221,5 +221,7 @@ hlist.addEventListener("click", e => {
     return;
   }
   const del = e.target.closest("[data-mdel]");
-  if (del && confirmFirst(del, "¿Seguro?", 3000)) deleteMatch(del.closest(".match").dataset.id).catch(() => toast("No se pudo borrar el partido."));
+  if (!del) return;
+  const id = del.closest(".match").dataset.id, m = matchById(id);
+  if (await confirmar(`¿Borrar el partido del ${fmtDateShort((m && m.date) || id)}?`, "Se borran también el resultado y los goles. No se puede deshacer.", "Borrar", true)) deleteMatch(id).catch(() => toast("No se pudo borrar el partido."));
 });

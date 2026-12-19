@@ -1,5 +1,5 @@
 /* Jugadores: añadir, cambiar nombre y posiciones, y quitar. Los cambios llegan a la pizarra. */
-const { open, checker, tab, toastText, showAllPartido } = require('./helpers');
+const { confirma, open, checker, tab, toastText, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
@@ -51,8 +51,9 @@ const { ok, done } = checker();
   await page.locator(`#plist .plrow[data-id="${id}"] [data-more]`).click();   // Quitar está tras ⋯
   const del = page.locator(`#plist .plrow[data-id="${id}"] [data-del]`);
   await del.click();
-  ok('pide confirmación', (await del.innerText()) === '¿Seguro?');
-  await del.click(); await page.waitForTimeout(100);
+  ok('pide confirmación en una ventana', /¿quitar a .+\?/i.test(await confirma(page, false)) && (await fijos()) === 'Fijos 25');
+  await page.waitForTimeout(150); ok('al cancelar, el ⋯ sigue abierto', await del.isVisible());
+  await del.click(); await confirma(page); await page.waitForTimeout(100);
   ok('quitado', (await fijos()) === 'Fijos 24');
   await tab(page, 'alin');
   ok('desaparece de la pizarra', (await page.locator(`.mag[data-n="${id}"]`).count()) === 0 && (await page.locator('#board .mag').count()) === 14);

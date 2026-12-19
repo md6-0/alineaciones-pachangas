@@ -1,5 +1,5 @@
 "use strict";
-/* Piezas de interfaz reutilizables: avisos y botones que piden confirmación. */
+/* Piezas de interfaz reutilizables: avisos y ventana para confirmar. */
 
 const LOAD_ERROR = "No se pudieron leer los datos guardados en este navegador.";
 
@@ -11,15 +11,19 @@ function toast(msg) {
   clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 3500);
 }
 
-/** Botón que pide confirmación: la primera pulsación lo «arma» (cambia el texto) y devuelve false;
-    la segunda, dentro de ms milisegundos, devuelve true. Pasado ese tiempo vuelve a su texto. */
-function confirmFirst(btn, armedText, ms) {
-  if (btn.classList.contains("arm")) return true;
-  const label = btn.textContent;
-  btn.classList.add("arm"); btn.textContent = armedText;
-  setTimeout(() => { if (btn.isConnected && !btn.disabled && btn.classList.contains("arm")) disarm(btn, label); }, ms);
-  return false;
+/** Pregunta en una ventana aparte, encima de lo que haya. Devuelve true solo si se pulsa el botón de la acción
+    (Cancelar, Escape o cerrar dan false). peligro: lo que se borra no vuelve, y el botón va en rojo. */
+function confirmar(titulo, texto, accion, peligro = false) {
+  return new Promise(listo => {
+    const d = $("#okdlg"), si = $("#oksi"); let acepta = false;
+    $("#oktitle").textContent = titulo; $("#oktext").textContent = texto; $("#oktext").hidden = !texto;
+    si.textContent = accion; si.classList.toggle("peligro", peligro);
+    si.onclick = () => { acepta = true; d.close(); }; $("#okno").onclick = () => d.close();
+    d.onclose = () => listo(acepta);
+    d.showModal();
+  });
 }
-function disarm(btn, label) { btn.classList.remove("arm"); btn.textContent = label; }
+/** Antes de deshacer los cambios a mano de la alineación, si los hay. */
+const confirmarRetoques = accion => !savedLayout || confirmar("¿Perder los retoques?", "Se deshacen los cambios hechos a mano en la alineación.", accion);
 
 $("#toast").addEventListener("click", () => { $("#toast").hidden = true; });

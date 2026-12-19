@@ -72,6 +72,12 @@ function checker() {
   return { ok, done };
 }
 
+/** Contesta a la ventana de confirmar (pulsa el botón de la acción, o Cancelar) y devuelve su texto. */
+async function confirma(page, si = true) {
+  await page.waitForSelector('#okdlg[open]'); const t = (await page.innerText('#okdlg')).replace(/\s+/g, ' ');
+  await page.click(si ? '#oksi' : '#okno'); await page.waitForSelector('#okdlg', { state: 'hidden' }); return t;
+}
+
 /** Abre una pestaña (pag y opc: Admin con esa subsección). En Historial, además despliega todas las tarjetas de partido (cerradas solo se ve fecha y resultado). */
 async function tab(page, id) {
   // Pagos y Opciones son subsecciones de Admin
@@ -83,4 +89,4 @@ async function tab(page, id) {
 }
 const toastText = async page => (await page.locator('#toast').isVisible()) ? page.innerText('#toast') : '';
 
-module.exports = { showAllPartido, ROOT, serve, open, useFakeCloud, checker, tab, toastText };
+module.exports = { confirma, showAllPartido, ROOT, serve, open, useFakeCloud, checker, tab, toastText };

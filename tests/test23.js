@@ -1,5 +1,5 @@
 /* Historial plegado: cada partido muestra fecha y resultado; al tocarlo se despliega y se queda así al repintar. */
-const { open, checker } = require('./helpers');
+const { confirma, open, checker } = require('./helpers');
 const { ok, done } = checker();
 const pl = (ids, y) => ids.map(i => ({ id: 'jugador-' + (i + 1), name: 'Jugador ' + (i + 1), role: 'MED', x: 50, y }));
 const match = (date, score) => ({ date, mode: '7', formation: { W: '3-2-1', D: '3-2-1' }, W: pl([0, 1, 2, 3, 4, 5, 6], 70), D: pl([7, 8, 9, 10, 11, 12, 13], 30), score, goals: {} });
@@ -24,8 +24,8 @@ const match = (date, score) => ({ date, mode: '7', formation: { W: '3-2-1', D: '
   ok('marca un gol: 4', (await sc()) === 4);
   const x = c.locator('.mteam.W [data-mrem="jugador-2"]');
   await x.click();
-  ok('primero pide confirmar', /quitar/i.test(await x.textContent()) && (await page.evaluate(() => matchById('2026-10-04').W.length)) === 7);
-  await x.click(); await page.waitForTimeout(200);
+  ok('primero pide confirmar', /¿quitar a .*goles/i.test(await confirma(page, false)) && (await page.evaluate(() => matchById('2026-10-04').W.length)) === 7);
+  await x.click(); await confirma(page); await page.waitForTimeout(200);
   ok('quitado del equipo y su gol fuera del marcador', await page.evaluate(() => { const m = matchById('2026-10-04'); return m.W.length === 6 && !m.W.some(p => p.id === 'jugador-2') && m.score.W === 3; }));
   const free = await c.locator('.mteam.D [data-msel] option').evaluateAll(os => os.map(o => o.value).filter(Boolean));
   ok('se puede añadir a quien no está en el partido', free.includes('jugador-2') && !free.includes('jugador-1'));

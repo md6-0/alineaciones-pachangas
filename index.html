@@ -196,7 +196,6 @@
         <details class="optrow edit-only">
           <summary class="osum"><span class="otitle">Formato</span><span class="oval" id="modeval"></span></summary>
           <div class="obody">
-            <p class="hint" id="modehint" hidden>Se pierden los retoques a mano.</p>
             <div class="seg" id="modeseg" role="group" aria-label="Formato">
               <button type="button" id="m7" data-mode="7">7 vs 7</button>
               <button type="button" id="m8" data-mode="8">8 vs 8</button>
@@ -226,18 +225,16 @@
               <button class="btn ghost" id="bk-up" type="button">Restaurar copia</button>
               <input type="file" id="bk-file" accept=".json,application/json" hidden>
             </div>
-            <p class="hint bk-msg" id="bk-msg" hidden></p>
           </div>
         </details>
         <details class="optrow edit-only">
           <summary class="osum"><span class="otitle">Borrar todos los datos</span></summary>
           <div class="obody">
-            <p class="hint" id="wipehint">No se puede deshacer.</p>
             <button class="btn ghost danger" id="wipe" type="button">Borrar todo</button>
           </div>
         </details>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga, versión 2.66.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga, versión 2.67.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 
@@ -248,6 +245,12 @@
       <select id="newkind" aria-label="Lista del nuevo jugador"><option value="fijo">Fijo</option><option value="wild">Wildcard</option></select>
       <div class="dlgbtns"><button type="button" class="btn ghost" id="addcancel">Cancelar</button><button class="btn" type="submit">Añadir</button></div>
     </form>
+  </dialog>
+
+  <dialog id="okdlg" role="alertdialog" aria-labelledby="oktitle" aria-describedby="oktext">
+    <h2 id="oktitle"></h2>
+    <p id="oktext"></p>
+    <div class="dlgbtns"><button type="button" class="btn ghost" id="okno">Cancelar</button><button type="button" class="btn" id="oksi"></button></div>
   </dialog>
 
   <dialog id="pddlg" aria-labelledby="pdtitle">

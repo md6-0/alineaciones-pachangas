@@ -8,7 +8,6 @@ const UPLOADED_KEY = "pach-subido";   // ya se subieron al servidor los datos de
 /** Con servidor: entrar o salir, y la opción de subir los datos que hubiera en el dispositivo. */
 function paintAccount() {
   $("#account").hidden = !db.cloud;
-  $("#wipehint").textContent = db.cloud ? "Borra los datos del servidor, para todo el mundo. No se puede deshacer." : "No se puede deshacer.";
   if (!db.cloud) return;
   const u = db.user;
   $("#loginform").hidden = !!u; $("#logged").hidden = !u;
@@ -40,14 +39,14 @@ $("#logout").addEventListener("click", async () => {
 $("#migbtn").addEventListener("click", async e => {
   const btn = e.currentTarget, label = "Subir los datos de este dispositivo", local = readLocalData();
   if (!local || !canEdit()) return;
-  if (!confirmFirst(btn, "Sí, subir y sustituir los del servidor", 5000)) return;
+  if (!await confirmar("¿Subir los datos de este dispositivo?", "Sustituyen a los que hay en el servidor, para todos.", "Subir", true)) return;
   btn.disabled = true; btn.textContent = "Subiendo…";
   try {
     const n = await restoreBackup({ players: local.players || {}, matches: local.matches || {}, settings: local.settings && local.settings.general });
     try { localStorage.setItem(UPLOADED_KEY, "1"); } catch {}
     toast(`Subidos ${cnt(n.players, "jugador", "jugadores")} y ${cnt(n.matches, "partido", "partidos")}.`);
   } catch (err) { toast(err && err.code === "invalid_argument" ? "No tienes permiso para subir datos." : "La subida se cortó a medias. Vuelve a pulsar para terminarla."); }
-  btn.disabled = false; disarm(btn, label); paintAccount();
+  btn.disabled = false; btn.textContent = label; paintAccount();
 });
 
 /** Pinta el nombre del grupo encima del título y en su casilla (salvo mientras se escribe). */
@@ -60,7 +59,6 @@ function paintGroup() {
 /** Formato y fecha elegidos (se pinta con la pizarra, porque los dos la cambian). */
 function paintOptions() {
   $$("#modeseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
-  $("#modehint").hidden = !savedLayout;
   $("#modeval").textContent = `${st.mode} vs ${st.mode}`;
   const wi = $("#matchwhen");
   if (document.activeElement !== wi) wi.value = customDate() ? `${st.date}T${st.time || "00:00"}` : "";
@@ -84,8 +82,9 @@ const saveFail = () => toast("No se pudo guardar el cambio.");
 $("#matchwhen").addEventListener("change", e => { setMatchWhen(e.target.value).catch(saveFail); showTab(); render(); });
 
 
-$("#modeseg").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b || !loaded) return;
+$("#modeseg").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b || !loaded || b.dataset.mode === st.mode) return;
+  if (!await confirmarRetoques("Cambiar")) return;
   setMode(b.dataset.mode).catch(saveFail); render();
 });
 
@@ -98,33 +97,27 @@ $("#bk-down").addEventListener("click", () => {
   toast(`Copia guardada: ${cnt(Object.keys(data.players).length, "jugador", "jugadores")} y ${cnt(matches.length, "partido", "partidos")}.`);
 });
 
-// Restaurar en dos pasos: elegir el archivo (se resume lo que trae) y confirmar
-let pendingRestore = null;
-const bkUp = $("#bk-up"), bkMsg = $("#bk-msg");
-function resetRestore() { pendingRestore = null; disarm(bkUp, "Restaurar copia"); bkMsg.hidden = true; }
-
-bkUp.addEventListener("click", async () => {
-  if (!pendingRestore) { $("#bk-file").click(); return; }
-  const data = pendingRestore; bkUp.disabled = true; bkUp.textContent = "Restaurando…";
+// Restaurar: se elige el archivo y, antes de tocar nada, se confirma viendo lo que trae
+const bkUp = $("#bk-up");
+bkUp.addEventListener("click", () => $("#bk-file").click());
+async function restore(data) {
+  const np = Object.keys(data.players).length, nm = Object.keys(data.matches).length;
+  const when = data.exportedAt ? ` del ${new Date(data.exportedAt).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" })}` : "";
+  if (!await confirmar(`¿Restaurar la copia${when}?`, `Trae ${cnt(np, "jugador", "jugadores")} y ${cnt(nm, "partido", "partidos")}. Sustituyen a los jugadores y el historial de ahora.`, "Restaurar", true)) return;
+  bkUp.disabled = true; bkUp.textContent = "Restaurando…";
   try {
     const n = await restoreBackup(data);
     toast(`Copia restaurada: ${cnt(n.players, "jugador", "jugadores")} y ${cnt(n.matches, "partido", "partidos")}.`);
   } catch (e) { toast(e && e.code === "invalid_argument" ? "No tienes permiso para restaurar." : "La restauración se cortó a medias. Vuelve a intentarlo con el mismo archivo."); }
-  bkUp.disabled = false; resetRestore();
-});
-
+  bkUp.disabled = false; bkUp.textContent = "Restaurar copia";
+}
 $("#bk-file").addEventListener("change", e => {
   const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
   const r = new FileReader();
   r.onload = () => {
     let d = null; try { d = JSON.parse(r.result); } catch {}
     if (!isBackup(d)) { toast("Ese archivo no es una copia de esta página."); return; }
-    pendingRestore = d;
-    const np = Object.keys(d.players).length, nm = Object.keys(d.matches).length;
-    const when = d.exportedAt ? new Date(d.exportedAt).toLocaleString("es-ES", { dateStyle: "medium", timeStyle: "short" }) : "fecha desconocida";
-    bkMsg.textContent = `Copia del ${when}: ${cnt(np, "jugador", "jugadores")} y ${cnt(nm, "partido", "partidos")}. Al confirmar, los jugadores y el historial actuales se sustituyen por los de la copia.`;
-    bkMsg.hidden = false; bkUp.classList.add("arm"); bkUp.textContent = "Confirmar restauración";
-    setTimeout(() => { if (pendingRestore === d && !bkUp.disabled) resetRestore(); }, 20000);
+    restore(d);
   };
   r.readAsText(f);
 });
@@ -133,11 +126,11 @@ $("#bk-file").addEventListener("change", e => {
 
 const wipeBtn = $("#wipe");
 wipeBtn.addEventListener("click", async () => {
-  if (!confirmFirst(wipeBtn, "Sí, borrar todo", 5000)) return;
+  if (!await confirmar("¿Borrar todos los datos?", `Se borran los jugadores, la lista, el historial, los pagos y los ajustes${db.cloud ? " del servidor, para todo el mundo" : ""}. No se puede deshacer.`, "Borrar todo", true)) return;
   wipeBtn.disabled = true; wipeBtn.textContent = "Borrando…";
   try { await wipeAll(); renderAll(); toast("Datos borrados."); }
   catch (e) { toast(e && e.code === "invalid_argument" ? "No tienes permiso para borrar los datos." : "El borrado se cortó a medias. Vuelve a pulsar para terminar."); }
-  wipeBtn.disabled = false; disarm(wipeBtn, "Borrar todo");
+  wipeBtn.disabled = false; wipeBtn.textContent = "Borrar todo";
 });
 
 /* Mensaje de pagos: cómo pagar, para el texto de Quién falta. Solo en este dispositivo (puede llevar un teléfono). */

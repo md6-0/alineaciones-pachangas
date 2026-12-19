@@ -54,11 +54,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,
   font-weight:700;font-stretch:85%;font-size:.92rem;letter-spacing:.01em;text-align:center;line-height:1.15}
 .btn.ghost{background:transparent;color:var(--fg);border-color:rgba(238,243,239,.3)}
 .btn.ghost:hover{border-color:var(--fg)}
-.btn.arm{background:var(--warn);border-color:var(--warn);color:#1d1408}
-/* Botón pequeño de quitar o borrar, que pide confirmación (clase arm) */
+/* Botón pequeño de quitar o borrar */
 .del{display:inline-flex;align-items:center;justify-content:center;min-height:36px;box-sizing:border-box;border:1px solid var(--line);background:transparent;color:var(--muted);
   border-radius:8px;padding:0 12px;font-size:.78rem;font-weight:700;font-stretch:85%;white-space:nowrap}
-.del.arm{border-color:var(--warn);color:var(--warn)}
 
 /* Selector segmentado (formato, qué compartes) */
 .seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--line);gap:2px}

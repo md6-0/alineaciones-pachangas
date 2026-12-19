@@ -26,9 +26,10 @@ function renderPlayers() {
   const ae = document.activeElement;
   if (box.contains(ae) && ae.tagName === "INPUT") return;
   if (!P.length) { box.innerHTML = emptyHTML("Todavía no hay jugadores."); return; }
-  const all = P;
+  const all = P, abiertas = new Set([...box.querySelectorAll(".plrow.open")].map(x => x.dataset.id));   // el ⋯ que estuviera abierto sigue abierto
   box.innerHTML = groupHTML("Fijos", all.filter(p => !p.wild), "Sin fijos.", "fijos")
     + groupHTML("Wildcards", all.filter(p => p.wild), "Sin wildcards.", "wild");
+  box.querySelectorAll(".plrow").forEach(x => { if (abiertas.has(x.dataset.id)) { x.classList.add("open"); x.querySelector("[data-more]").setAttribute("aria-expanded", "true"); } });
 }
 
 /** Guarda un cambio y, si falla, avisa y vuelve a pintar la tabla con lo guardado. */
@@ -52,7 +53,7 @@ plist.addEventListener("change", e => {
 plist.addEventListener("focusout", () => {
   setTimeout(() => { if (!plist.contains(document.activeElement)) renderPlayers(); }, 50);
 });
-plist.addEventListener("click", e => {
+plist.addEventListener("click", async e => {
   const tr = e.target.closest(".plrow"); if (!tr) return;
   const p = BY[tr.dataset.id]; if (!p) return;
   const more = e.target.closest("[data-more]");
@@ -60,9 +61,9 @@ plist.addEventListener("click", e => {
   const pb = e.target.closest("[data-pos]");
   if (pb) { savePlayer(p.id, { pos: toggledPositions(p, pb.dataset.pos) }); return; }
   const mv = e.target.closest("[data-kind]");
-  if (mv) { savePlayer(p.id, { kind: p.wild ? "fijo" : "wild" }); toast(`${p.n} pasa a ${p.wild ? "fijos" : "wildcards"}.`); return; }
+  if (mv) { tr.classList.remove("open"); savePlayer(p.id, { kind: p.wild ? "fijo" : "wild" }); toast(`${p.n} pasa a ${p.wild ? "fijos" : "wildcards"}.`); return; }
   const del = e.target.closest("[data-del]");
-  if (del && confirmFirst(del, "¿Seguro?", 3000)) removePlayer(p.id).catch(() => toast("No se pudo quitar al jugador."));
+  if (del && await confirmar(`¿Quitar a ${p.n}?`, "Deja de estar en la plantilla.", "Quitar", true)) removePlayer(p.id).catch(() => toast("No se pudo quitar al jugador."));
 });
 
 /* Añadir jugador: en una ventana, para que la pestaña quede limpia (la lista propuesta es la que se está viendo) */

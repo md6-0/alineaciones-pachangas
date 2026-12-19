@@ -98,24 +98,22 @@ $("#slist").addEventListener("click", e => {
   const b = e.target.closest("[data-sdel]"); if (!b) return;
   signOff(b.dataset.sdel).catch(listFail);
 });
-$("#clearlist").addEventListener("click", e => {
-  const btn = e.currentTarget;
-  if (!Object.keys(signups).length) { toast("La lista ya está vacía."); return; }
-  if (!confirmFirst(btn, "Sí, vaciar la lista", 4000)) return;
-  disarm(btn, "Vaciar la lista");
+$("#clearlist").addEventListener("click", async () => {
+  const n = Object.keys(signups).length;
+  if (!n) { toast("La lista ya está vacía."); return; }
+  if (!await confirmar("¿Vaciar la lista?", n === 1 ? "Se quita al único apuntado." : `Se quitan los ${n} apuntados.`, "Vaciar", true)) return;
   clearSignups().then(() => toast("Lista vacía: lista para el próximo partido.")).catch(listFail);
 });
 
 // Rehacer los equipos (el mejor reparto por posiciones), o mezclarlos (los dos deshacen los retoques a mano, y piden confirmación si los hay)
-$("#teams").addEventListener("click", e => {
+$("#teams").addEventListener("click", async e => {
   const sh = e.target.closest("#shuffleteams");
   if (sh) {
-    if (savedLayout && !confirmFirst(sh, "¿Perder los retoques?", 3000)) return;
+    if (!await confirmarRetoques("Mezclar")) return;
     shuffleTeams().then(msg => { toast(msg); render(); }, () => toast("No se pudieron guardar los equipos."));
     return;
   }
-  const b = e.target.closest("#autoteams"); if (!b) return;
-  if (savedLayout && !confirmFirst(b, "¿Perder los retoques?", 3000)) return;
+  if (!e.target.closest("#autoteams") || !await confirmarRetoques("Rehacer")) return;
   autoTeams().then(() => toast("Equipos rehechos por posiciones."), () => toast("No se pudieron guardar los equipos."));
   render();
 });
@@ -148,10 +146,9 @@ function openSimilar() {
   $("#simdlg").showModal();
 }
 $("#teams").addEventListener("click", e => { if (e.target.closest("#simteams")) openSimilar(); });
-$("#simlist").addEventListener("click", e => {
-  const b = e.target.closest("[data-simuse]"); if (!b) return;
-  if (savedLayout && !confirmFirst(b, "¿Perder los retoques?", 3000)) return;
-  const m = matchById(b.dataset.simuse); if (!m) return;
+$("#simlist").addEventListener("click", async e => {
+  const b = e.target.closest("[data-simuse]"), m = b && matchById(b.dataset.simuse); if (!m) return;
+  if (!await confirmarRetoques("Cambiar")) return;
   useTeamsLike(m).then(() => toast(`Equipos como los del ${fmtDateShort(m.date || m.id)}.`), () => toast("No se pudieron guardar los equipos."));
   $("#simdlg").close(); render();
 });
@@ -159,10 +156,11 @@ $("#simlist").addEventListener("click", e => {
 // Partido jugado: guarda la alineación en el historial, vacía la lista y lleva al historial para apuntar el resultado.
 // Pide confirmación (y avisa si ya había un partido guardado ese día, que se reemplaza).
 $("#fix").addEventListener("click", async e => {
-  const btn = e.currentTarget, label = "Partido jugado";
+  const btn = e.currentTarget;
   if (!hasLineup()) { toast("Necesitas al menos dos apuntados para guardar el partido."); return; }
-  if (!confirmFirst(btn, matchOfDay() ? "Reemplazar el ya guardado y vaciar la lista" : "Guardar y vaciar la lista", 4000)) return;
-  disarm(btn, label); btn.disabled = true;
+  const otro = matchOfDay();
+  if (!await confirmar(otro ? "¿Reemplazar el partido?" : "¿Guardar el partido?", (otro ? "Ya hay uno guardado de ese día y se sustituye por este. " : "") + "La lista de apuntados se vacía.", otro ? "Reemplazar" : "Guardar", !!otro)) return;
+  btn.disabled = true;
   try {
     await saveLineup();
     try { await clearSignups(); } catch { toast("Partido guardado, pero no se pudo vaciar la lista."); btn.disabled = false; return; }

@@ -1,5 +1,5 @@
 /* Partidos parecidos: con la gente apuntada, qué partidos con resultado se parecen más y equipos como los de uno de ellos. */
-const { open, checker, tab, showAllPartido } = require('./helpers');
+const { confirma, open, checker, tab, showAllPartido } = require('./helpers');
 const { ok, done } = checker();
 const pl = (ids, y) => ids.map(i => ({ id: 'jugador-' + (i + 1), name: 'Jugador ' + (i + 1), role: 'MED', x: 50, y }));
 const match = (date, W, D, score) => ({ date, mode: '7', formation: { W: '3-2-1', D: '3-2-1' }, W: pl(W, 70), D: pl(D, 30), score, goals: {} });
@@ -28,7 +28,7 @@ const r = (a, b) => [...Array(b - a + 1).keys()].map(i => a + i);
   ok('cada uno donde jugó aquel día (salvo uno que pasa para igualar)', t.D.filter(id => +id.split('-')[1] >= 8).length === 5 && t.W.every(id => +id.split('-')[1] <= 7));
   // Quien no jugó aquel día empieza en el banquillo
   await page.click('#simteams'); await page.waitForTimeout(150);
-  const use2 = page.locator('#simlist .simm').nth(1).locator('[data-simuse]'); await use2.click(); await use2.click(); await page.waitForTimeout(300);
+  const use2 = page.locator('#simlist .simm').nth(1).locator('[data-simuse]'); await use2.click(); if (await page.evaluate(() => !!savedLayout)) await confirma(page); await page.waitForTimeout(300);
   const b = await page.evaluate(() => ({ bench: Object.keys(layout).filter(id => layout[id].zone === 'bench').sort(), n: Object.keys(layout).length }));
   ok('quien no jugó aquel día, al banquillo', b.n === 12 && b.bench.join() === ['jugador-11', 'jugador-12', 'jugador-7', 'jugador-8', 'jugador-9', 'jugador-10'].sort().join(), JSON.stringify(b));
   ok('sin errores', !app.errors.length, app.errors.join(' | '));

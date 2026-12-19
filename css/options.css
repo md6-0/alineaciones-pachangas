@@ -26,7 +26,6 @@
 
 /* Borrar todo */
 .btn.danger{color:#f3a59b;border-color:rgba(243,165,155,.45)}
-.btn.danger.arm{background:#c0453a;border-color:#c0453a;color:#fff}
 
 /* Versión y buscar actualizaciones */
 .appver{display:grid;justify-items:center;gap:10px;margin:14px 0 2px;font-size:.75rem;color:var(--muted)}

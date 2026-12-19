@@ -1,5 +1,5 @@
 /* Opciones: nombre del grupo, fecha del partido, copia de seguridad (descargar, restaurar, archivo no válido) y borrar todo. */
-const { open, checker, tab, toastText } = require('./helpers');
+const { confirma, open, checker, tab, toastText } = require('./helpers');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { ok, done } = checker();
 
@@ -25,7 +25,7 @@ const { ok, done } = checker();
   ok('campo vacío: sin día ni hora', (await page.evaluate(() => [st.date, st.time].join())) === ',');
 
   // Guardar un partido para que la copia tenga historial
-  await page.click('#fix'); await page.click('#fix'); await page.waitForTimeout(200); await tab(page, 'opc');
+  await page.click('#fix'); await confirma(page); await page.waitForTimeout(200); await tab(page, 'opc');
 
   // Descargar copia
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#bk-down')]);
@@ -44,8 +44,8 @@ const { ok, done } = checker();
 
   // Borrar todo
   await page.click('#wipe');
-  ok('borrar pide confirmación', (await page.innerText('#wipe')) === 'Sí, borrar todo');
-  await page.click('#wipe'); await page.waitForTimeout(200);
+  ok('borrar pide confirmación', /borrar todos los datos.*pagos/i.test(await confirma(page)));
+  await page.waitForTimeout(200);
   ok('datos borrados', (await toastText(page)) === 'Datos borrados.');
   ok('grupo por defecto', (await page.textContent('#eyebrow')) === 'Mi pachanga');
   await tab(page, 'alin');
@@ -59,9 +59,8 @@ const { ok, done } = checker();
   // Restaurar copia
   await tab(page, 'opc');
   await page.setInputFiles('#bk-file', file); await page.waitForTimeout(100);
-  ok('resumen de la copia', /24 jugadores y 1 partido\. Al confirmar/.test(await page.innerText('#bk-msg')));
-  ok('pide confirmar', (await page.innerText('#bk-up')) === 'Confirmar restauración');
-  await page.click('#bk-up'); await page.waitForTimeout(300);
+  ok('resumen de la copia', /restaurar la copia del .*24 jugadores y 1 partido\. Sustituyen/i.test(await confirma(page)));
+  await page.waitForTimeout(300);
   ok('restaurada', (await toastText(page)) === 'Copia restaurada: 24 jugadores y 1 partido.', await toastText(page));
   ok('grupo restaurado', (await page.textContent('#eyebrow')) === 'Los del jueves');
   await tab(page, 'hist');

@@ -1,5 +1,5 @@
 /* Historial y estadísticas: guardar la alineación, resultado, goles, cargarla en la pizarra y borrarla. */
-const { open, checker, tab, toastText } = require('./helpers');
+const { confirma, open, checker, tab, toastText } = require('./helpers');
 const { ok, done } = checker();
 
 (async () => {
@@ -20,8 +20,8 @@ const { ok, done } = checker();
   ok('título con la fecha elegida', (await page.textContent('#h1')) === 'Sábado 7 mar, 19:30', await page.textContent('#h1'));
   const apuntados = await page.evaluate(() => signupIds());
   await page.click('#fix');
-  ok('Partido jugado pide confirmación', (await page.innerText('#fix')) === 'Guardar y vaciar la lista');
-  await page.click('#fix'); await page.waitForTimeout(250);
+  ok('Partido jugado pide confirmación', (await page.innerText('#fix')) === 'Partido jugado' && /guardar el partido.*se vacía/i.test(await confirma(page)));
+  await page.waitForTimeout(250);
   ok('guardado', (await toastText(page)) === 'Partido guardado: apunta el resultado y los goles. La lista ya está vacía para el próximo.', await toastText(page));
   ok('lleva al historial', (await page.getAttribute('#t-hist', 'aria-selected')) === 'true');
   ok('vacía la lista', (await page.evaluate(() => signupIds().length)) === 0);
@@ -29,8 +29,7 @@ const { ok, done } = checker();
   await page.evaluate(ids => Promise.all(ids.map(id => signUp(id))), apuntados);
   await tab(page, 'alin'); await page.waitForTimeout(100);
   await page.click('#fix');
-  ok('la segunda vez pide reemplazar', (await page.innerText('#fix')) === 'Reemplazar el ya guardado y vaciar la lista');
-  await page.click('#fix');
+  ok('la segunda vez pide reemplazar', /reemplazar el partido.*ya hay uno/i.test(await confirma(page))); await page.waitForTimeout(200);
   await page.waitForFunction(() => document.getElementById('fix').innerText === 'Partido jugado', null, { timeout: 4000 }).catch(() => {});   // guardar tarda un poco: se espera a verlo, no un tiempo fijo
   ok('reemplazado', (await page.innerText('#fix')) === 'Partido jugado' && (await page.evaluate(() => matches.length)) === 1);
   await page.evaluate(ids => Promise.all(ids.map(id => signUp(id))), apuntados);   // para lo que sigue
@@ -102,8 +101,8 @@ const { ok, done } = checker();
 
   // Vaciar la lista para el siguiente partido
   await page.click('#clearlist');
-  ok('vaciar pide confirmación', (await page.innerText('#clearlist')) === 'Sí, vaciar la lista');
-  await page.click('#clearlist'); await page.waitForTimeout(200);
+  ok('vaciar pide confirmación', /vaciar la lista.*se quitan? /i.test(await confirma(page)));
+  await page.waitForTimeout(200);
   ok('lista vacía', (await toastText(page)) === 'Lista vacía: lista para el próximo partido.' && (await page.locator('#slist .sname').count()) === 0 && (await page.locator('#board .mag').count()) === 0);
   await tab(page, 'hist');
   ok('el historial sigue', (await page.locator('#hlist .match').count()) === 1);
@@ -115,8 +114,8 @@ const { ok, done } = checker();
   // Borrar partido
   await tab(page, 'hist');
   await page.click('#hlist [data-mdel]');
-  ok('pide confirmación', (await page.innerText('#hlist [data-mdel]')) === '¿Seguro?');
-  await page.click('#hlist [data-mdel]'); await page.waitForTimeout(100);
+  ok('pide confirmación', /borrar el partido del .*no se puede deshacer/i.test(await confirma(page)));
+  await page.waitForTimeout(100);
   ok('borrado', /Aún no hay partidos/.test(await page.innerText('#hlist')));
 
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
