@@ -4,13 +4,13 @@
 
 /** Altura de una línea según su distancia a la portería propia. */
 const yFor = (team, d) => team === "W" ? 100 - d : d;
-/** Posición horizontal del jugador j de una línea de k: 1 → centro, 2 → 27/73, 3-4 → de 18 a 82, 5+ → de 10 a 90. */
-const slotX = (j, k) => k === 1 ? 50 : k === 2 ? (j ? 73 : 27) : k >= 5 ? 10 + j * (80 / (k - 1)) : 18 + j * (64 / (k - 1));
+/** Posición horizontal del jugador j de una línea de k: 1 → centro, 2 → 27/73, 3 → de 18 a 82, 4 → de 13 a 87, 5+ → de 10 a 90. */
+const slotX = (j, k) => k === 1 ? 50 : k === 2 ? (j ? 73 : 27) : k >= 5 ? 10 + j * (80 / (k - 1)) : k === 4 ? 13 + j * (74 / 3) : 18 + j * (64 / (k - 1));
 
 /** Huecos de la formación del equipo: [{ role: "GK"|"DEF"|"MED"|"ATQ", x, y }]. */
 function slotsFor(team, withGK = true) {
   const parts = FORMS[st.mode].split("-").map(Number), lines = LINES[parts.length] || LINES[3], out = [];
-  if (withGK) out.push({ role: "GK", x: 50, y: yFor(team, DIST.GK) });
+  if (withGK) out.push({ role: "GK", x: 50, y: yFor(team, parts.length === 4 ? DIST.GK4 : DIST.GK) });
   parts.forEach((k, i) => { const [role, d] = lines[i]; for (let j = 0; j < k; j++) out.push({ role, x: slotX(j, k), y: yFor(team, d) }); });
   return out;
 }

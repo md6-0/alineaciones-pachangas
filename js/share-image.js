@@ -114,7 +114,7 @@ function drawPitchLines(c, X, Y, sx, sy) {
 
 /** Imán: disco con la posición y pastilla con el nombre debajo. */
 function drawMagnet(c, F, id, team, x, y, r, role) {
-  const n = nameOf(id);
+  const n = nombreCorto(id);
   c.save(); c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 14; c.shadowOffsetY = 5;
   c.beginPath(); c.arc(x, y, r, 0, 7);
   c.fillStyle = KIT[team].bg; c.fill(); c.restore();

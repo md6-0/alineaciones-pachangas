@@ -14,7 +14,7 @@ const POSITIONS = ["POR", "DEF", "MED", "ATQ"];
 const ROLE_ORDER = ["POR", "DEF", "MED", "ATQ", "SUP"];
 /** Distancia a la portería propia, en % del largo del campo: del portero y de cada línea según cuántas tenga la formación
     (3: defensa, medio y ataque; 4, como el 4-2-3-1: defensa, pivotes, mediapuntas y ataque). */
-const DIST = { GK: 6 };
+const DIST = { GK: 6, GK4: 5 };
 const LINES = {
   3: [["DEF", 18], ["MED", 30.5], ["ATQ", 43.5]],
   4: [["DEF", 15], ["MED", 24.5], ["MED", 34.5], ["ATQ", 44.5]]

@@ -20,9 +20,8 @@
 .mag.D .disc{background:var(--d-mag);color:#f1f1ee;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.35),0 6px 14px -4px rgba(0,0,0,.45)}
 .lab{font-size:.7rem;font-weight:600;line-height:1;color:#fff;white-space:nowrap;padding:3px 6px;border-radius:3px;background:rgba(0,0,0,.42);display:flex;gap:5px;align-items:baseline}
 .mag.dragging{position:fixed!important;z-index:60;cursor:grabbing;transform:translate(-50%,-50%) scale(1.1);pointer-events:none}
-.labrow{display:flex;flex-direction:row;align-items:center;gap:2px}
-/* Letras de posición (P, D, M, A) */
-.ptags{display:inline-flex;gap:1px;pointer-events:none}
+/* Letras de posición (P, D, M, A), en columna junto al disco: así el nombre tiene toda la línea para él */
+.ptags{position:absolute;left:calc(100% + 3px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1px;pointer-events:none}
 .ptags i{min-width:9px;text-align:center;font-style:normal;font-size:.5rem;font-weight:800;letter-spacing:.04em;line-height:1;padding:2px 3px;border-radius:2px;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .ptags .pt-POR{background:#c99a1e;color:#1d1708}.ptags .pt-DEF{background:#3b78c4}.ptags .pt-MED{background:#2f9558}.ptags .pt-ATQ{background:#cf4a3f}
 
@@ -38,12 +37,26 @@
 /* Imanes más pequeños en el móvil */
 @media (max-width:520px){
   .board .disc{width:28px;height:28px;font-size:.76rem}
-  .board .lab{font-size:.56rem;padding:2px 4px;max-width:62px;overflow:hidden;text-overflow:ellipsis;display:block}
-  .board .labrow{gap:1px}
+  .board .lab{font-size:.56rem;padding:2px 4px;max-width:74px;overflow:hidden;text-overflow:ellipsis;display:block}
   .board .ptags i{font-size:.42rem;padding:1px 2px;min-width:7px}
   .slot{width:26px;height:26px;font-size:.45rem}
   .board .mag{transform:translate(-50%,-14px)}
   .board .mag.dragging{transform:translate(-50%,-14px) scale(1.1)}
+}
+
+/* Fútbol 11 en el móvil: ocho líneas más los porteros en el mismo alto, todo un poco más junto */
+@media (max-width:520px){
+  .board.f11 .mag{gap:2px;transform:translate(-50%,-13px)}
+  .board.f11 .mag.dragging{transform:translate(-50%,-13px) scale(1.1)}
+  .board.f11 .disc{width:26px;height:26px;font-size:.72rem}
+  .board.f11 .lab{padding:1px 4px;line-height:1.1}
+  .board.f11 .ptags i{font-size:.4rem;padding:.5px 2px}
+}
+@media (max-width:345px){
+  .board.f11 .mag{gap:1px;transform:translate(-50%,-11px)}
+  .board.f11 .mag.dragging{transform:translate(-50%,-11px) scale(1.1)}
+  .board.f11 .disc{width:22px;height:22px;font-size:.62rem}
+  .board.f11 .lab{font-size:.5rem;max-width:62px}
 }
 
 /* En pantalla ancha el campo va más pequeño (460 px), y los imanes y nombres, a juego */

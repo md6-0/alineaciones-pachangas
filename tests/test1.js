@@ -23,8 +23,23 @@ const { ok, done } = checker();
   ok('dos equipos', (await page.locator('#teams .sec.team').count()) === 2);
   ok('7 por equipo', (await page.locator('#board .mag.W').count()) === 7 && (await page.locator('#board .mag.D').count()) === 7);
   ok('un portero por equipo con la nota POR', (await page.locator('#board .mag .ptags .pt-POR').count()) >= 2);
-  ok('imanes con número o iniciales', /^[A-Z0-9]{1,2}$/.test(await page.locator('#board .mag .disc').first().innerText())
+  ok('imanes con número o iniciales', /^[A-Z0-9]{1,2}$/.test(await page.locator('#board .mag .disc').first().evaluate(d => d.firstChild.textContent))
     && (await page.evaluate(() => [initials('Jugador 12'), initials('Juan Pérez'), initials('Mario'), initials('Íñigo')].join())) === '12,JP,MA,ÍÑ');
+  // Los nombres caben: sin el paréntesis (salvo si hay dos iguales) y sin pisarse, con los dos equipos completos en fútbol 11
+  const campo = await page.evaluate(() => {
+    const antes = { P, BY, layout, mode: st.mode };
+    const ns = ['Daniel Montero', 'Alexis (Amigo Mati Delg)', 'Charly (Amigo Brau)', 'Mati Benza', 'Mati Delgado', 'Pedro', 'Rodri', 'Igna', 'Braulio', 'Jorge', 'Fer'];
+    P = [...ns, 'Charly', ...ns.slice(3), 'Toni', 'Eric'].map((n, i) => ({ id: 'x' + i, n, pos: ['DEF', 'MED', 'ATQ'] })); BY = Object.fromEntries(P.map(p => [p.id, p]));
+    st.mode = '11'; layout = {}; place('D', P.slice(0, 11)); place('W', P.slice(11)); renderLineup();
+    const M = [...document.querySelectorAll('#board .mag')].map(m => [...m.querySelectorAll('.disc,.lab,.ptags')].map(e => e.getBoundingClientRect()));
+    let choques = 0;
+    M.forEach((x, i) => M.slice(i + 1).forEach(y => { if (x.some(a => y.some(b => a.left < b.right - .5 && b.left < a.right - .5 && a.top < b.bottom - .5 && b.top < a.bottom - .5))) choques++; }));
+    const r = { choques, n: M.length, labs: [...document.querySelectorAll('#board .lab')].map(e => e.textContent) };
+    ({ P, BY, layout } = antes); st.mode = antes.mode; renderLineup();
+    return r;
+  });
+  ok('fútbol 11: ningún nombre se pisa', campo.n === 22 && campo.choques === 0, JSON.stringify(campo));
+  ok('nombres cortos', campo.labs.includes('Alexis') && campo.labs.includes('Charly (Brau)') && campo.labs.includes('Charly'), campo.labs.join('|'));
 
   // Sin el bloque Alineación (Otra opción, Invertir equipos)
   ok('sin Otra opción ni Invertir', (await page.locator('#shuffle, #swap').count()) === 0);
