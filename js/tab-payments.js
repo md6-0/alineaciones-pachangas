@@ -65,7 +65,8 @@ function payHTML(m) {
       <summary><span class="pdate" title="${esc(fmtDate(m.date || m.id))}">${esc(fmtDateShort(m.date || m.id))}</span><span class="pk">${full ? `Pagado ${ico("check")}` : `Faltan ${euros(shareOf(m) * (ps.length - k))}`}</span></summary>
       <div class="pbody">
         <div class="prow"><label>Pista <input type="number" inputmode="decimal" min="0" max="999" step="0.5" data-court value="${courtOf(m.id)}" aria-label="Precio de la pista"> €</label>
-          <span class="pper"><b>${euros(shareOf(m))}</b> cada uno · han pagado ${k} de ${ps.length}</span></div>
+          <span class="pper"><b>${euros(shareOf(m))}</b> cada uno</span></div>
+        <p class="pcount">${k} de ${ps.length} ${k === 1 ? "ha" : "han"} pagado</p>
         <div class="pchips">${ps.map(p => `<button type="button" class="pchip${paid[p.id] ? " on" : ""}" data-pid="${esc(p.id)}" aria-pressed="${!!paid[p.id]}">${paid[p.id] ? ico("check") + " " : ""}${esc(payName(p))}</button>`).join("")}</div>
         <div class="pfoot"><button type="button" class="btn ghost" data-all="${full ? "" : "1"}">${full ? "Desmarcar a todos" : "Han pagado todos"}</button></div>
       </div>
@@ -75,15 +76,15 @@ function payHTML(m) {
 function renderPayments() {
   const box = $("#paylist"), sum = $("#paysum");
   if (!canEdit()) { box.innerHTML = ""; sum.innerHTML = ""; return; }
-  if (paysFailed) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">No se pueden leer los pagos. Lo más habitual: las reglas de Firebase todavía no incluyen tu cuenta (tu UID está en Admin → Ajustes → Administrar) o el bloque de <b>payments</b>. Cuando esté arreglado, pulsa Reintentar.</p><div class="btns"><button class="btn" id="payretry" type="button">Reintentar</button></div>'; return; }
+  if (paysFailed) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">No se pueden leer los pagos. Suele faltar tu cuenta o el bloque <b>payments</b> en las reglas de Firebase.</p><div class="btns"><button class="btn" id="payretry" type="button">Reintentar</button></div>'; return; }
   if (failed) { sum.innerHTML = ""; box.innerHTML = `<p class="hint">${LOAD_ERROR}</p>`; return; }
   if (!histLoaded || !paysLoaded) { sum.innerHTML = ""; box.innerHTML = '<p class="hint">Cargando pagos…</p>'; return; }
   const ae = document.activeElement;
   if (box.contains(ae) && ae.tagName === "INPUT") return;   // no repintar mientras se escribe el precio
   const ms = matches.filter(m => payers(m).length);
-  if (!ms.length) { sum.innerHTML = ""; box.innerHTML = emptyHTML('Aún no hay partidos. Cuando guardes uno con "Partido jugado", aquí podrás apuntar quién te ha pagado.', "alin", "Ir a Partido"); return; }
+  if (!ms.length) { sum.innerHTML = ""; box.innerHTML = emptyHTML('Aún no hay partidos.', "alin", "Ir a Partido"); return; }
   const pend = pendingList(), n = pend.reduce((s, x) => s + x.who.length, 0), owed = pend.reduce((s, x) => s + x.share * x.who.length, 0);
-  sum.innerHTML = n ? `<b>${euros(owed)}</b> por cobrar · ${n} ${n === 1 ? "pago pendiente" : "pagos pendientes"}` : `<b>Todo cobrado</b> ${ico("check")}`;
+  sum.innerHTML = n ? `<b>${euros(owed)}</b> por cobrar<span>${n} ${n === 1 ? "pago pendiente" : "pagos pendientes"}</span>` : `<b>Todo cobrado</b> ${ico("check")}`;
   box.innerHTML = ms.map(payHTML).join("");
 }
 

@@ -4,10 +4,9 @@
 
 /** Mensaje para apuntarse. */
 function signupText() {
-  const head = ["⚽ Pachanga", matchWhen()].join(" · ");
   const names = signupIds().map(nameOf);
   const slots = Array.from({ length: Math.max(st.mode * 2, names.length) }, (_, i) => `${i + 1}. ${names[i] || ""}`.trimEnd());
-  return [head, "", "", ...slots].join("\n");
+  return ["⚽ Pachanga", matchWhen(), "", "", ...slots].join("\n");
 }
 
 // El enlace se prepara al pulsarlo, con el día, la hora y el formato de ese momento

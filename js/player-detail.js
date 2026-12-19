@@ -18,13 +18,13 @@ function openPlayerDetail(id) {
   const n = k => list.filter(x => x.res === k).length, goals = list.reduce((t, x) => t + x.g, 0), withRes = list.filter(x => x.res).length;
   const RES = { G: "Ganado", E: "Empate", P: "Perdido" };
   $("#pdtitle").textContent = name;
-  $("#pdsub").textContent = `${statsPeriod()} · ${cnt(list.length, "partido", "partidos")}`;
+  $("#pdsub").textContent = `${statsPeriod()}, ${cnt(list.length, "partido", "partidos")}`;
   $("#pdnums").innerHTML = [["Goles", goals], ["G", n("G")], ["E", n("E")], ["P", n("P")]]
     .map(([k, v]) => `<div><b>${v}</b><small>${k}</small></div>`).join("")
     + (list.length && withRes < list.length ? `<p class="hint">${cnt(list.length - withRes, "partido", "partidos")} sin resultado.</p>` : "");
   $("#pdlist").innerHTML = list.length ? list.map(x => `<li>
       <span class="pdd">${esc(fmtDateShort(x.m.date || x.m.id).replace(/ \d{4}$/, ""))}</span>
-      <span class="pdt"><span class="sw ${x.team}"></span>${x.team === "W" ? "Blanco" : "Oscuro"}${x.bench ? " · banquillo" : ""}</span>
+      <span class="pdt"><span class="sw ${x.team}"></span>${x.team === "W" ? "Blanco" : "Oscuro"}${x.bench ? " (banquillo)" : ""}</span>
       <span class="pds">${x.res ? `${x.mine}–${x.theirs} <i class="pdr ${x.res}" title="${RES[x.res]}">${x.res}</i>` : '<i class="pdr">—</i>'}</span>
       <span class="pdg">${x.g ? `${ico("ball")}${x.g > 1 ? `×${x.g}` : ""}` : ""}</span></li>`).join("")
     : '<li class="hint">No ha jugado ningún partido esta temporada.</li>';

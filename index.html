@@ -163,7 +163,6 @@
           </div>
         </div>
       </div>
-      <p class="hint">Toca a cada uno cuando te pague.</p>
       <div class="paylist" id="paylist"></div>
     </div>
     <div id="p-opc" data-subsec="opc">
@@ -171,7 +170,7 @@
         <details class="optrow account" id="account" hidden>
           <summary class="osum"><span class="otitle">Administrar</span><span class="oval" id="accval"></span></summary>
           <div class="obody">
-            <p class="hint" id="acchint">Solo quien organiza cambia los datos. Los demás ven la app sin poder tocar nada.</p>
+            <p class="hint" id="acchint">Solo para quien organiza.</p>
             <form class="loginform" id="loginform">
               <input type="email" id="loginmail" class="textopt" autocomplete="username" placeholder="Correo" aria-label="Correo" required>
               <input type="password" id="loginpass" class="textopt" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña" required>
@@ -197,7 +196,7 @@
         <details class="optrow edit-only">
           <summary class="osum"><span class="otitle">Formato</span><span class="oval" id="modeval"></span></summary>
           <div class="obody">
-            <p class="hint">Deshace los retoques de la alineación.</p>
+            <p class="hint" id="modehint" hidden>Se pierden los retoques a mano.</p>
             <div class="seg" id="modeseg" role="group" aria-label="Formato">
               <button type="button" id="m7" data-mode="7">7 vs 7</button>
               <button type="button" id="m8" data-mode="8">8 vs 8</button>
@@ -238,7 +237,7 @@
           </div>
         </details>
       </div>
-      <div class="appver" id="appver"><span>Mi pachanga · versión 2.65.1</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
+      <div class="appver" id="appver"><span>Mi pachanga, versión 2.66.0</span><button class="btn ghost" id="chk" type="button">Buscar actualizaciones</button></div>
     </div>
   </section>
 

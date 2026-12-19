@@ -55,6 +55,7 @@
 .attmeter i{display:block;height:100%;background:var(--accent)}
 .attnum{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right;white-space:nowrap}
 .attnum b{color:var(--fg)}
+.attnum i{font-style:normal;margin-left:6px}
 .attdots{display:flex;gap:3px}
 .attdots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--line)}
 .attdots i.y{background:var(--accent);border-color:var(--accent)}

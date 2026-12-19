@@ -109,14 +109,14 @@ function renderCalendar() {
 /** Detalle de los partidos de un día (para el cuadro que sale al pasar el ratón o enfocar el día). */
 function dayTipHTML(day) {
   return matches.filter(m => matchDate(m) === day).map(m => {
-    const sc = m.score || {}, res = matchResult(m), all = [...(Array.isArray(m.W) ? m.W : []), ...(Array.isArray(m.D) ? m.D : [])];
+    const sc = m.score || {}, all = [...(Array.isArray(m.W) ? m.W : []), ...(Array.isArray(m.D) ? m.D : [])];
     const nm = id => { const pl = all.find(p => p.id === id); return pl ? pl.name : nameOf(id); };
     const g = {}; ["W", "D"].forEach(t => Object.entries((m.goals && m.goals[t]) || {}).forEach(([id, n]) => { if (n > 0) g[id] = (g[id] || 0) + n; }));
     const scorers = Object.keys(g).sort((a, b) => g[b] - g[a]).map(id => `${esc(nm(id))}${g[id] > 1 ? ` ×${g[id]}` : ""}`);
     const mode = esc(m.mode || "7");
     return `<div class="tip"><b>${esc(fmtDate(matchDate(m)))}</b>`
-      + `<span>${typeof sc.W === "number" && typeof sc.D === "number" ? `Blanco ${sc.W} – ${sc.D} Oscuro` : "Sin resultado"}${res ? ` · ${res === "draw" ? "Empate" : (res === "W" ? "Gana Blanco" : "Gana Oscuro")}` : ""}</span>`
-      + `<span>${mode} vs ${mode} · ${all.length} jugadores</span>`
+      + `<span>${typeof sc.W === "number" && typeof sc.D === "number" ? `Blanco ${sc.W} – ${sc.D} Oscuro` : "Sin resultado"}</span>`
+      + `<span>${mode} vs ${mode}, ${all.length} jugadores</span>`
       + (scorers.length ? `<span>${ico("ball")} ${scorers.join(", ")}</span>` : "")
       + `</div>`;
   }).join("");
@@ -143,7 +143,7 @@ function renderHistory() {
   if (!histLoaded) { box.innerHTML = '<p class="hint">Cargando historial…</p>'; return; }
   const ae = document.activeElement;
   if (box.contains(ae) && ae.tagName === "INPUT") return;   // no repintar mientras se escribe un resultado
-  if (!matches.length) { box.innerHTML = canEdit() ? emptyHTML('Aún no hay partidos. Después de jugar, pulsa "Partido jugado" en la pestaña Partido: el partido aparecerá aquí para apuntar el resultado y los goles.', "alin", "Ir a Partido") : emptyHTML("Aún no hay partidos."); return; }
+  if (!matches.length) { box.innerHTML = canEdit() ? emptyHTML('Aún no hay partidos.', "alin", "Ir a Partido") : emptyHTML("Aún no hay partidos."); return; }
   box.innerHTML = matches.map(matchHTML).join("");
 }
 

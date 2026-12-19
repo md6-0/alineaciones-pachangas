@@ -60,6 +60,7 @@ function paintGroup() {
 /** Formato y fecha elegidos (se pinta con la pizarra, porque los dos la cambian). */
 function paintOptions() {
   $$("#modeseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
+  $("#modehint").hidden = !savedLayout;
   $("#modeval").textContent = `${st.mode} vs ${st.mode}`;
   const wi = $("#matchwhen");
   if (document.activeElement !== wi) wi.value = customDate() ? `${st.date}T${st.time || "00:00"}` : "";

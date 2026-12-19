@@ -4,7 +4,8 @@
 .paybar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .paysum{margin:0;font-size:.92rem;color:var(--muted)}
 .paysum b{color:var(--fg);font-size:1.3rem;font-weight:800;font-stretch:85%;font-variant-numeric:tabular-nums}
-#p-pag > .hint{margin:8px 0 12px}
+.paysum span{display:block}
+.paybar{margin-bottom:12px}
 .paylist{display:flex;flex-direction:column;gap:10px}
 
 .pay{background:var(--surface);border-radius:12px}
@@ -19,6 +20,7 @@
 .prow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
 .prow input{font:inherit;font-weight:700;width:64px;text-align:center;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px 0;margin:0 2px;font-variant-numeric:tabular-nums}
 .prow input:focus{outline:2px solid var(--accent);border-color:transparent}
+.pcount{margin:0;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .pper b{color:var(--fg);font-size:1rem}
 
 .pchips{display:flex;flex-wrap:wrap;gap:6px}

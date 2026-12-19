@@ -7,12 +7,12 @@ const MEDALS = ["🥇", "🥈", "🥉"];
 const MEDAL_COLORS = ["#c9a24a", "#b9c0c4", "#b0774a"];
 const scorers = () => computeStats(statsMatches()).scorers;
 /** Subtítulo: el grupo y cuántos partidos hay en el historial. */
-const scorersSub = () => `${groupName()} · ${statsPeriod()} · ${cnt(statsMatches().length, "partido", "partidos")}`;
+const scorersSub = () => `${groupName()}, ${statsPeriod()} (${cnt(statsMatches().length, "partido", "partidos")})`;
 
 /** Goleadores en texto: puesto (medalla para los tres primeros puestos), goles y partidos jugados. */
 function scorersText() {
   const rows = scorers(), rk = scoreRanks(rows);
-  return [`⚽ Goleadores · ${scorersSub()}`, "",
+  return ["⚽ Goleadores", scorersSub(), "",
     ...rows.map((r, i) => `${rk[i] <= 3 ? MEDALS[rk[i] - 1] : rk[i] + "."} ${r.name}: ${cnt(r.g, "gol", "goles")} (${r.pj} PJ)`)].join("\n");
 }
 
@@ -28,7 +28,7 @@ async function drawScorersImage() {
   posterHead(c, "GOLEADORES", 84, false);
 
   // Carpeta verde; en la pestaña, los partidos del historial
-  const label = `${statsPeriod()} · ${cnt(statsMatches().length, "partido", "partidos")}`.toUpperCase();
+  const label = `${statsPeriod()}, ${cnt(statsMatches().length, "partido", "partidos")}`.toUpperCase();
   font("700 28px", true); c.letterSpacing = "2px";
   const tw = c.measureText(label).width + 56;
   folder(c, M, body, W - 2 * M, bodyH, { top: [tw, tabH, POSTER_ACC] });
@@ -80,7 +80,7 @@ function rankings() {
 /** Las tres clasificaciones en texto: un bloque por clasificación. */
 function rankingsText() {
   const icons = { "Goleadores": "⚽", "Partidos jugados": "🏃", "Ganados, empatados y perdidos": "✅" };
-  return [`📊 Clasificaciones · ${scorersSub()}`, ...rankings().map(t => ["", `${icons[t.title]} ${t.title}`, ...t.rows.map((r, i) => `${medal(t.rank[i])} ${r.name}: ${t.text(r)}`)].join("\n"))].join("\n");
+  return ["📊 Clasificaciones", scorersSub(), ...rankings().map(t => ["", `${icons[t.title]} ${t.title}`, ...t.rows.map((r, i) => `${medal(t.rank[i])} ${r.name}: ${t.text(r)}`)].join("\n"))].join("\n");
 }
 
 /** Dibuja la imagen con las tres clasificaciones: una carpeta con su pestaña verde por cada una, una debajo de otra. */

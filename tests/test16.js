@@ -24,7 +24,7 @@ const { ok, done } = checker();
   await page.click('[data-cnav="1"]');
   await page.hover('button.cd.W'); await page.waitForTimeout(150);
   const tip = await page.locator('#caltip').innerText();
-  ok('al pasar el ratón sale el detalle', await page.isVisible('#caltip') && /Blanco 3 – 1 Oscuro/.test(tip) && /Gana Blanco/.test(tip), tip);
+  ok('al pasar el ratón sale el detalle', await page.isVisible('#caltip') && /Blanco 3 – 1 Oscuro/.test(tip) && !/·/.test(tip), tip);
   await page.mouse.move(5, 5); await page.waitForTimeout(100);
   ok('al salir se oculta', !(await page.isVisible('#caltip')));
   await page.click('button.cd.W'); await page.waitForTimeout(300);

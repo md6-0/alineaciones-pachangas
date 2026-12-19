@@ -7,7 +7,7 @@ const { ok, done } = checker();
   const app = await open(), { page } = app;
   await tab(page, 'opc');
   ok('título', (await page.textContent('#h1')) === 'Admin');
-  ok('versión', /^Mi pachanga · versión \d+\.\d+\.\d+$/.test(await page.innerText('#appver span')));
+  ok('versión', /^Mi pachanga, versión \d+\.\d+\.\d+$/.test(await page.innerText('#appver span')));
 
   // Nombre del grupo
   await page.fill('#groupname', '  Los del jueves  '); await page.press('#groupname', 'Tab');

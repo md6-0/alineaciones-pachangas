@@ -12,6 +12,6 @@ function matchDay() {
 const matchDayName = () => WEEKDAYS[matchDay().getDay()];
 /** «Sábado 7 mar», para el título y la alineación compartida. */
 const matchDayLabel = () => { const d = matchDay(); return `${matchDayName()} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
-/** «Domingo 15 nov · 12:00» (sin hora si no la hay). */
-const matchWhen = () => [matchDayLabel(), st.time].filter(Boolean).join(" · ");
+/** «Domingo 15 nov, 12:00» (sin hora si no la hay). */
+const matchWhen = () => [matchDayLabel(), st.time].filter(Boolean).join(", ");
 

@@ -14,7 +14,7 @@ const { ok, done } = checker();
   await page.waitForTimeout(300);
   await tab(page, 'stats'); await page.waitForTimeout(200);
   await page.locator('#stats [data-pdet="jugador-1"]').first().click(); await page.waitForTimeout(200);
-  ok('se abre con su nombre y la temporada', await page.evaluate(() => $('#pddlg').open && $('#pdtitle').textContent === 'Jugador 1' && $('#pdsub').textContent === '2026 · 3 partidos'));
+  ok('se abre con su nombre y la temporada', await page.evaluate(() => $('#pddlg').open && $('#pdtitle').textContent === 'Jugador 1' && $('#pdsub').textContent === '2026, 3 partidos'));
   ok('sus números', (await page.locator('#pdnums b').allInnerTexts()).join() === '3,1,1,0');
   const rows = await page.locator('#pdlist li').allInnerTexts();
   ok('sus partidos, del más reciente', rows.length === 3 && /15 nov/.test(rows[0]) && /—/.test(rows[0]) && /8 nov/.test(rows[1]) && /Oscuro/.test(rows[1]) && /2–2/.test(rows[1]) && /1 nov/.test(rows[2]) && /3–1/.test(rows[2]) && /×2/.test(rows[2]), rows.join(' | '));

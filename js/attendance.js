@@ -26,7 +26,7 @@ function squadStatsHTML() {
   const ms = statsMatches(), { all, withResult } = computeStats(ms), by = Object.fromEntries(all.map(r => [r.id, r]));
   const rows = P.filter(p => !statsSkipOnce() || by[p.id]).map(p => Object.assign({ id: p.id, g: 0, pj: 0, w: 0, d: 0, l: 0 }, by[p.id], { name: p.n }))
     .sort((a, b) => b.pj - a.pj || b.g - a.g || a.name.localeCompare(b.name, "es"));
-  return statCard(`Plantilla ${statsPeriod()} · ${cnt(ms.length, "partido", "partidos")}`, rows, r => r.pj, [["PJ", "big c", r => r.pj], ["Goles", "c", r => r.g], ["G", "win c", r => r.w], ["E", "c", r => r.d], ["P", "c", r => r.l]], "", "asis")
+  return statCard(`Plantilla ${statsPeriod()} <small>${cnt(ms.length, "partido", "partidos")}</small>`, rows, r => r.pj, [["PJ", "big c", r => r.pj], ["Goles", "c", r => r.g], ["G", "win c", r => r.w], ["E", "c", r => r.d], ["P", "c", r => r.l]], "", "asis")
     + `<p class="hint stats-note">PJ y G/E/P: partidos con resultado (${withResult} de ${ms.length}).</p>`;
 }
 
@@ -41,12 +41,12 @@ function renderAttendance() {
   const { total, rows } = computeAttendance(matches, range);
   const seg = `<div class="seg" id="attseg" role="group" aria-label="Periodo de la asistencia">
     <button type="button" data-att="all" aria-pressed="${attRange === "all"}">Todo</button><button type="button" data-att="10" aria-pressed="${attRange === "10"}">Últimos 10</button></div>`;
-  box.innerHTML = `<section class="plgroup ftab"><h2>Asistencia · ${cnt(total, "partido", "partidos")}</h2>
+  box.innerHTML = `<section class="plgroup ftab"><h2>Asistencia <small>${cnt(total, "partido", "partidos")}</small></h2>
     <div class="attbar">${seg}<span class="hint">Últimos ${Math.min(ATT_DOTS, total)} partidos ${ico("arrowRight")}</span></div>
     <div class="attrows">${rows.map(r => `<div class="attrow">
       <span class="attname">${esc(r.name)}${r.wild ? '<small>wildcard</small>' : ""}</span>
       <span class="attmeter" aria-hidden="true"><i style="width:${Math.round(r.pct * 100)}%"></i></span>
-      <span class="attnum"><b>${r.n}</b>/${total} · ${Math.round(r.pct * 100)}%</span>
+      <span class="attnum"><b>${r.n}</b>/${total} <i>${Math.round(r.pct * 100)}%</i></span>
       <span class="attdots" aria-label="Últimos partidos">${r.dots.map(d => `<i class="${d ? "y" : "n"}"></i>`).join("")}</span>
       <span class="attlast">${r.last ? esc(fmtDate(r.last).replace(/^\S+\s/, "")) : "nunca"}</span></div>`).join("")}</div></section>`;
 }

@@ -21,18 +21,18 @@ const matches = { '2026-11-01': match('2026-11-01', [0, 1], [2, 3]), '2026-11-08
   ok('título Admin', (await page.textContent('#h1')) === 'Admin');
   ok('una tarjeta por partido, la más reciente arriba', (await page.locator('.pay').count()) === 2 && (await page.getAttribute('.pay >> nth=0', 'data-id')) === '2026-11-08');
   ok('20 € entre 5 = 4,00 €; entre 4 = 5,00 €', /4,00 €/.test(await page.innerText('.pay >> nth=0')) && /5,00 €/.test(await page.innerText('.pay >> nth=1')));
-  ok('todo pendiente: 9 pagos, 40 €', /40,00 € por cobrar · 9 pagos pendientes/.test(await page.innerText('#paysum')), await page.innerText('#paysum'));
+  ok('todo pendiente: 9 pagos, 40 €', /40,00 € por cobrar\s+9 pagos pendientes/.test(await page.innerText('#paysum')), await page.innerText('#paysum'));
 
   await page.click('.pay >> nth=0 >> [data-pid="p0"]'); await page.waitForTimeout(100);
   ok('Ana pagada', await page.evaluate(() => payments['2026-11-08'].paid.p0 === true && payments['2026-11-08'].court === 20));
-  ok('falta lo de 4 en ese partido', /Faltan 16,00 €/.test(await page.innerText('.pay >> nth=0 >> summary')) && /han pagado 1 de 5/.test(await page.innerText('.pay >> nth=0')));
+  ok('falta lo de 4 en ese partido', /Faltan 16,00 €/.test(await page.innerText('.pay >> nth=0 >> summary')) && /1 de 5 ha pagado/.test(await page.innerText('.pay >> nth=0')));
   await page.click('.pay >> nth=1 >> [data-all]'); await page.waitForTimeout(100);
   ok('partido del 1 cobrado y plegado', /Pagado/.test(await page.innerText('.pay >> nth=1 >> summary')) && !(await page.getAttribute('.pay >> nth=1', 'open') !== null));
 
   // Cambiar el precio de la pista
   await page.fill('.pay >> nth=0 >> [data-court]', '25'); await page.locator('.pay >> nth=0 >> [data-court]').blur(); await page.waitForTimeout(150);
   ok('25 € entre 5 = 5,00 €', /5,00 € cada uno/.test(await page.innerText('.pay >> nth=0')));
-  ok('quedan 4 por 20 €', /20,00 € por cobrar · 4 pagos pendientes/.test(await page.innerText('#paysum')), await page.innerText('#paysum'));
+  ok('quedan 4 por 20 €', /20,00 € por cobrar\s+4 pagos pendientes/.test(await page.innerText('#paysum')), await page.innerText('#paysum'));
 
   const txt = await page.evaluate(() => pendingText());
   ok('texto de quién falta', txt === 'Pagos pendientes:\n\nBea: 5,00 €\nCarla: 5,00 €\nDani: 5,00 €\nEdu: 5,00 €', txt);
@@ -72,7 +72,7 @@ const matches = { '2026-11-01': match('2026-11-01', [0, 1], [2, 3]), '2026-11-08
   await v.page.fill('#loginmail', 'mario@example.com'); await v.page.fill('#loginpass', 'secreta'); await v.page.click('#loginbtn');
   await v.page.waitForTimeout(400);
   await tab(v.page, 'pag'); await v.page.waitForTimeout(200);
-  ok('al entrar, ve los pagos', /han pagado 1 de 5/.test(await v.page.innerText('#paylist')), await v.page.innerText('#paylist'));
+  ok('al entrar, ve los pagos', /1 de 5 ha pagado/.test(await v.page.innerText('#paylist')), await v.page.innerText('#paylist'));
   ok('sin errores (servidor)', !v.errors.length, v.errors.join(' | '));
   await v.close();
   done();

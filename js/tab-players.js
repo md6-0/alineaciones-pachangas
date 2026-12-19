@@ -14,7 +14,7 @@ function playerRowHTML(p) {
 
 /** Una lista (fijos o wildcards) como carpeta con pestaña verde. */
 function groupHTML(title, list, empty, sub) {
-  return `<section class="plgroup ftab" data-subsec="${sub}"><h2>${title} · ${list.length}</h2>${list.length ? `<div class="plrows">${list.map(playerRowHTML).join("")}</div>` : `<p class="hint">${empty}</p>`}</section>`;
+  return `<section class="plgroup ftab" data-subsec="${sub}"><h2>${title} <small>${list.length}</small></h2>${list.length ? `<div class="plrows">${list.map(playerRowHTML).join("")}</div>` : `<p class="hint">${empty}</p>`}</section>`;
 }
 
 function renderPlayers() {
@@ -25,10 +25,10 @@ function renderPlayers() {
   // Mientras se escribe en una casilla no se repinta la tabla (perdería el foco)
   const ae = document.activeElement;
   if (box.contains(ae) && ae.tagName === "INPUT") return;
-  if (!P.length) { box.innerHTML = emptyHTML("Todavía no hay jugadores. Añade el primero con el botón de arriba."); return; }
+  if (!P.length) { box.innerHTML = emptyHTML("Todavía no hay jugadores."); return; }
   const all = P;
-  box.innerHTML = groupHTML("Fijos", all.filter(p => !p.wild), "No hay fijos. Pasa a alguien desde Wildcards con «A fijos».", "fijos")
-    + groupHTML("Wildcards", all.filter(p => p.wild), "Sin wildcards. Añade uno arriba (elige «Wildcard») o pasa a un fijo con «A wildcards».", "wild");
+  box.innerHTML = groupHTML("Fijos", all.filter(p => !p.wild), "Sin fijos.", "fijos")
+    + groupHTML("Wildcards", all.filter(p => p.wild), "Sin wildcards.", "wild");
 }
 
 /** Guarda un cambio y, si falla, avisa y vuelve a pintar la tabla con lo guardado. */

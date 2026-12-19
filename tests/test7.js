@@ -13,7 +13,7 @@ const { ok, done } = checker();
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
   const version = sw.match(/VERSION = "([^"]+)"/)[1];
   await tab(page, 'opc');
-  ok('versión de Opciones = sw.js', (await page.innerText('#appver span')) === 'Mi pachanga · versión ' + version, version);
+  ok('versión de Opciones = sw.js', (await page.innerText('#appver span')) === 'Mi pachanga, versión ' + version, version);
 
   // Todos los archivos locales que carga index.html están en SHELL
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

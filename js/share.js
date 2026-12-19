@@ -4,7 +4,7 @@
 
 /** Alineación en texto, por equipos y líneas. */
 function lineupText() {
-  const out = [`⚽ Alineación · ${matchDayLabel()} (${st.mode} vs ${st.mode})`];
+  const out = ["⚽ Alineación", `${matchDayLabel()}, ${st.mode} vs ${st.mode}`];
   [["W", "⚪ Equipo Blanco"], ["D", "⚫ Equipo Oscuro"]].forEach(([team, label]) => {
     const by = r => pitchIds(team).filter(k => roleAt(team, layout[k].y) === r).map(nameOf);
     out.push("", label);
@@ -16,7 +16,7 @@ function lineupText() {
 
 /** Equipos en texto: los jugadores de cada uno, sin posiciones (teamNames, en share-teams-image.js). */
 function teamsText() {
-  const out = [`⚽ Equipos · ${matchDayLabel()} (${st.mode} vs ${st.mode})`];
+  const out = ["⚽ Equipos", `${matchDayLabel()}, ${st.mode} vs ${st.mode}`];
   [["W", "⚪ Equipo Blanco"], ["D", "⚫ Equipo Oscuro"]].forEach(([team, label]) => out.push("", label, ...teamNames(team)));
   return out.join("\n");
 }

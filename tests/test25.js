@@ -17,7 +17,7 @@ const match = (date, g) => ({ date, mode: '7', W: pl([1, 2, 3]), D: pl([4, 5, 6]
   ok('2025', (await goals()) === 'Jugador 1:5' && /partidos con resultado \(2 de 2\)/.test(await page.textContent('#stats')), (await goals()) + ' / ' + (await page.textContent('#stats')).slice(-80));
   await page.selectOption('#stats [data-season]', 'all'); await page.waitForTimeout(150);
   ok('todos los años', (await goals()) === 'Jugador 1:6');
-  ok('los mensajes dicen la temporada', await page.evaluate(() => /· Todos los años · 3 partidos$/.test(scorersSub())));
+  ok('los mensajes dicen la temporada', await page.evaluate(() => /, Todos los años \(3 partidos\)$/.test(scorersSub())));
   ok('sin selector si solo hay un año', await page.evaluate(async () => { for (const d of ['2025-11-02', '2025-12-14']) await db.doc('matches/' + d).delete(); await new Promise(r => setTimeout(r, 200)); return !document.querySelector('#stats [data-season]'); }), await page.evaluate(() => statsYears().join() + ' ' + statsYear + ' ' + !!document.querySelector('#stats [data-season]')));
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close(); done();
