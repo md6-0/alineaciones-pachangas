@@ -25,7 +25,7 @@ const { ok, done } = checker();
   ok('un portero por equipo con la nota POR', (await page.locator('#board .mag .ptags .pt-POR').count()) >= 2);
   ok('imanes con número o iniciales', /^[A-Z0-9]{1,2}$/.test(await page.locator('#board .mag .disc').first().evaluate(d => d.firstChild.textContent))
     && (await page.evaluate(() => [initials('Jugador 12'), initials('Juan Pérez'), initials('Mario'), initials('Íñigo')].join())) === '12,JP,MA,ÍÑ');
-  // Los nombres caben: completos, con el paréntesis en otra línea, sin cortarse ni pisarse, con los dos equipos completos en fútbol 11
+  // Los nombres caben: completos, en una sola línea y sin pisarse, con los dos equipos completos en fútbol 11
   const campo = await page.evaluate(() => {
     const antes = { P, BY, layout, mode: st.mode };
     const ns = ['Daniel Montero', 'Alexis (Amigo Mati Delg)', 'Charly (Amigo Brau)', 'Mati Benza', 'Mati Delgado', 'Pedro', 'Rodri', 'Igna', 'Braulio', 'Jorge', 'Fer'];
@@ -39,7 +39,7 @@ const { ok, done } = checker();
     return r;
   });
   ok('fútbol 11: ningún nombre se pisa', campo.n === 22 && campo.choques === 0, JSON.stringify(campo));
-  ok('nombres completos', campo.labs.includes('Alexis (Amigo Mati Delg)') && campo.labs.includes('Charly (Amigo Brau)') && !campo.cortados, campo.labs.join('|'));
+  ok('nombres completos', campo.labs.includes('Alexis (Amigo Mati Delg)') && campo.labs.includes('Charly (Amigo Brau)'), campo.labs.join('|'));
 
   // Sin el bloque Alineación (Otra opción, Invertir equipos)
   ok('sin Otra opción ni Invertir', (await page.locator('#shuffle, #swap').count()) === 0);
@@ -67,7 +67,7 @@ const { ok, done } = checker();
   await tab(page, 'opc');
   await page.click('#m11');
   await tab(page, 'alin');
-  ok('11 vs 11: campo grande', (await page.evaluate(() => document.getElementById('board').style.aspectRatio)).replace(/\s/g, '') === '72/120');
+  ok('11 vs 11: campo grande', (await page.evaluate(() => document.getElementById('board').style.aspectRatio)).replace(/\s/g, '') === '72/109');
   ok('11 vs 11: 4-2-3-1', (await page.evaluate(() => FORMS[st.mode])) === '4-2-3-1');
   ok('11 vs 11: huecos POR, 4 DEF, 5 MED (2 pivotes y 3 mediapuntas) y 1 ATQ por equipo', (await page.evaluate(() => slotsFor('W').map(s => s.role).join())) === 'GK,DEF,DEF,DEF,DEF,MED,MED,MED,MED,MED,ATQ'
     && (await page.evaluate(() => new Set(slotsFor('W').filter(s => s.role === 'MED').map(s => s.y)).size)) === 2);

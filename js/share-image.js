@@ -92,14 +92,14 @@ function drawPitchLines(c, X, Y, sx, sy) {
   const Ln = (x1, y1, x2, y2) => { c.beginPath(); c.moveTo(X(x1), Y(y1)); c.lineTo(X(x2), Y(y2)); c.stroke(); };
   const dots = [];
   if (st.mode === "11") {
-    R(2, 2, 68, 116); Ln(2, 60, 70, 60);
-    c.beginPath(); c.arc(X(36), Y(60), 9.15 * sx, 0, 7); c.stroke();
-    R(15.84, 2, 40.32, 16.5); R(26.84, 2, 18.32, 5.5); R(15.84, 101.5, 40.32, 16.5); R(26.84, 112.5, 18.32, 5.5);
-    R(32.34, .6, 7.32, 1.4); R(32.34, 118, 7.32, 1.4);
+    R(2, 2, 68, 105); Ln(2, 54.5, 70, 54.5);
+    c.beginPath(); c.arc(X(36), Y(54.5), 9.15 * sx, 0, 7); c.stroke();
+    R(15.84, 2, 40.32, 16.5); R(26.84, 2, 18.32, 5.5); R(15.84, 90.5, 40.32, 16.5); R(26.84, 101.5, 18.32, 5.5);
+    R(32.34, .6, 7.32, 1.4); R(32.34, 107, 7.32, 1.4);
     const a = Math.acos(5.5 / 9.15);   // semicírculos de las áreas
     c.beginPath(); c.arc(X(36), Y(13), 9.15 * sx, Math.PI / 2 - a, Math.PI / 2 + a); c.stroke();
-    c.beginPath(); c.arc(X(36), Y(107), 9.15 * sx, -Math.PI / 2 - a, -Math.PI / 2 + a); c.stroke();
-    dots.push([36, 60, 5], [36, 13, 4], [36, 107, 4]);
+    c.beginPath(); c.arc(X(36), Y(96), 9.15 * sx, -Math.PI / 2 - a, -Math.PI / 2 + a); c.stroke();
+    dots.push([36, 54.5, 5], [36, 13, 4], [36, 96, 4]);
   } else {
     R(2, 2, 40, 60); Ln(2, 32, 42, 32);
     c.beginPath(); c.arc(X(22), Y(32), 6 * sx, 0, 7); c.stroke();
@@ -113,8 +113,8 @@ function drawPitchLines(c, X, Y, sx, sy) {
 }
 
 /** Imán: disco con la posición y pastilla con el nombre debajo. */
-function drawMagnet(c, F, id, team, x, y, r, role) {
-  const [n, sub] = partesNombre(nameOf(id));   // el paréntesis, debajo y más pequeño
+function drawMagnet(c, F, id, team, x, y, r, role, max = 999) {
+  let n = nameOf(id);
   c.save(); c.shadowColor = "rgba(0,0,0,.4)"; c.shadowBlur = 14; c.shadowOffsetY = 5;
   c.beginPath(); c.arc(x, y, r, 0, 7);
   c.fillStyle = KIT[team].bg; c.fill(); c.restore();
@@ -122,13 +122,14 @@ function drawMagnet(c, F, id, team, x, y, r, role) {
   c.font = `600 ${Math.round(r * .56)}px ${F}`; c.textAlign = "center"; c.textBaseline = "middle";
   c.fillText(role, x, y + 1);
   c.font = `500 25px ${F}`;
-  const fuente = c.font, chica = `500 19px ${F}`, w1 = c.measureText(n).width;
-  c.font = chica;
-  const tw = Math.max(w1, sub ? c.measureText(sub).width : 0) + 22, ly = y + r + (sub ? 5 : 9);
-  c.fillStyle = "rgba(0,0,0,.5)"; roundRect(c, x - tw / 2, ly, tw, sub ? 52 : 36, 8); c.fill();
-  c.fillStyle = "#fff";
-  if (sub) c.fillText(sub, x, ly + 39);
-  c.font = fuente; c.fillText(n, x, ly + (sub ? 17 : 19));
+  const w0 = c.measureText(n).width + 22;
+  if (w0 > max) {   // como en la pizarra: letra algo más pequeña y, si ni así cabe, «…»
+    c.font = `500 ${25 * Math.max(LETRA_MIN, (max - 22) / (w0 - 22))}px ${F}`;
+    if (c.measureText(n).width + 21 > max) { while (n.length > 3 && c.measureText(n + "…").width + 22 > max) n = n.slice(0, -1).trimEnd(); n += "…"; }
+  }
+  const tw = c.measureText(n).width + 22, ly = y + r + 9;
+  c.fillStyle = "rgba(0,0,0,.5)"; roundRect(c, x - tw / 2, ly, tw, 36, 8); c.fill();
+  c.fillStyle = "#fff"; c.fillText(n, x, ly + 19);
   c.textAlign = "left"; c.textBaseline = "alphabetic";
 }
 
@@ -160,9 +161,11 @@ async function drawImage() {
   c.restore();
 
   // Imanes del campo
-  pitchIds().forEach(id => {
+  const enCampo = pitchIds(); c.font = `500 25px ${F}`;
+  const max = anchosNombres(enCampo.map(id => ({ x: layout[id].x / 100 * bw, y: layout[id].y / 100 * bh, w: c.measureText(nameOf(id)).width + 22 })), bw, 8);
+  enCampo.forEach((id, i) => {
     const L = layout[id];
-    drawMagnet(c, F, id, L.team, bx + L.x / 100 * bw, by + L.y / 100 * bh, 34, roleAt(L.team, L.y));
+    drawMagnet(c, F, id, L.team, bx + L.x / 100 * bw, by + L.y / 100 * bh, 34, roleAt(L.team, L.y), max[i]);
   });
 
   // Banquillos: el del oscuro encima del campo y el del blanco debajo

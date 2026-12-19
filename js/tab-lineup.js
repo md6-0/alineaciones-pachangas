@@ -3,16 +3,39 @@
    Todos la ven; solo quien organiza elige día y hora, apunta y quita jugadores, vacía la lista, retoca la alineación
    y, después de jugar, pulsa «Partido jugado». El arrastre está en drag.js y Compartir en share.js. */
 
-/** «Alexis (Amigo Mati)» → ["Alexis", "(Amigo Mati)"]: en el campo, el paréntesis va en otra línea. Sin paréntesis, ["Mario", ""]. */
-function partesNombre(name) {
-  const m = name.trim().match(/^(.*\S)\s*(\([^)]*\))$/);
-  return m ? [m[1], m[2]] : [name.trim(), ""];
+/** Ancho que puede ocupar cada nombre sin pisar a los de su línea: los cortos dejan sitio a los largos.
+    L: [{ x, y, w }] (centro, altura y ancho que pide); ancho: el del campo. Devuelve el máximo de cada uno. */
+function anchosNombres(L, ancho, sep = 3) {
+  return L.map(a => {
+    let max = 2 * Math.min(a.x, ancho - a.x) + 2 * sep;   // puede llegar al borde del campo
+    L.forEach(b => {
+      const dx = Math.abs(a.x - b.x) - sep; if (b === a || Math.abs(a.y - b.y) > ancho * .03) return;
+      max = Math.min(max, 2 * dx - Math.min(b.w, dx));
+    });
+    return max;
+  });
 }
+const LETRA_MIN = .8;   // un nombre largo encoge la letra hasta aquí; si ni así cabe, acaba en «…»
+
+/** Ajusta los nombres del campo al sitio que tienen. Con el campo escondido no hace nada: se repite al enseñarlo. */
+function ajustarNombres() {
+  const board = $("#board"), ancho = board.clientWidth; if (!ancho) return;
+  const labs = [...board.querySelectorAll(".mag:not(.dragging) .lab")];
+  labs.forEach(e => { e.style.maxWidth = "none"; e.style.fontSize = ""; });
+  const L = labs.map(e => { const m = e.parentElement.style; return { x: parseFloat(m.left) / 100 * ancho, y: parseFloat(m.top) / 100 * board.clientHeight, w: e.offsetWidth + 1 }; });
+  const max = anchosNombres(L, ancho), px = labs.map(e => parseFloat(getComputedStyle(e).fontSize));
+  labs.forEach((e, i) => {
+    if (L[i].w > max[i]) e.style.fontSize = px[i] * Math.max(LETRA_MIN, max[i] / L[i].w * .97) + "px";
+    e.style.maxWidth = max[i] + "px";
+  });
+}
+new ResizeObserver(ajustarNombres).observe($("#board"));
+document.fonts.ready.then(ajustarNombres);
 
 /** Lo que lleva el imán: el número si el nombre acaba en uno («Jugador 12» → 12), las iniciales de las dos
     primeras palabras («Juan Pérez» → JP) o las dos primeras letras («Mario» → MA). */
 function initials(name) {
-  const w = partesNombre(name)[0].split(/\s+/).filter(Boolean);
+  const w = name.replace(/\([^)]*\)?/g, "").trim().split(/\s+/).filter(Boolean);
   if (!w.length) return "?";
   if (w.length > 1 && /^\d{1,2}$/.test(w[w.length - 1])) return w[w.length - 1];
   return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase();
@@ -45,11 +68,11 @@ function renderSignups() {
 /* ---------- Pizarra y equipos ---------- */
 
 function magHTML(id) {
-  const L = layout[id], p = BY[id], [n, sub] = partesNombre(p.n);
+  const L = layout[id], p = BY[id];
   const style = L.zone === "pitch" ? ` style="left:${L.x}%;top:${L.y}%"` : "";
   const tags = posTags(p);
   const tagHTML = tags.length ? `<span class="ptags">${tags.map(r => `<i class="pt-${r}" title="${r}">${r[0]}</i>`).join("")}</span>` : "";
-  return `<div class="mag ${L.team}" data-n="${esc(id)}"${style}><span class="disc">${esc(initials(p.n))}${L.zone === "pitch" ? tagHTML : ""}</span><span class="lab">${esc(n)}${sub ? ` <small>${esc(sub)}</small>` : ""}</span>${L.zone === "pitch" ? "" : tagHTML}</div>`;
+  return `<div class="mag ${L.team}" data-n="${esc(id)}"${style}><span class="disc">${esc(initials(p.n))}${L.zone === "pitch" ? tagHTML : ""}</span><span class="lab">${esc(p.n)}</span>${L.zone === "pitch" ? "" : tagHTML}</div>`;
 }
 
 const slotsHTML = team => freeSlots(team).map(s => `<div class="slot" style="left:${s.x}%;top:${s.y}%">${s.role === "GK" ? "POR" : s.role}</div>`).join("");
@@ -85,6 +108,7 @@ function renderLineup() {
   }
   board.innerHTML = pitch().svg + `<span class="tag tag-top">Oscuro</span><span class="tag tag-bot">Blanco</span>`
     + slotsHTML("D") + slotsHTML("W") + pitchIds().map(magHTML).join("");
+  ajustarNombres();
   const empty = !P.length ? (canEdit() ? "Todavía no hay jugadores. Añádelos en la pestaña Jugadores o restaura una copia en Admin → Ajustes." : "Todavía no hay jugadores.")
     : "La alineación aparecerá cuando se apunten al menos dos jugadores.";
   $("#teams").innerHTML = hasLineup() ? teamToolsHTML() + teamHTML("D") + teamHTML("W") : `<section class="sec"><p class="status">${empty}</p></section>`;
