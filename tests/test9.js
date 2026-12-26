@@ -47,11 +47,9 @@ const matches = {
     const nm = Array.from({ length: 12 }, (_, i) => 'Jugador ' + (i + 1));
     const sq = nm.map((n, i) => ({ id: 'z' + i, name: n }));
     const card = { kind: 'stats', emoji: '📈', kicker: 'Las estadísticas del año', title: '', blocks: ['Más partidos', 'Más goles', 'Más victorias'].map(t => ({ title: t, rows: [{ medal: '🥇', name: joinNames(nm), v: '9 partidos' }, { medal: '🥈', name: joinNames(nm.slice(0, 5)), v: '8' }, { medal: '🥉', name: 'Ana', v: '7' }] })) };
-    const c = drawRewindCard(card, 3);
-    return { joined: joinNames(nm), size: c.width + 'x' + c.height };
+    return { joined: joinNames(nm) };
   });
   ok('con 12 empatados salen los 12 nombres, sin «y N más»', !/más/.test(many.joined) && many.joined.split(',').length === 11 && many.joined.endsWith('y Jugador 12'), many.joined);
-  ok('la imagen de estadísticas con muchos empatados se dibuja', many.size === '1080x1920');
   ok('mayor goleada', by('La mayor goleada').title === '4 – 0');
   const squad = cards.filter(c => c.kind === 'squad').flatMap(c => c.cromos);
   ok('un cromo para cada uno con 4 o más partidos', squad.map(k => k.name).sort().join() === 'Ana,Bea,Carla,Dani,Edu', squad.map(k => k.name).join());
@@ -76,16 +74,12 @@ const matches = {
   ok('tocar a la derecha avanza', /El año en números/i.test(await page.innerText('#rwcard')));
   await page.click('#rwprev');
   ok('tocar a la izquierda vuelve', /Pachanga Rewind/i.test(await page.innerText('#rwcard')));
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#rwshare')]);
-  ok('compartir esta (en el ordenador, se descarga)', dl.suggestedFilename() === 'pachanga-rewind-2025-1.png');
-  ok('imagen de la historia de estadísticas', (await page.evaluate(() => { const i = rw.cards.findIndex(c => c.kind === 'stats'); const c = drawRewindCard(rw.cards[i], i); return [c.width, c.height].join('x'); })) === '1080x1920');
   ok('suena la grada al abrir', await page.evaluate(() => !rwSound.muted && document.querySelector('#rwsound').getAttribute('aria-pressed') === 'false'));
   ok('los audios de la grada y del morse se sirven', await page.evaluate(async () => (await Promise.all(['audio/grada.mp3', 'audio/gol-morse.mp3', 'audio/gol-grito.mp3'].map(u => fetch(u).then(r => r.ok && r.headers.get('content-length') !== '0')))).every(Boolean)));
   await page.click('#rwsound');
   ok('el altavoz lo silencia y se recuerda', await page.evaluate(() => rwSound.muted && JSON.parse(localStorage.getItem(PREFS_KEY)).rwMute === true && document.querySelector('#rwsound').getAttribute('aria-pressed') === 'true'));
   ok('silenciar no pasa de historia', await page.evaluate(() => rw && rw.i === 0));
   await page.click('#rwsound');
-  ok('imagen vertical', (await page.evaluate(() => { const c = drawRewindCard(rw.cards[3], 3); return [c.width, c.height].join('x'); })) === '1080x1920');
   await page.keyboard.press('Escape');
   ok('Escape cierra', await page.isHidden('#rw'));
 

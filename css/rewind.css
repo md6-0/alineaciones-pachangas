@@ -48,7 +48,6 @@ body.rw-on{overflow:hidden}
 .rwclose{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));right:12px;z-index:3;border:0;background:transparent;color:var(--rfg);font-size:1.4rem;padding:6px 10px;cursor:pointer}
 .rwtap{position:absolute;top:0;bottom:0;width:38%;border:0;background:transparent;z-index:1;cursor:pointer}
 .rwtap.prev{left:0}.rwtap.next{right:0;width:62%}
-.rwshare{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:22px;z-index:2;background:var(--rfg);color:var(--rbg);border-color:var(--rfg)}
 .rwcard{position:relative;z-index:0;max-width:520px;width:100%;margin:0 auto;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .rwcard>*{animation:rwRise .7s cubic-bezier(.2,.9,.25,1.05) both;animation-delay:calc(var(--base,0s) + var(--o,0s))}
 .rwcard>:nth-child(2){--o:.07s}.rwcard>:nth-child(3){--o:.14s}.rwcard>:nth-child(4){--o:.24s}.rwcard>:nth-child(5){--o:.34s}.rwcard>:nth-child(6){--o:.44s}

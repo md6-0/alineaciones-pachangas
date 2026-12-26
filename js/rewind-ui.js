@@ -1,7 +1,7 @@
 "use strict";
 /* Rewind en pantalla: el recuadro de Estadísticas (quien organiza lo ve y lo publica; los demás, cuando está publicado)
-   y las historias a pantalla completa (tocar a la derecha avanza, a la izquierda vuelve). Cada historia se puede
-   compartir como imagen vertical (la dibuja rewind-image.js). Las historias las escribe rewind.js. */
+   y las historias a pantalla completa (tocar a la derecha avanza, a la izquierda vuelve).
+   Las historias las escribe rewind.js. */
 
 /** Un fondo plano y un color vivo por historia, como las equipaciones: césped, negro estadio, naranja balón, azul noche, papel de programa y rojo derbi.
     fg: texto (RGB); acc: color vivo; on: texto sobre el color vivo. */
@@ -219,7 +219,7 @@ $("#rwprev").addEventListener("click", () => { if (Date.now() > rwNoClick) stepR
 $("#rwnext").addEventListener("click", () => { if (Date.now() > rwNoClick) stepRewind(1); });
 let rwHoldT = 0;
 $("#rw").addEventListener("pointerdown", e => {
-  if (e.target.closest("#rwshare, #rwclose, #rwsound")) return;
+  if (e.target.closest("#rwclose, #rwsound")) return;
   clearTimeout(rwHoldT); rwHoldT = setTimeout(rwHold, 220);
 });
 ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#rw").addEventListener(ev, () => {
@@ -236,7 +236,7 @@ document.addEventListener("keydown", e => {
 });
 /* Deslizar hacia arriba pasa a la siguiente (como en las stories de móvil); hacia abajo, a la anterior. También la rueda. */
 let rwSwipe = null;
-$("#rw").addEventListener("pointerdown", e => { rwSwipe = e.target.closest("#rwshare, #rwclose, #rwsound") ? null : { x: e.clientX, y: e.clientY }; });
+$("#rw").addEventListener("pointerdown", e => { rwSwipe = e.target.closest("#rwclose, #rwsound") ? null : { x: e.clientX, y: e.clientY }; });
 $("#rw").addEventListener("pointerup", e => {
   const s0 = rwSwipe; rwSwipe = null;
   if (!s0 || !rw) return;
@@ -247,11 +247,3 @@ $("#rw").addEventListener("wheel", e => {
   if (!rw || Math.abs(e.deltaY) < 20 || Date.now() < rwWheelT) return;
   rwWheelT = Date.now() + 700; stepRewind(e.deltaY > 0 ? 1 : -1);
 }, { passive: true });
-$("#rwshare").addEventListener("click", async e => {
-  e.stopPropagation();
-  if (!rw) return;
-  const blob = await imageBlob(drawRewindCard(rw.cards[rw.i], rw.i)), file = `pachanga-rewind-${rw.year}-${rw.i + 1}.png`;
-  if (!canShareFiles) { saveFile(file, blob); toast("Imagen guardada."); return; }
-  try { await navigator.share({ files: [new File([blob], file, { type: "image/png" })], title: `Pachanga Rewind ${rw.year}` }); }
-  catch (err) { if (err && err.name !== "AbortError") toast("No se pudo compartir la imagen."); }
-});

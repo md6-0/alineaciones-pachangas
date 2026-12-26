@@ -55,7 +55,6 @@ const matches = {
   const sum = cards.find(c => c.kind === 'summary');
   ok('resumen con partidos, goles y jugadores', sum.tiles.slice(0, 3).map(t => t.value).join() === '5,15,6', JSON.stringify(sum.tiles.slice(0, 3)));
   ok('resumen con pichichi y goleada', sum.tiles.some(t => t.label === 'Pichichi' && t.value === 'Bea') && sum.tiles.some(t => t.label === 'La mayor goleada'));
-  ok('las imágenes de las historias nuevas se dibujan', (await page.evaluate(() => rewindCards('2025').filter(c => ['race', 'summary'].includes(c.kind)).map((c, i) => { const v = drawRewindCard(c, i); return v.width + 'x' + v.height; }).join())) === '1080x1920,1080x1920');
 
   // ---------- En pantalla ----------
   await page.emulateMedia({ reducedMotion: 'no-preference' });
