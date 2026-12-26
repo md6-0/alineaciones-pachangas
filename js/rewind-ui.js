@@ -27,7 +27,7 @@ function renderRewindBox() {
   paintSubs();
   if (!canEdit()) {
     // Si viene del enlace compartido (#rewind), el botón se ve y destaca; el Rewind se abre al tocarlo (así suena)
-    if (location.hash === "#rewind" && !rwLinkShown && pub && years.includes(pub) && (rwLinkShown = true)) requestAnimationFrame(() => { const b = $("#rwbox .rwopen"); if (b) { b.classList.add("hi"); b.scrollIntoView({ block: "center" }); } });
+    if (rewindLink && !rwLinkShown && pub && years.includes(pub) && (rwLinkShown = true)) requestAnimationFrame(() => { const b = $("#rwbox .rwopen"); if (b) { b.classList.add("hi"); b.scrollIntoView({ block: "center" }); } });
     box.innerHTML = pub && years.includes(pub) ? `<button class="rwopen" type="button" data-rw="${pub}"><span>🎬</span><b>Pachanga Rewind ${pub}</b><small>El año de la pachanga, en historias</small></button>` : "";
     return;
   }
@@ -42,9 +42,9 @@ function renderRewindBox() {
 }
 let rwBoxYear = null, rwLinkShown = false;
 
-/** Enlace a la app que abre Estadísticas con el Rewind publicado a mano (#rewind), para mandarlo al grupo. */
+/** Enlace a la app que abre Estadísticas con el Rewind publicado a mano (?rewind), para mandarlo al grupo. */
 async function shareRewindLink() {
-  const pub = publishedRewind(), url = location.origin + location.pathname + "#rewind";
+  const pub = publishedRewind(), url = location.origin + location.pathname + "?rewind";
   const text = `🎬 Ya está el Pachanga Rewind ${pub}. Ábrelo con sonido:`;
   if (navigator.share) { try { await navigator.share({ title: `Pachanga Rewind ${pub}`, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
   try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Enlace copiado: pégalo en el grupo."); }

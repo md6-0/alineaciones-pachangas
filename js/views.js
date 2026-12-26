@@ -26,6 +26,8 @@ function render() { paintOptions(); paintTitle(); renderLineup(); }
 function renderAll() { render(); renderPlayers(); renderHistory(); renderStats(); renderPayments(); }
 
 const RENDER_TAB = { jug: () => renderPlayers(), hist: () => renderHistory(), stats: () => renderStats(), adm: () => renderPayments() };
+// Con la app ya abierta, un enlace con #pestaña (o el del Rewind) solo cambia la dirección: también se atiende
+addEventListener("hashchange", () => { if (readLink()) { rwLinkShown = false; save(); showTab(); renderRewindBox(); } });
 $("#accbtn").addEventListener("click", () => { st.tab = "adm"; st.sub = Object.assign({}, st.sub, { adm: "opc" }); save(); showTab(); });
 $(".tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;

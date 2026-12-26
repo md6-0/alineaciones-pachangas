@@ -17,8 +17,19 @@ try { const s = JSON.parse(localStorage.getItem(PREFS_KEY) || "null"); if (s && 
 if (!FORMS[st.mode]) st.mode = "8";
 if (st.simg !== "all") st.simg = "scorers";
 // Las direcciones #jugadores, #historial… abren esa pestaña
-const HASH_TABS = { "#jugadores": "jug", "#historial": "hist", "#estadisticas": "stats", "#pagos": "adm:pag", "#opciones": "adm:opc", "#admin": "adm", "#rewind": "stats" };   // #rewind: el enlace que se comparte del Rewind publicado
-if (HASH_TABS[location.hash]) st.tab = HASH_TABS[location.hash];
+const HASH_TABS = { "#jugadores": "jug", "#historial": "hist", "#estadisticas": "stats", "#pagos": "adm:pag", "#opciones": "adm:opc", "#admin": "adm" };
+// El enlace del Rewind publicado (?rewind, o #rewind en los de antes) abre Estadísticas con el botón del Rewind destacado
+let rewindLink = false;
+function readLink() {
+  if (/^\?rewind\b/.test(location.search) || location.hash === "#rewind") {
+    rewindLink = true; st.tab = "stats"; st.sub = Object.assign({}, st.sub, { stats: "rw" });
+    try { history.replaceState(null, "", location.pathname); } catch {}   // que al recargar no vuelva a forzarlo
+    return true;
+  }
+  if (HASH_TABS[location.hash]) { st.tab = HASH_TABS[location.hash]; return true; }
+  return false;
+}
+readLink();
 // Pagos y Opciones son ahora subsecciones de Admin (también si venían de una versión anterior)
 if (/^(pag|opc)$/.test(st.tab)) st.tab = "adm:" + st.tab;
 if (st.tab.startsWith("adm:")) { st.sub = Object.assign({}, st.sub, { adm: st.tab.slice(4) }); st.tab = "adm"; }
