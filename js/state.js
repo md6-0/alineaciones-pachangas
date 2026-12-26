@@ -17,7 +17,7 @@ try { const s = JSON.parse(localStorage.getItem(PREFS_KEY) || "null"); if (s && 
 if (!FORMS[st.mode]) st.mode = "8";
 if (st.simg !== "all") st.simg = "scorers";
 // Las direcciones #jugadores, #historial… abren esa pestaña
-const HASH_TABS = { "#jugadores": "jug", "#historial": "hist", "#estadisticas": "stats", "#pagos": "adm:pag", "#opciones": "adm:opc", "#admin": "adm" };
+const HASH_TABS = { "#jugadores": "jug", "#historial": "hist", "#estadisticas": "stats", "#pagos": "adm:pag", "#opciones": "adm:opc", "#admin": "adm", "#rewind": "stats" };   // #rewind: el enlace que se comparte del Rewind publicado
 if (HASH_TABS[location.hash]) st.tab = HASH_TABS[location.hash];
 // Pagos y Opciones son ahora subsecciones de Admin (también si venían de una versión anterior)
 if (/^(pag|opc)$/.test(st.tab)) st.tab = "adm:" + st.tab;

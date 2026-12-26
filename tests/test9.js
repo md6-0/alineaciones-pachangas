@@ -92,6 +92,9 @@ const matches = {
   // Publicar
   await page.click('#rwpub'); await page.waitForTimeout(100);
   ok('publicado', (await toastText(page)) === 'Rewind 2025 publicado: ya lo ven todos.' && (await page.evaluate(() => publishedRewind())) === '2025');
+  await page.evaluate(() => { navigator.share = d => { window.__shared = d; return Promise.resolve(); }; });
+  await page.click('#rwlink'); await page.waitForTimeout(100);
+  ok('compartir el enlace del Rewind', await page.evaluate(() => window.__shared && /#rewind$/.test(window.__shared.url) && /Rewind 2025/.test(window.__shared.text)));
   ok('sin errores', !app.errors.length, app.errors.join(' | '));
   await app.close();
 
@@ -105,6 +108,7 @@ const matches = {
   await v1.close();
   const v2 = await view('2025');
   ok('publicado, los demás ven el botón', /Pachanga Rewind 2025/i.test(await v2.page.innerText('#rwbox')) && (await v2.page.locator('#rwyear, #rwpub').count()) === 0);
+  ok('con el enlace (#rewind), el botón destaca', await v2.page.evaluate(() => { history.replaceState(null, '', '#rewind'); rwLinkShown = false; renderRewindBox(); return new Promise(r => requestAnimationFrame(() => r(!!document.querySelector('#rwbox .rwopen.hi')))); }));
   await v2.page.click('.rwopen');
   ok('y las historias', await v2.page.isVisible('#rw'));
   ok('sin errores (solo ver)', !v2.errors.length, v2.errors.join(' | '));

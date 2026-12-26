@@ -26,6 +26,8 @@ function renderRewindBox() {
   if (canEdit()) box.dataset.subsec = "rw"; else box.removeAttribute("data-subsec");
   paintSubs();
   if (!canEdit()) {
+    // Si viene del enlace compartido (#rewind), el botón se ve y destaca; el Rewind se abre al tocarlo (así suena)
+    if (location.hash === "#rewind" && !rwLinkShown && pub && years.includes(pub) && (rwLinkShown = true)) requestAnimationFrame(() => { const b = $("#rwbox .rwopen"); if (b) { b.classList.add("hi"); b.scrollIntoView({ block: "center" }); } });
     box.innerHTML = pub && years.includes(pub) ? `<button class="rwopen" type="button" data-rw="${pub}"><span>🎬</span><b>Pachanga Rewind ${pub}</b><small>El año de la pachanga, en historias</small></button>` : "";
     return;
   }
@@ -35,14 +37,25 @@ function renderRewindBox() {
     <div class="btns"><select id="rwyear" aria-label="Año">${years.map(y => `<option${y === sel ? " selected" : ""}>${y}</option>`).join("")}</select>
       <button class="btn ghost" type="button" data-rw="${sel}">Ver</button>
       ${pub === sel ? `<button class="btn ghost" type="button" id="rwpub" data-pub="">Retirar</button>` : `<button class="btn" type="button" id="rwpub" data-pub="${sel}">Publicar para todos</button>`}</div>
+    ${pub === sel ? `<button class="btn" type="button" id="rwlink">${ico("external")} Compartir enlace</button>` : ""}
     <p class="hint">${pub ? `Publicado el de ${pub}.` : "Sin publicar: solo lo ves tú."}</p></section>`;
 }
-let rwBoxYear = null;
+let rwBoxYear = null, rwLinkShown = false;
+
+/** Enlace a la app que abre Estadísticas con el Rewind publicado a mano (#rewind), para mandarlo al grupo. */
+async function shareRewindLink() {
+  const pub = publishedRewind(), url = location.origin + location.pathname + "#rewind";
+  const text = `🎬 Ya está el Pachanga Rewind ${pub}. Ábrelo con sonido:`;
+  if (navigator.share) { try { await navigator.share({ title: `Pachanga Rewind ${pub}`, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); toast("Enlace copiado: pégalo en el grupo."); }
+  catch (e) { toast(url); }
+}
 
 $("#rwbox").addEventListener("change", e => { if (e.target.id === "rwyear") { rwBoxYear = e.target.value; renderRewindBox(); } });
 $("#rwbox").addEventListener("click", e => {
   const open = e.target.closest("[data-rw]");
   if (open) { openRewind(open.dataset.rw); return; }
+  if (e.target.closest("#rwlink")) { shareRewindLink(); return; }
   const pub = e.target.closest("#rwpub");
   if (pub) setRewind(pub.dataset.pub || null)
     .then(() => { toast(pub.dataset.pub ? `Rewind ${pub.dataset.pub} publicado: ya lo ven todos.` : "Rewind retirado."); renderRewindBox(); })
